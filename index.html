@@ -45,8 +45,6 @@
 
     /* 關鍵：自動將白底圖片轉為透明並融入背景 */
     .sprite-img {
-      mix-blend-mode: multiply;
-      filter: contrast(1.06) saturate(1.05);
       image-rendering: pixelated;
       pointer-events: none;
     }
@@ -662,8 +660,8 @@
             <span id="pet-fallback" style="display:none; font-size:42px; margin-bottom:50px;">🦉</span>
 
             <div class="hero-wrapper" id="hero-wrapper">
-              <img id="hero-sprite" class="hero-img sprite-img" src="assets/heroes/hero_knight_m_idle.png" alt="hero"
-                   onerror="this.style.display='none'; document.getElementById('hero-fallback').style.display='block';" />
+            <img id="hero-sprite" class="hero-img sprite-img" src="assets/heroes/hero_knight_m_idle.png" alt="hero"
+     onerror="this.style.display='none'; document.getElementById('hero-fallback').style.display='block'; document.getElementById('feedback-bar').textContent='❌ 找不到英雄圖片：' + this.src;" />
               <span id="hero-fallback" style="display:none; font-size:78px;">⚔️</span>
             </div>
           </div>
