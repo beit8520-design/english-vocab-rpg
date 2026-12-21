@@ -10,9 +10,8 @@
   <style>
     :root {
       --bg-dark: #111625;
-      --panel-bg: rgba(16, 24, 48, 0.92);
+      --panel-bg: rgba(16, 24, 48, 0.94);
       --gold: #f6c453;
-      --gold-dark: #b3801b;
       --border-blue: #4e73df;
       --hp-red: #ff4757;
       --hp-orange: #ffa502;
@@ -20,10 +19,7 @@
       --text-light: #f8f9fa;
     }
 
-    * {
-      box-sizing: border-box;
-      user-select: none;
-    }
+    * { box-sizing: border-box; user-select: none; }
 
     body {
       margin: 0;
@@ -38,12 +34,9 @@
       overflow-x: hidden;
     }
 
-    /* 像素字體輔助 */
-    .pixel-font {
-      font-family: 'Press Start 2P', 'Noto Sans TC', monospace;
-    }
+    .pixel-font { font-family: 'Press Start 2P', 'Noto Sans TC', monospace; }
 
-    /* 關鍵：自動將白底圖片轉為透明並融入背景 */
+    /* 實色不透明顯示，避免角色/史萊姆變半透明 */
     .sprite-img {
       image-rendering: pixelated;
       pointer-events: none;
@@ -81,11 +74,7 @@
       text-shadow: 3px 3px 0 #000;
     }
 
-    .login-card p {
-      font-size: 13px;
-      color: #cbd5e1;
-      margin: 0 0 20px;
-    }
+    .login-card p { font-size: 13px; color: #cbd5e1; margin: 0 0 20px; }
 
     .input-group {
       display: grid;
@@ -129,9 +118,7 @@
       width: 54px;
       height: 54px;
       object-fit: contain;
-      background: #fff;
       border-radius: 6px;
-      padding: 2px;
     }
 
     .class-btn.active {
@@ -154,19 +141,16 @@
       box-shadow: 0 4px 0 #8a5e00;
     }
 
-    .btn-primary:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #8a5e00;
-    }
+    .btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #8a5e00; }
 
-    /* 遊戲主畫面 */
+    /* 主容器 */
     #game-container {
       width: 100%;
-      max-width: 1220px;
+      max-width: 1240px;
       padding: 12px;
       display: none;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .top-bar {
@@ -177,14 +161,15 @@
       background: var(--panel-bg);
       border: 3px solid var(--gold);
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 10px 14px;
       gap: 10px;
     }
 
     .player-info {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       font-size: 14px;
     }
 
@@ -197,9 +182,11 @@
       color: var(--gold);
     }
 
+    /* 1-9 級分頁按鈕 */
     .level-tabs {
       display: flex;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 5px;
     }
 
     .level-tab {
@@ -207,9 +194,9 @@
       color: #cbd5e1;
       border: 2px solid #3c5082;
       border-radius: 6px;
-      padding: 6px 10px;
+      padding: 5px 9px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
     }
 
@@ -219,17 +206,66 @@
       border-color: #000;
     }
 
-    /* 主布局 */
+    /* 10 天解鎖進度列 */
+    .day-tracker {
+      background: var(--panel-bg);
+      border: 2px solid var(--border-blue);
+      border-radius: 10px;
+      padding: 9px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .day-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .day-pill {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 2px solid #2d3e6e;
+      background: #111830;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .day-pill.unlocked {
+      background: #1e2d5a;
+      color: #e2e8f0;
+      border-color: #4e73df;
+      cursor: pointer;
+    }
+
+    .day-pill.current {
+      background: var(--gold);
+      color: #1a1200;
+      border-color: #000;
+    }
+
+    .day-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    /* 中間三欄 */
     .main-grid {
       display: grid;
-      grid-template-columns: 220px 1fr 220px;
+      grid-template-columns: 210px 1fr 210px;
       gap: 12px;
     }
 
     @media (max-width: 960px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
+      .main-grid { grid-template-columns: 1fr; }
     }
 
     .side-panel {
@@ -275,12 +311,9 @@
     }
 
     .badge-item img {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       object-fit: contain;
-      mix-blend-mode: multiply;
-      background: #fff;
-      border-radius: 50%;
     }
 
     /* 戰鬥舞台 */
@@ -298,10 +331,7 @@
       padding: 14px 20px;
     }
 
-    .arena-shake {
-      animation: shake 0.35s ease-in-out;
-    }
-
+    .arena-shake { animation: shake 0.35s ease-in-out; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       20% { transform: translateX(-8px); }
@@ -310,11 +340,7 @@
       80% { transform: translateX(5px); }
     }
 
-    /* BOSS 血條 */
-    .boss-hud {
-      z-index: 5;
-      width: 100%;
-    }
+    .boss-hud { z-index: 5; width: 100%; }
 
     .boss-title-row {
       display: flex;
@@ -342,7 +368,6 @@
       transition: width 0.35s ease-out;
     }
 
-    /* 角色與怪物舞台 */
     .stage-floor {
       position: relative;
       display: flex;
@@ -352,12 +377,7 @@
       padding: 0 24px 10px;
     }
 
-    .hero-zone {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-    }
+    .hero-zone { position: relative; display: flex; align-items: flex-end; gap: 10px; }
 
     .hero-wrapper {
       position: relative;
@@ -367,9 +387,7 @@
       animation: floatY 2.4s ease-in-out infinite;
     }
 
-    .hero-wrapper.attacking {
-      animation: lunge 0.35s ease-out;
-    }
+    .hero-wrapper.attacking { animation: lunge 0.35s ease-out; }
 
     @keyframes floatY {
       0%, 100% { transform: translateY(0); }
@@ -382,26 +400,10 @@
       100% { transform: translateX(0); }
     }
 
-    .hero-img {
-      width: 165px;
-      height: 165px;
-      object-fit: contain;
-    }
+    .hero-img { width: 165px; height: 165px; object-fit: contain; }
+    .pet-img { width: 78px; height: 78px; object-fit: contain; margin-bottom: 58px; animation: floatY 1.8s ease-in-out infinite reverse; }
 
-    .pet-img {
-      width: 78px;
-      height: 78px;
-      object-fit: contain;
-      margin-bottom: 58px;
-      animation: floatY 1.8s ease-in-out infinite reverse;
-    }
-
-    .boss-zone {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
+    .boss-zone { position: relative; display: flex; align-items: flex-end; justify-content: center; }
 
     .boss-img {
       width: 225px;
@@ -411,16 +413,9 @@
       animation: floatY 3s ease-in-out infinite;
     }
 
-    .boss-img.hit {
-      filter: brightness(2.6) contrast(1.4);
-      transform: translateX(12px) scale(0.95);
-    }
+    .boss-img.hit { filter: brightness(2.4) contrast(1.3); transform: translateX(12px) scale(0.95); }
+    .boss-img.enraged { filter: saturate(1.3) drop-shadow(0 0 18px rgba(255, 45, 85, 0.85)); }
 
-    .boss-img.enraged {
-      filter: contrast(1.12) saturate(1.25) drop-shadow(0 0 18px rgba(255, 45, 85, 0.85));
-    }
-
-    /* 浮動傷害數字 */
     .dmg-popup {
       position: absolute;
       font-weight: 900;
@@ -438,7 +433,7 @@
       100% { opacity: 0; transform: translateY(-75px) scale(1); }
     }
 
-    /* 答題互動區 */
+    /* 答題區 */
     .quiz-panel {
       background: var(--panel-bg);
       border: 3px solid var(--gold);
@@ -449,18 +444,8 @@
       gap: 12px;
     }
 
-    .mode-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mode-btns {
-      display: flex;
-      gap: 6px;
-    }
+    .mode-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .mode-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .mode-btn {
       background: #1a2442;
@@ -473,11 +458,7 @@
       font-weight: 700;
     }
 
-    .mode-btn.active {
-      background: #4e73df;
-      color: #fff;
-      border-color: var(--gold);
-    }
+    .mode-btn.active { background: #4e73df; color: #fff; border-color: var(--gold); }
 
     .question-box {
       background: #0d1326;
@@ -487,27 +468,11 @@
       text-align: center;
     }
 
-    .question-text {
-      font-size: 22px;
-      font-weight: 900;
-      color: #fff;
-      margin-bottom: 6px;
-    }
+    .question-text { font-size: 22px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+    .question-sub { font-size: 13px; color: #94a3b8; }
 
-    .question-sub {
-      font-size: 13px;
-      color: #94a3b8;
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 640px) {
-      .options-grid { grid-template-columns: 1fr; }
-    }
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
 
     .option-btn {
       background: #1e2a4d;
@@ -519,31 +484,14 @@
       font-weight: 700;
       cursor: pointer;
       text-align: left;
-      transition: background 0.15s, transform 0.1s;
+      transition: background 0.15s;
     }
 
-    .option-btn:hover {
-      background: #2b3d70;
-      border-color: var(--gold);
-    }
+    .option-btn:hover { background: #2b3d70; border-color: var(--gold); }
+    .option-btn.correct { background: #1e7e34; border-color: #2ed573; }
+    .option-btn.wrong { background: #a71d2a; border-color: #ff4757; }
 
-    .option-btn.correct {
-      background: #1e7e34;
-      border-color: #2ed573;
-    }
-
-    .option-btn.wrong {
-      background: #a71d2a;
-      border-color: #ff4757;
-    }
-
-    .feedback-bar {
-      min-height: 24px;
-      font-size: 14px;
-      font-weight: 700;
-      text-align: center;
-      color: var(--gold);
-    }
+    .feedback-bar { min-height: 24px; font-size: 14px; font-weight: 700; text-align: center; color: var(--gold); }
 
     .chest-box {
       text-align: center;
@@ -553,11 +501,7 @@
       padding: 8px;
     }
 
-    .chest-box img {
-      width: 84px;
-      height: 84px;
-      object-fit: contain;
-    }
+    .chest-box img { width: 84px; height: 84px; object-fit: contain; }
   </style>
 </head>
 <body>
@@ -566,7 +510,7 @@
   <div id="login-screen">
     <div class="login-card">
       <h1>單字勇者傳說</h1>
-      <p>口袋裡的 9 級大冒險 — 輸入 PASS CODE 開始打王！</p>
+      <p>口袋裡的 9 級大冒險 — 每日解鎖 1/10，10 天全破關！</p>
       <div class="input-group">
         <input id="input-passcode" type="text" placeholder="PASS CODE (例: 701-05)" value="701-01" />
         <input id="input-name" type="text" placeholder="勇者暱稱" value="小明" />
@@ -596,7 +540,7 @@
 
   <!-- 遊戲主畫面 -->
   <div id="game-container">
-    <!-- 頂部狀態列 -->
+    <!-- 頂部狀態與 1-9 級分頁 -->
     <div class="top-bar">
       <div class="player-info">
         <span class="badge-chip" id="hud-hero-name">勇者：小明</span>
@@ -604,16 +548,30 @@
         <span>連擊：<strong id="hud-combo" style="color:var(--gold);">0</strong></span>
         <span>段位：<strong id="hud-rank">見習勇者</strong></span>
       </div>
-      <div class="level-tabs">
-        <button class="level-tab active" onclick="switchZone(1)">1-3 級草原</button>
-        <button class="level-tab" onclick="switchZone(2)">4-6 級圖書館</button>
-        <button class="level-tab" onclick="switchZone(3)">7-9 級魔王城</button>
+      <div class="level-tabs" id="level-tabs"></div>
+    </div>
+
+    <!-- 10 天解鎖進度列 -->
+    <div class="day-tracker">
+      <div style="font-size:13px; font-weight:700; color:var(--gold);">
+        📅 <span id="day-level-label">Lv.1</span> 進度：
+        <span id="day-status-text">Day 1 / 10</span>
+        <span style="color:#cbd5e1; font-weight:500;" id="day-word-count">（已解鎖 0 / 0 字）</span>
+      </div>
+      <div class="day-pills" id="day-pills"></div>
+      <div class="day-actions">
+        <select id="pool-mode" onchange="nextQuestion()" style="padding:4px 8px; background:#0d1326; color:#fff; border:2px solid #3b4f85; border-radius:6px; font-size:12px;">
+          <option value="all_unlocked">累計複習 (Day 1~目前)</option>
+          <option value="today_only">只練選定日 (1/10)</option>
+        </select>
+        <button class="mode-btn" onclick="unlockNextDay()" style="padding:4px 8px; font-size:12px;">🔓 解鎖下一天</button>
+        <button class="mode-btn" onclick="unlockAllDays()" style="padding:4px 8px; font-size:12px;">⭐ 全解鎖</button>
+        <button class="mode-btn" onclick="resetLevelProgress()" style="padding:4px 8px; font-size:12px;">↺ 重設</button>
       </div>
     </div>
 
     <!-- 中間三欄 -->
     <div class="main-grid">
-      <!-- 左欄：勳章與寵物 -->
       <div class="side-panel">
         <h3>成就勳章</h3>
         <div class="badge-list">
@@ -631,20 +589,18 @@
           </div>
         </div>
         <h3>陪伴精靈</h3>
-        <div style="text-align:center; font-size:12px; color:#cbd5e1;">
-          <select id="pet-select" onchange="changePet(this.value)" style="width:100%; padding:6px; background:#0d1326; color:#fff; border:2px solid #3b4f85; border-radius:6px;">
-            <option value="owl">貓頭鷹學者</option>
-            <option value="dragon">小火龍書記</option>
-            <option value="book">魔法書本精靈</option>
-          </select>
-        </div>
+        <select id="pet-select" onchange="changePet(this.value)" style="width:100%; padding:6px; background:#0d1326; color:#fff; border:2px solid #3b4f85; border-radius:6px;">
+          <option value="owl">貓頭鷹學者</option>
+          <option value="dragon">小火龍書記</option>
+          <option value="book">魔法書本精靈</option>
+        </select>
       </div>
 
-      <!-- 中央：華麗戰鬥舞台 -->
+      <!-- 戰鬥舞台 -->
       <div class="battle-arena" id="battle-arena">
         <div class="boss-hud">
           <div class="boss-title-row">
-            <span id="boss-name">👑 1-3級 單字史萊姆王</span>
+            <span id="boss-name">👑 Lv.1 單字史萊姆王</span>
             <span class="pixel-font" style="font-size:13px;" id="boss-hp-text">500 / 500</span>
           </div>
           <div class="hp-bar-outer">
@@ -653,20 +609,18 @@
         </div>
 
         <div class="stage-floor" id="stage-floor">
-          <!-- 我方英雄與寵物 -->
           <div class="hero-zone">
             <img id="pet-sprite" class="pet-img sprite-img" src="assets/pets/pet_owl_scholar_idle.png" alt="pet"
                  onerror="this.style.display='none'; document.getElementById('pet-fallback').style.display='block';" />
             <span id="pet-fallback" style="display:none; font-size:42px; margin-bottom:50px;">🦉</span>
 
             <div class="hero-wrapper" id="hero-wrapper">
-            <img id="hero-sprite" class="hero-img sprite-img" src="assets/heroes/hero_knight_m_idle.png" alt="hero"
-     onerror="this.style.display='none'; document.getElementById('hero-fallback').style.display='block'; document.getElementById('feedback-bar').textContent='❌ 找不到英雄圖片：' + this.src;" />
+              <img id="hero-sprite" class="hero-img sprite-img" src="assets/heroes/hero_knight_m_idle.png" alt="hero"
+                   onerror="this.style.display='none'; document.getElementById('hero-fallback').style.display='block'; document.getElementById('feedback-bar').textContent='❌ 找不到英雄圖片：' + this.src;" />
               <span id="hero-fallback" style="display:none; font-size:78px;">⚔️</span>
             </div>
           </div>
 
-          <!-- 敵方 BOSS -->
           <div class="boss-zone" id="boss-zone">
             <img id="boss-sprite" class="boss-img sprite-img" src="assets/boss/boss_slime_king_p1.png" alt="boss"
                  onerror="this.style.display='none'; document.getElementById('boss-fallback').style.display='block';" />
@@ -675,7 +629,6 @@
         </div>
       </div>
 
-      <!-- 右欄：冒險寶箱 -->
       <div class="side-panel">
         <h3>關卡寶箱</h3>
         <div class="chest-box">
@@ -711,7 +664,7 @@
   </div>
 
   <script>
-    // ====== 圖片路徑設定（完全對齊 assets/ 資料夾）======
+    // ====== 圖片路徑 ======
     const HERO_IMAGES = {
       knight: 'assets/heroes/hero_knight_m_idle.png',
       mage:   'assets/heroes/hero_mage_f_idle.png',
@@ -726,79 +679,63 @@
     };
 
     const ZONES = {
-      1: {
-        name: '1-3級 單字史萊姆王',
-        bg: 'assets/bg/bg_meadow_lv1_3.jpg',
-        bossP1: 'assets/boss/boss_slime_king_p1.png',
-        bossP2: 'assets/boss/boss_slime_king_p1.png',
-        maxHp: 500,
-        fallback: '💧'
-      },
-      2: {
-        name: '4-6級 符文石像鬼',
-        bg: 'assets/bg/bg_library_lv4_6.jpg',
-        bossP1: 'assets/boss/boss_gargoyle_tablet_p1.png',
-        bossP2: 'assets/boss/boss_gargoyle_tablet_p1.png',
-        maxHp: 700,
-        fallback: '🗿'
-      },
-      3: {
-        name: '7-9級 暗黑文法魔王',
-        bg: 'assets/bg/bg_castle_lv7_9.jpg',
-        bossP1: 'assets/boss/boss_grammar_lord_p1.png',
-        bossP2: 'assets/boss/boss_grammar_lord_p2.png',
-        maxHp: 1000,
-        fallback: '👿'
-      }
+      1: { name: '單字史萊姆王', bg: 'assets/bg/bg_meadow_lv1_3.jpg', bossP1: 'assets/boss/boss_slime_king_p1.png', bossP2: 'assets/boss/boss_slime_king_p1.png', maxHp: 500, fallback: '💧' },
+      2: { name: '符文石像鬼', bg: 'assets/bg/bg_library_lv4_6.jpg', bossP1: 'assets/boss/boss_gargoyle_tablet_p1.png', bossP2: 'assets/boss/boss_gargoyle_tablet_p1.png', maxHp: 700, fallback: '🗿' },
+      3: { name: '暗黑文法魔王', bg: 'assets/bg/bg_castle_lv7_9.jpg', bossP1: 'assets/boss/boss_grammar_lord_p1.png', bossP2: 'assets/boss/boss_grammar_lord_p2.png', maxHp: 1000, fallback: '👿' }
     };
 
-    // ====== 精選題庫（已套用 PDF 勘誤表更正）======
-    const VOCAB_BANK = [
-      { word: 'afternoon', zh: '下午', en: 'We will go to a movie this afternoon.', enZh: '今天下午我們要去看電影。' },
-      { word: 'beautiful', zh: '美麗的', en: 'What a beautiful lady!', enZh: '好美麗的小姐！' },
-      { word: 'catch', zh: '接住；抓住', en: 'The dog likes to catch a ball.', enZh: '這隻狗喜歡接球。' },
-      { word: 'clock', zh: '時鐘', en: 'The clock shows 11:00 now.', enZh: '時鐘顯示現在十一點。' },
-      { word: 'daughter', zh: '女兒', en: 'Susan has two daughters.', enZh: 'Susan 有兩個女兒。' },
-      { word: 'early', zh: '早的', en: 'You came too early.', enZh: '你太早來了。' },
-      { word: 'gym', zh: '體育館', en: 'We practice badminton in the gym.', enZh: '我們在體育館裡練習羽毛球。' },
-      { word: 'handsome', zh: '英俊的', en: 'That movie star is so handsome.', enZh: '那個電影明星好英俊！' },
-      { word: 'heavy', zh: '重的', en: 'This dictionary is so heavy.', enZh: '這本字典好重。' },
-      { word: 'pork', zh: '豬肉', en: 'I love pork dumplings.', enZh: '我喜歡豬肉水餃。' },
-      { word: 'spring', zh: '春天', en: "It's warm in spring.", enZh: '春天很溫暖。' },
-      { word: 'start', zh: '開始', en: 'The show will start at six.', enZh: '表演將在六點開始。' }
-    ];
+    // ====== 內建備援題庫（防止本機雙擊開啟時 fetch JSON 被 CORS 阻擋）======
+    const FALLBACK_DATA = {
+      levels: {
+        "1": [
+          { word: "afternoon", zh: "下午", en: "We will go to a movie this afternoon.", enZh: "今天下午我們要去看電影。" },
+          { word: "beautiful", zh: "美麗的", en: "What a beautiful lady!", enZh: "好美麗的小姐！" },
+          { word: "catch", zh: "接住；抓住", en: "The dog likes to catch a ball.", enZh: "這隻狗喜歡接球。" },
+          { word: "clock", zh: "時鐘", en: "The clock shows 11:00 now.", enZh: "時鐘顯示現在十一點。" },
+          { word: "daughter", zh: "女兒", en: "Susan has two daughters.", enZh: "Susan 有兩個女兒。" },
+          { word: "early", zh: "早的", en: "You came too early.", enZh: "你太早來了。" },
+          { word: "gym", zh: "體育館", en: "We practice badminton in the gym.", enZh: "我們在體育館裡練習羽毛球。" },
+          { word: "handsome", zh: "英俊的", en: "That movie star is so handsome.", enZh: "那個電影明星好英俊！" },
+          { word: "heavy", zh: "重的", en: "This dictionary is so heavy.", enZh: "這本字典好重。" },
+          { word: "pork", zh: "豬肉", en: "I love pork dumplings.", enZh: "我喜歡豬肉水餃。" }
+        ],
+        "2": [
+          { word: "spring", zh: "春天", en: "It's warm in spring.", enZh: "春天很溫暖。" },
+          { word: "start", zh: "開始", en: "The show will start at six.", enZh: "表演將在六點開始。" },
+          { word: "always", zh: "總是", en: "She always gets good grades.", enZh: "她總是考好成績。" },
+          { word: "bridge", zh: "橋", en: "We walked across the bridge.", enZh: "我們走過那座橋。" },
+          { word: "camera", zh: "相機", en: "He bought a new camera.", enZh: "他買了一台新相機。" }
+        ]
+      },
+      errata: [
+        { wrong: "She always get good grades.", correct: "She always gets good grades.", options: ["She always gets good grades.", "She always getting good grades.", "She always got good grade.", "She always get good grade."], note: "勘誤 3-041：第三人稱單數現在式動詞需加 s。" },
+        { wrong: "I had sun eggs for breakfast.", correct: "I had some eggs for breakfast.", options: ["I had some eggs for breakfast.", "I had sunny eggs for breakfast.", "I have sun egg for breakfast.", "I had sum eggs for breakfast."], note: "勘誤 8-031：原書錯字 sun，應更正為 some。" },
+        { wrong: "The moon goes round the earth.", correct: "The moon goes around the earth.", options: ["The moon goes around the earth.", "The moon go round the earth.", "The moon going round earth.", "The moon goes on the earth."], note: "勘誤 9-049：應使用 around（繞著）。" },
+        { wrong: "I want cheese in my burger.", correct: "I want cheese on my burger.", options: ["I want cheese on my burger.", "I want cheese at my burger.", "I wants cheese in my burger.", "I want cheese to my burger."], note: "勘誤 9-014：漢堡裡的起司介系詞用 on。" }
+      ]
+    };
 
-    const ERRATA_BANK = [
-      {
-        wrong: 'She always get good grades.',
-        correct: 'She always gets good grades.',
-        options: ['She always gets good grades.', 'She always getting good grades.', 'She always got good grade.', 'She always get good grade.'],
-        note: '勘誤 3-041：第三人稱單數現在式動詞需加 s。'
-      },
-      {
-        wrong: 'I had sun eggs for breakfast.',
-        correct: 'I had some eggs for breakfast.',
-        options: ['I had some eggs for breakfast.', 'I had sunny eggs for breakfast.', 'I have sun egg for breakfast.', 'I had sum eggs for breakfast.'],
-        note: '勘誤 8-031：原書錯字 sun，應更正為 some。'
-      },
-      {
-        wrong: 'The moon goes round the earth.',
-        correct: 'The moon goes around the earth.',
-        options: ['The moon goes around the earth.', 'The moon go round the earth.', 'The moon going round earth.', 'The moon goes on the earth.'],
-        note: '勘誤 9-049：應使用 around（繞著）。'
-      },
-      {
-        wrong: 'I want cheese in my burger.',
-        correct: 'I want cheese on my burger.',
-        options: ['I want cheese on my burger.', 'I want cheese at my burger.', 'I wants cheese in my burger.', 'I want cheese to my burger.'],
-        note: '勘誤 9-014：漢堡裡的起司介系詞用 on。'
+    let WORD_DATA = FALLBACK_DATA;
+
+    async function loadExternalJson() {
+      try {
+        const res = await fetch('words_data.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        if (json && json.levels) {
+          WORD_DATA = json;
+          console.log('已成功載入 words_data.json');
+        }
+      } catch (err) {
+        console.warn('無法讀取外部 words_data.json，已自動使用內建備援題庫：', err.message);
       }
-    ];
+    }
 
     // ====== 遊戲狀態 ======
     let state = {
       heroClass: 'knight',
       name: '小明',
+      level: 1,
       zone: 1,
       mode: 'vocab',
       hp: 500,
@@ -811,7 +748,64 @@
       locked: false
     };
 
-    // ====== 8-bit 音效 ======
+    const STORAGE_KEY = 'vocab_rpg_progress_v2';
+
+    function loadProgress() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+      catch (e) { return {}; }
+    }
+
+    function saveProgress(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getLevelState(level) {
+      const all = loadProgress();
+      const today = new Date().toISOString().slice(0, 10);
+      if (!all[level]) {
+        all[level] = { startDate: today, manualDay: 1, selectedDay: 1 };
+        saveProgress(all);
+      }
+      const diffDays = Math.floor((new Date(today) - new Date(all[level].startDate)) / 86400000) + 1;
+      const unlockedDay = Math.min(10, Math.max(diffDays, all[level].manualDay || 1));
+      const selectedDay = Math.min(unlockedDay, all[level].selectedDay || unlockedDay);
+      return { unlockedDay, selectedDay };
+    }
+
+    function getLevelBank(level) {
+      const list = WORD_DATA.levels[String(level)];
+      if (list && list.length > 0) return list;
+      return WORD_DATA.levels["1"] || FALLBACK_DATA.levels["1"];
+    }
+
+    // 將單字平均切成 10 份（Day 1 ~ Day 10）
+    function getChunkedWords(level) {
+      const bank = getLevelBank(level);
+      const chunkSize = Math.max(1, Math.ceil(bank.length / 10));
+      const chunks = [];
+      for (let d = 0; d < 10; d++) {
+        chunks.push(bank.slice(d * chunkSize, (d + 1) * chunkSize));
+      }
+      return { bank, chunks };
+    }
+
+    function getActiveWordPool(level) {
+      const { bank, chunks } = getChunkedWords(level);
+      const { unlockedDay, selectedDay } = getLevelState(level);
+      const poolMode = document.getElementById('pool-mode')?.value || 'all_unlocked';
+
+      let pool = [];
+      if (poolMode === 'today_only') {
+        pool = chunks[selectedDay - 1] || [];
+      } else {
+        for (let d = 0; d < unlockedDay; d++) {
+          pool = pool.concat(chunks[d] || []);
+        }
+      }
+      return pool.length > 0 ? pool : bank;
+    }
+
+    // ====== 音效與發音 ======
     function playTone(freq, duration = 0.12, type = 'square') {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -830,7 +824,7 @@
 
     function speakCurrent() {
       if (!state.currentQ || !('speechSynthesis' in window)) return;
-      const text = state.currentQ.speak || state.currentQ.word || '';
+      const text = state.currentQ.speak || '';
       if (!text) return;
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'en-US';
@@ -839,7 +833,7 @@
       speechSynthesis.speak(utter);
     }
 
-    // ====== 登入與選角 ======
+    // ====== UI 與流程 ======
     function selectClass(btn) {
       document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -847,12 +841,13 @@
       playTone(520, 0.08);
     }
 
-    function startGame() {
+    async function startGame() {
+      await loadExternalJson();
+
       const nameInput = document.getElementById('input-name').value.trim();
       state.name = nameInput || '無名勇者';
       document.getElementById('hud-hero-name').textContent = `勇者：${state.name}`;
 
-      // 載入選擇的英雄圖片
       const heroImg = document.getElementById('hero-sprite');
       const heroFallback = document.getElementById('hero-fallback');
       heroImg.style.display = 'block';
@@ -862,7 +857,7 @@
       document.getElementById('login-screen').style.display = 'none';
       document.getElementById('game-container').style.display = 'flex';
 
-      switchZone(1);
+      switchLevel(1);
       playTone(660, 0.15);
     }
 
@@ -874,20 +869,92 @@
       petImg.src = PET_IMAGES[petKey] || PET_IMAGES.owl;
     }
 
-    function switchZone(zoneId) {
-      state.zone = zoneId;
-      const z = ZONES[zoneId];
+    function renderLevelTabs() {
+      const container = document.getElementById('level-tabs');
+      container.innerHTML = '';
+      for (let lv = 1; lv <= 9; lv++) {
+        const btn = document.createElement('button');
+        btn.className = 'level-tab' + (state.level === lv ? ' active' : '');
+        btn.textContent = `Lv.${lv}`;
+        btn.onclick = () => switchLevel(lv);
+        container.appendChild(btn);
+      }
+    }
+
+    function renderDayTracker() {
+      const level = state.level;
+      const { bank, chunks } = getChunkedWords(level);
+      const { unlockedDay, selectedDay } = getLevelState(level);
+
+      let unlockedCount = 0;
+      for (let d = 0; d < unlockedDay; d++) unlockedCount += (chunks[d] || []).length;
+
+      document.getElementById('day-level-label').textContent = `Lv.${level}`;
+      document.getElementById('day-status-text').textContent = `Day ${unlockedDay} / 10`;
+      document.getElementById('day-word-count').textContent = `（已解鎖 ${unlockedCount} / ${bank.length} 字）`;
+
+      const pills = document.getElementById('day-pills');
+      pills.innerHTML = '';
+      for (let d = 1; d <= 10; d++) {
+        const pill = document.createElement('button');
+        const isUnlocked = d <= unlockedDay;
+        pill.className = 'day-pill' + (isUnlocked ? ' unlocked' : '') + (d === selectedDay ? ' current' : '');
+        pill.textContent = `D${d}`;
+        pill.disabled = !isUnlocked;
+        pill.onclick = () => {
+          const all = loadProgress();
+          all[level].selectedDay = d;
+          saveProgress(all);
+          renderDayTracker();
+          nextQuestion();
+        };
+        pills.appendChild(pill);
+      }
+    }
+
+    function unlockNextDay() {
+      const all = loadProgress();
+      const { unlockedDay } = getLevelState(state.level);
+      if (unlockedDay < 10) {
+        all[state.level].manualDay = unlockedDay + 1;
+        all[state.level].selectedDay = unlockedDay + 1;
+        saveProgress(all);
+        renderDayTracker();
+        nextQuestion();
+      }
+    }
+
+    function unlockAllDays() {
+      const all = loadProgress();
+      getLevelState(state.level);
+      all[state.level].manualDay = 10;
+      all[state.level].selectedDay = 10;
+      saveProgress(all);
+      renderDayTracker();
+      nextQuestion();
+    }
+
+    function resetLevelProgress() {
+      const all = loadProgress();
+      delete all[state.level];
+      saveProgress(all);
+      renderDayTracker();
+      nextQuestion();
+    }
+
+    function switchLevel(level) {
+      state.level = level;
+      state.zone = level <= 3 ? 1 : (level <= 6 ? 2 : 3);
+      const z = ZONES[state.zone];
       state.maxHp = z.maxHp;
       state.hp = z.maxHp;
 
-      document.querySelectorAll('.level-tab').forEach((t, i) => {
-        t.classList.toggle('active', i + 1 === zoneId);
-      });
+      renderLevelTabs();
+      renderDayTracker();
 
-      const arena = document.getElementById('battle-arena');
-      arena.style.backgroundImage = `url('${z.bg}')`;
+      document.getElementById('battle-arena').style.backgroundImage = `url('${z.bg}')`;
+      document.getElementById('boss-name').textContent = `👑 Lv.${level} ${z.name}`;
 
-      document.getElementById('boss-name').textContent = `👑 ${z.name}`;
       const bossImg = document.getElementById('boss-sprite');
       const bossFallback = document.getElementById('boss-fallback');
       bossImg.classList.remove('enraged');
@@ -896,8 +963,7 @@
       bossFallback.textContent = z.fallback;
       bossImg.src = z.bossP1;
 
-      const chest = document.getElementById('chest-sprite');
-      chest.src = 'assets/ui/ui_chest_gold_closed.png';
+      document.getElementById('chest-sprite').src = 'assets/ui/ui_chest_gold_closed.png';
       document.getElementById('chest-status').textContent = '擊敗 BOSS 開啟！';
 
       updateHpUI();
@@ -909,7 +975,6 @@
       document.getElementById('boss-hp-bar').style.width = `${pct}%`;
       document.getElementById('boss-hp-text').textContent = `${state.hp} / ${state.maxHp}`;
 
-      // 7-9 級魔王半血進入 P2 狂暴形態
       if (state.zone === 3 && state.hp <= state.maxHp / 2 && state.hp > 0) {
         const bossImg = document.getElementById('boss-sprite');
         if (!bossImg.src.includes('p2.png')) {
@@ -932,9 +997,7 @@
       nextQuestion();
     }
 
-    function shuffle(arr) {
-      return [...arr].sort(() => Math.random() - 0.5);
-    }
+    function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
 
     function nextQuestion() {
       state.locked = false;
@@ -943,30 +1006,33 @@
       const grid = document.getElementById('options-grid');
       grid.innerHTML = '';
 
+      const pool = getActiveWordPool(state.level);
+      const fullBank = getLevelBank(state.level);
+      const errataList = (WORD_DATA.errata && WORD_DATA.errata.length > 0) ? WORD_DATA.errata : FALLBACK_DATA.errata;
+
       if (state.mode === 'vocab') {
-        const item = VOCAB_BANK[Math.floor(Math.random() * VOCAB_BANK.length)];
-        const distractors = shuffle(VOCAB_BANK.filter(v => v.word !== item.word)).slice(0, 3).map(v => v.zh);
+        const item = pool[Math.floor(Math.random() * pool.length)];
+        const distractors = shuffle(fullBank.filter(v => v.word !== item.word)).slice(0, 3).map(v => v.zh);
         const options = shuffle([item.zh, ...distractors]);
         state.currentQ = { answer: item.zh, speak: item.word, note: `${item.word}：${item.en}` };
         qText.textContent = item.word;
-        qSub.textContent = '請選出正確的中文意思（普攻 -100）';
+        qSub.textContent = `Lv.${state.level} — 請選出正確的中文意思（普攻 -100）`;
         renderOptions(options);
       } else if (state.mode === 'cloze') {
-        const item = VOCAB_BANK[Math.floor(Math.random() * VOCAB_BANK.length)];
+        const item = pool[Math.floor(Math.random() * pool.length)];
         const blanked = item.en.replace(new RegExp(item.word, 'i'), '______');
-        const distractors = shuffle(VOCAB_BANK.filter(v => v.word !== item.word)).slice(0, 3).map(v => v.word);
+        const distractors = shuffle(fullBank.filter(v => v.word !== item.word)).slice(0, 3).map(v => v.word);
         const options = shuffle([item.word, ...distractors]);
-        state.currentQ = { answer: item.word, speak: item.en, note: `${item.enZh}` };
+        state.currentQ = { answer: item.word, speak: item.en, note: item.enZh };
         qText.textContent = blanked;
         qSub.textContent = `提示：${item.enZh}（技能 -150）`;
         renderOptions(options);
       } else {
-        const item = ERRATA_BANK[Math.floor(Math.random() * ERRATA_BANK.length)];
-        const options = shuffle(item.options);
+        const item = errataList[Math.floor(Math.random() * errataList.length)];
         state.currentQ = { answer: item.correct, speak: item.correct, note: item.note };
         qText.textContent = `錯誤：${item.wrong}`;
         qSub.textContent = '請找出正確的更正句子（必殺 -200）';
-        renderOptions(options);
+        renderOptions(shuffle(item.options));
       }
     }
 
@@ -1009,7 +1075,6 @@
         state.hp = Math.max(0, state.hp - dmg);
         state.xp += dmg;
 
-        // 攻擊與受擊動畫
         const heroWrap = document.getElementById('hero-wrapper');
         const bossImg = document.getElementById('boss-sprite');
         const arena = document.getElementById('battle-arena');
@@ -1039,7 +1104,6 @@
         fb.textContent = `答錯了！正確答案：${state.currentQ.answer}（${state.currentQ.note}）`;
       }
 
-      // 更新 HUD 與勳章
       document.getElementById('hud-xp').textContent = state.xp;
       document.getElementById('hud-combo').textContent = state.combo;
       document.getElementById('hud-rank').textContent =
