@@ -42,7 +42,7 @@
     #login-screen {
       position: fixed;
       inset: 0;
-      background: linear-gradient(rgba(10, 14, 28, 0.62), rgba(10, 14, 28, 0.85)),
+      background: linear-gradient(rgba(10, 14, 28, 0.62), rgba(10, 14, 28, 0.88)),
                   url('assets/bg/bg_guild_hall.jpg') center/cover no-repeat,
                   radial-gradient(circle at center, #1e2d5a, #0b1021);
       display: flex;
@@ -58,100 +58,130 @@
       border: 4px solid var(--gold);
       box-shadow: 0 0 0 4px #000, 0 20px 50px rgba(0, 0, 0, 0.85);
       border-radius: 16px;
-      padding: 24px;
-      max-width: 680px;
+      padding: 22px 24px;
+      max-width: 700px;
       width: 100%;
       text-align: center;
+      max-height: 96vh;
+      overflow-y: auto;
     }
 
     .login-card h1 {
       color: var(--gold);
-      font-size: 28px;
-      margin: 0 0 8px;
+      font-size: 26px;
+      margin: 0 0 6px;
       text-shadow: 3px 3px 0 #000;
     }
 
-    .login-card p { font-size: 14px; color: #cbd5e1; margin: 0 0 16px; }
+    .login-card p { font-size: 13px; color: #cbd5e1; margin: 0 0 14px; }
 
     .input-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .input-group input, .level-select {
-      padding: 12px 14px;
+      padding: 10px 12px;
       border-radius: 8px;
       border: 2px solid var(--border-blue);
       background: #0d1326;
       color: #fff;
-      font-size: 15px;
+      font-size: 14px;
       outline: none;
       width: 100%;
     }
 
-    .level-select-wrap {
-      margin-bottom: 16px;
-      text-align: left;
-    }
-
-    .level-select-wrap label {
+    .section-label {
       font-size: 13px;
       color: var(--gold);
       font-weight: 700;
-      display: block;
-      margin-bottom: 6px;
+      text-align: left;
+      margin: 10px 0 6px;
     }
 
     .class-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .class-btn {
       background: #1a2442;
       border: 3px solid #3b4f85;
       border-radius: 12px;
-      padding: 10px 6px;
+      padding: 8px 6px;
       color: #fff;
       cursor: pointer;
       transition: transform 0.15s, border-color 0.15s, background 0.15s;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      font-size: 15px;
+      gap: 4px;
+      font-size: 14px;
       font-weight: 700;
     }
 
-    .class-btn img { width: 92px; height: 92px; object-fit: contain; }
+    .class-btn img { width: 82px; height: 82px; object-fit: contain; }
     .class-btn small { color: var(--gold); font-size: 11px; font-weight: 700; }
 
     .class-btn.active {
       border-color: var(--gold);
       background: #273766;
-      transform: translateY(-4px);
-      box-shadow: 0 0 18px rgba(246, 196, 83, 0.55);
+      transform: translateY(-3px);
+      box-shadow: 0 0 14px rgba(246, 196, 83, 0.55);
+    }
+
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pet-btn {
+      background: #1a2442;
+      border: 3px solid #3b4f85;
+      border-radius: 12px;
+      padding: 8px 6px;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pet-btn img { width: 58px; height: 58px; object-fit: contain; }
+    .pet-btn small { color: #7bed9f; font-size: 11px; font-weight: 700; }
+
+    .pet-btn.active {
+      border-color: #2ed573;
+      background: #1c3a3a;
+      transform: translateY(-3px);
+      box-shadow: 0 0 14px rgba(46, 213, 115, 0.5);
     }
 
     .class-desc-box {
       background: #0d1326;
       border: 2px solid var(--gold);
       border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
       text-align: left;
-      font-size: 13px;
-      line-height: 1.6;
+      font-size: 12.5px;
+      line-height: 1.55;
     }
 
     .class-desc-title {
       color: var(--gold);
       font-weight: 900;
-      font-size: 15px;
+      font-size: 14px;
       margin-bottom: 4px;
       display: flex;
       justify-content: space-between;
@@ -169,11 +199,11 @@
 
     .btn-primary {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       background: linear-gradient(180deg, #ffd86b, #e0a122);
       color: #1a1200;
       font-weight: 900;
-      font-size: 18px;
+      font-size: 17px;
       border: 3px solid #000;
       border-radius: 10px;
       cursor: pointer;
@@ -194,7 +224,9 @@
 
     .top-bar {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       background: var(--panel-bg);
       border: 3px solid var(--gold);
       border-radius: 12px;
@@ -206,12 +238,11 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       font-size: 14px;
     }
 
-    .stats-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .stats-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; }
 
     .badge-chip {
       background: #25345e;
@@ -231,6 +262,19 @@
       border: 1px solid #334155;
     }
 
+    .btn-back {
+      background: #1a2442;
+      color: #f8fafc;
+      border: 2px solid #4e73df;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-back:hover { border-color: var(--gold); color: var(--gold); }
+
     .scroll-row {
       display: flex;
       gap: 6px;
@@ -238,39 +282,6 @@
       padding-bottom: 4px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
-    }
-
-    .level-tab {
-      flex: 0 0 auto;
-      background: #1a2442;
-      color: #cbd5e1;
-      border: 2px solid #3c5082;
-      border-radius: 8px;
-      padding: 6px 14px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .level-tab.active { background: var(--gold); color: #1a1200; border-color: #000; }
-
-    .raid-tab {
-      flex: 0 0 auto;
-      background: #3d1d54;
-      color: #f3e8ff;
-      border: 2px solid #c084fc;
-      border-radius: 8px;
-      padding: 6px 14px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 900;
-    }
-
-    .raid-tab.active {
-      background: linear-gradient(90deg, #9b59b6, #e056fd);
-      color: #fff;
-      border-color: var(--gold);
-      box-shadow: 0 0 12px rgba(224, 86, 253, 0.7);
     }
 
     /* 10 天解鎖進度列 */
@@ -543,11 +554,7 @@
 
     #raid-board h3 { margin: 0 0 10px; color: #f3e8ff; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
 
-    .ranking-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
+    .ranking-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
     .rank-item {
       background: #1a1230;
@@ -583,11 +590,13 @@
 
     /* ==================== 手機版 RWD 最佳化 ==================== */
     @media (max-width: 768px) {
-      .login-card { padding: 20px 16px; }
+      .login-card { padding: 18px 14px; }
       .login-card h1 { font-size: 22px; }
       .input-group { grid-template-columns: 1fr; }
-      .class-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .class-btn img { width: 80px; height: 80px; }
+      .class-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .class-btn img { width: 70px; height: 70px; }
+      .pet-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .pet-btn img { width: 46px; height: 46px; }
 
       #game-container { padding: 8px; gap: 8px; }
       .battle-arena { height: 295px; padding: 10px 12px; }
@@ -611,32 +620,32 @@
 
   <div id="screen-flash"></div>
 
-  <!-- 登入與選角、選等級畫面 -->
+  <!-- 登入畫面：一次選好 帳號 / 模式或等級 / 職業 / 精靈 -->
   <div id="login-screen">
     <div class="login-card">
       <h1>單字勇者傳說</h1>
       <p>口袋裡的 9 級大冒險 — 個人進度追蹤 × 全班共鬥！</p>
+
       <div class="input-group">
         <input id="input-passcode" type="text" placeholder="PASS CODE (例: 701-05)" value="701-01" />
         <input id="input-name" type="text" placeholder="勇者暱稱" value="小明" />
       </div>
 
-      <div class="level-select-wrap">
-        <label for="input-start-level">選擇起始挑戰級別：</label>
-        <select id="input-start-level" class="level-select">
-          <option value="1">Lv.1（草原 — 史萊姆王）</option>
-          <option value="2">Lv.2（草原 — 史萊姆王）</option>
-          <option value="3">Lv.3（草原 — 史萊姆王）</option>
-          <option value="4">Lv.4（圖書館 — 符文石像鬼）</option>
-          <option value="5">Lv.5（圖書館 — 符文石像鬼）</option>
-          <option value="6">Lv.6（圖書館 — 符文石像鬼）</option>
-          <option value="7">Lv.7（魔王城 — 暗黑文法魔王）</option>
-          <option value="8">Lv.8（魔王城 — 暗黑文法魔王）</option>
-          <option value="9">Lv.9（魔王城 — 暗黑文法魔王）</option>
-        </select>
-      </div>
+      <div class="section-label">1. 選擇挑戰模式 / 級別：</div>
+      <select id="input-start-level" class="level-select" style="margin-bottom:8px;">
+        <option value="raid">🌍 全班共鬥世界王（期末單字大魔王）</option>
+        <option value="1" selected>Lv.1（草原 — 史萊姆王）</option>
+        <option value="2">Lv.2（草原 — 史萊姆王）</option>
+        <option value="3">Lv.3（草原 — 史萊姆王）</option>
+        <option value="4">Lv.4（圖書館 — 符文石像鬼）</option>
+        <option value="5">Lv.5（圖書館 — 符文石像鬼）</option>
+        <option value="6">Lv.6（圖書館 — 符文石像鬼）</option>
+        <option value="7">Lv.7（魔王城 — 暗黑文法魔王）</option>
+        <option value="8">Lv.8（魔王城 — 暗黑文法魔王）</option>
+        <option value="9">Lv.9（魔王城 — 暗黑文法魔王）</option>
+      </select>
 
-      <div style="font-size:14px; margin-bottom:10px; color:var(--gold); font-weight:700;">選擇你的職業：</div>
+      <div class="section-label">2. 選擇你的職業：</div>
       <div class="class-grid">
         <button class="class-btn active" data-class="knight" onclick="selectClass(this)">
           <img src="assets/heroes/hero_knight_m_idle.png" alt="騎士" onerror="this.style.display='none'" />
@@ -671,26 +680,45 @@
         </div>
       </div>
 
+      <div class="section-label">3. 選擇陪伴精靈：</div>
+      <div class="pet-grid">
+        <button class="pet-btn active" data-pet="owl" onclick="selectPet(this)">
+          <img src="assets/pets/pet_owl_scholar_idle.png" alt="貓頭鷹" onerror="this.style.display='none'" />
+          <span>🦉 貓頭鷹學者</span>
+          <small>XP +15%</small>
+        </button>
+        <button class="pet-btn" data-pet="dragon" onclick="selectPet(this)">
+          <img src="assets/pets/pet_dragon_scribe_idle.png" alt="小火龍" onerror="this.style.display='none'" />
+          <span>🐉 小火龍書記</span>
+          <small>追擊 +25 傷害</small>
+        </button>
+        <button class="pet-btn" data-pet="book" onclick="selectPet(this)">
+          <img src="assets/pets/pet_book_spirit_idle.png" alt="魔法書" onerror="this.style.display='none'" />
+          <span>📖 魔法書本</span>
+          <small>刪 1 個錯項</small>
+        </button>
+      </div>
+
       <button class="btn-primary" onclick="startGame()">開始冒險！</button>
     </div>
   </div>
 
-  <!-- 遊戲主畫面 -->
+  <!-- 遊戲主畫面（精簡版：不再顯示等級與精靈切換選單） -->
   <div id="game-container">
     <div class="top-bar">
       <div class="player-info">
         <span class="badge-chip" id="hud-hero-name">騎士：小明</span>
-        <div class="stats-group">
-          <span>XP：<strong id="hud-xp" style="color:var(--xp-green);">0</strong></span>
-          <span>連擊：<strong id="hud-combo" style="color:var(--gold);">0</strong></span>
-          <span>段位：<strong id="hud-rank">見習勇者</strong></span>
-          <span class="sync-status" id="sync-status">⚪ 本機模式</span>
-        </div>
+        <span class="sync-status" id="sync-status">⚪ 本機模式</span>
       </div>
-      <div class="scroll-row" id="level-tabs"></div>
+      <div class="stats-group">
+        <span>XP：<strong id="hud-xp" style="color:var(--xp-green);">0</strong></span>
+        <span>連擊：<strong id="hud-combo" style="color:var(--gold);">0</strong></span>
+        <span>段位：<strong id="hud-rank">見習勇者</strong></span>
+        <button class="btn-back" onclick="backToLogin()">⬅ 返回登入</button>
+      </div>
     </div>
 
-    <!-- 10 天解鎖進度列 -->
+    <!-- 10 天解鎖進度列（僅單人關卡顯示） -->
     <div class="day-tracker" id="day-tracker">
       <div class="day-header">
         <div style="font-weight:700; color:var(--gold);">
@@ -786,7 +814,7 @@
       <div class="feedback-bar" id="feedback-bar"></div>
     </div>
 
-    <!-- 下方資訊卡 -->
+    <!-- 下方資訊卡（精靈改為純狀態顯示） -->
     <div class="bottom-grid">
       <div class="info-card">
         <h3>成就勳章</h3>
@@ -807,12 +835,9 @@
       </div>
 
       <div class="info-card">
-        <h3>陪伴精靈</h3>
-        <select id="pet-select" onchange="changePet(this.value)" style="width:100%; padding:10px; background:#0d1326; color:#fff; border:2px solid #3b4f85; border-radius:8px; font-size:14px;">
-          <option value="owl">🦉 貓頭鷹學者</option>
-          <option value="dragon">🐉 小火龍書記</option>
-          <option value="book">📖 魔法書本精靈</option>
-        </select>
+        <h3>出戰陪伴精靈</h3>
+        <img id="pet-card-img" src="assets/pets/pet_owl_scholar_idle.png" alt="pet" style="width:62px; height:62px; object-fit:contain;" onerror="this.style.display='none'" />
+        <div id="pet-card-label" style="font-size:13px; color:#7bed9f; font-weight:700;">🦉 貓頭鷹學者（XP +15%）</div>
       </div>
 
       <div class="info-card">
@@ -825,9 +850,9 @@
 
   <script>
     // =========================================================================
-    // ★ 部署 Google Apps Script 後，把產生的 /exec 網址貼在這裡即可啟用雲端同步與共鬥！
+    // ★ 把剛剛部署好 Google Apps Script 產生的 /exec 網址貼在這裡！
     // =========================================================================
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwCHBBZGhDnHNWeC4k3Z27Vy5dc_QEbJbNN77Z3WwEPbZURWhWyMQFh2KDa-_wUgioW/exec';
+    const API_URL = '';
 
     const HERO_IMAGES = {
       knight: 'assets/heroes/hero_knight_m_idle.png',
@@ -865,6 +890,12 @@
       book:   'assets/pets/pet_book_spirit_idle.png'
     };
 
+    const PET_LABELS = {
+      owl:    '🦉 貓頭鷹學者（XP +15%）',
+      dragon: '🐉 小火龍書記（追擊 +25 傷害）',
+      book:   '📖 魔法書本精靈（刪 1 個錯項）'
+    };
+
     const ZONES = {
       1: { name: '單字史萊姆王', bg: 'assets/bg/bg_meadow_lv1_3.jpg', bossP1: 'assets/boss/boss_slime_king_p1.png', bossP2: 'assets/boss/boss_slime_king_p1.png', maxHp: 500, fallback: '💧' },
       2: { name: '符文石像鬼', bg: 'assets/bg/bg_library_lv4_6.jpg', bossP1: 'assets/boss/boss_gargoyle_tablet_p1.png', bossP2: 'assets/boss/boss_gargoyle_tablet_p1.png', maxHp: 700, fallback: '🗿' },
@@ -893,6 +924,7 @@
     let state = {
       passcode: '701-01',
       heroClass: 'knight',
+      pet: 'owl',
       name: '小明',
       level: 1,
       zone: 1,
@@ -916,7 +948,6 @@
       }
     }
 
-    // 每位同學獨立存檔 key（綁定 PASS CODE）
     function getStorageKey() {
       const code = (state.passcode || 'guest').trim().toUpperCase();
       return `vocab_rpg_v3_${code}`;
@@ -945,7 +976,6 @@
       return { unlockedDay, selectedDay };
     }
 
-    // 雲端 API 溝通函式
     async function syncPlayerToCloud() {
       const statusEl = document.getElementById('sync-status');
       if (!API_URL) { statusEl.textContent = '⚪ 本機模式'; return; }
@@ -1105,11 +1135,24 @@
       playTone(520, 0.08);
     }
 
+    function selectPet(btn) {
+      document.querySelectorAll('.pet-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.pet = btn.dataset.pet;
+      playTone(600, 0.08);
+    }
+
+    function backToLogin() {
+      if (raidTimer) { clearInterval(raidTimer); raidTimer = null; }
+      document.getElementById('game-container').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+    }
+
     async function startGame() {
       await loadExternalJson();
       state.passcode = document.getElementById('input-passcode').value.trim() || 'guest';
       state.name = document.getElementById('input-name').value.trim() || '無名勇者';
-      const startLv = Number(document.getElementById('input-start-level').value) || 1;
+      const target = document.getElementById('input-start-level').value;
 
       const local = loadProgress();
       state.xp = local.xp || 0;
@@ -1128,43 +1171,32 @@
       document.getElementById('hero-fallback').style.display = 'none';
       heroImg.src = HERO_IMAGES[state.heroClass] || HERO_IMAGES.knight;
 
+      // 套用登入頁選好的精靈
+      const petSrc = PET_IMAGES[state.pet] || PET_IMAGES.owl;
+      const petImg = document.getElementById('pet-sprite');
+      petImg.style.display = 'block';
+      document.getElementById('pet-fallback').style.display = 'none';
+      petImg.src = petSrc;
+      document.getElementById('pet-card-img').src = petSrc;
+      document.getElementById('pet-card-img').style.display = 'block';
+      document.getElementById('pet-card-label').textContent = PET_LABELS[state.pet] || PET_LABELS.owl;
+
       document.getElementById('login-screen').style.display = 'none';
       document.getElementById('game-container').style.display = 'flex';
 
       updateHeroHpUI();
-      switchLevel(startLv);
-      playTone(660, 0.15);
-    }
 
-    function changePet(petKey) {
-      const petImg = document.getElementById('pet-sprite');
-      petImg.style.display = 'block';
-      document.getElementById('pet-fallback').style.display = 'none';
-      petImg.src = PET_IMAGES[petKey] || PET_IMAGES.owl;
-    }
-
-    function renderLevelTabs() {
-      const container = document.getElementById('level-tabs');
-      container.innerHTML = '';
-
-      const raidBtn = document.createElement('button');
-      raidBtn.className = 'raid-tab' + (state.isRaid ? ' active' : '');
-      raidBtn.textContent = '🌍 共鬥世界王';
-      raidBtn.onclick = enterRaidMode;
-      container.appendChild(raidBtn);
-
-      for (let lv = 1; lv <= 9; lv++) {
-        const btn = document.createElement('button');
-        btn.className = 'level-tab' + (!state.isRaid && state.level === lv ? ' active' : '');
-        btn.textContent = `Lv.${lv}`;
-        btn.onclick = () => switchLevel(lv);
-        container.appendChild(btn);
+      if (target === 'raid') {
+        enterRaidMode();
+      } else {
+        switchLevel(Number(target) || 1);
       }
+      playTone(660, 0.15);
     }
 
     function enterRaidMode() {
       state.isRaid = true;
-      renderLevelTabs();
+      state.level = 9;
       document.getElementById('day-tracker').style.display = 'none';
       document.getElementById('raid-board').style.display = 'block';
       document.getElementById('battle-arena').classList.add('raid-mode');
@@ -1244,7 +1276,7 @@
       state.zone = level <= 3 ? 1 : (level <= 6 ? 2 : 3);
       const z = ZONES[state.zone];
       state.maxHp = z.maxHp; state.hp = z.maxHp;
-      renderLevelTabs(); renderDayTracker();
+      renderDayTracker();
       document.getElementById('battle-arena').style.backgroundImage = `url('${z.bg}')`;
       document.getElementById('boss-name').textContent = `👑 Lv.${level} ${z.name}`;
       const bossImg = document.getElementById('boss-sprite');
@@ -1372,9 +1404,18 @@
 
     function renderOptions(options) {
       const grid = document.getElementById('options-grid');
+      let hiddenOne = false;
       options.forEach(opt => {
         const btn = document.createElement('button');
-        btn.className = 'option-btn'; btn.textContent = opt;
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        // 魔法書本精靈被動：自動刪去 1 個錯誤選項
+        if (state.pet === 'book' && !hiddenOne && opt !== state.currentQ.answer) {
+          btn.style.opacity = '0.35';
+          btn.style.textDecoration = 'line-through';
+          btn.disabled = true;
+          hiddenOne = true;
+        }
         btn.onclick = () => checkAnswer(btn, opt);
         grid.appendChild(btn);
       });
@@ -1403,8 +1444,12 @@
 
         let dmg = isCrit ? Math.round(baseDmg * 1.5) : baseDmg;
         if (state.heroClass === 'mage') dmg = Math.round(dmg * 1.3);
+        // 小火龍書記被動：追擊 +25 傷害
+        if (state.pet === 'dragon') dmg += 25;
 
-        const xpGain = state.heroClass === 'archer' ? Math.round(dmg * 1.2) : dmg;
+        let xpGain = state.heroClass === 'archer' ? Math.round(dmg * 1.2) : dmg;
+        // 貓頭鷹學者被動：XP +15%
+        if (state.pet === 'owl') xpGain = Math.round(xpGain * 1.15);
         state.xp += xpGain;
 
         if (state.isRaid) {
@@ -1432,7 +1477,6 @@
         }, 160);
         fb.style.color = '#2ed573'; fb.textContent = `答對了！${state.currentQ.note}`;
 
-        // 保存個人進度
         const local = loadProgress();
         local.xp = state.xp; local.combo = state.combo;
         saveProgress(local);
