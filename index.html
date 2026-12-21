@@ -61,7 +61,7 @@
       border: 4px solid var(--gold);
       box-shadow: 0 0 0 4px #000, 0 20px 50px rgba(0, 0, 0, 0.85);
       border-radius: 16px;
-      padding: 28px 24px;
+      padding: 26px 24px;
       max-width: 680px;
       width: 100%;
       text-align: center;
@@ -74,13 +74,13 @@
       text-shadow: 3px 3px 0 #000;
     }
 
-    .login-card p { font-size: 14px; color: #cbd5e1; margin: 0 0 20px; }
+    .login-card p { font-size: 14px; color: #cbd5e1; margin: 0 0 18px; }
 
     .input-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .input-group input {
@@ -97,21 +97,21 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
 
     .class-btn {
       background: #1a2442;
       border: 3px solid #3b4f85;
       border-radius: 12px;
-      padding: 12px 8px;
+      padding: 10px 6px;
       color: #fff;
       cursor: pointer;
       transition: transform 0.15s, border-color 0.15s, background 0.15s;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-size: 15px;
       font-weight: 700;
     }
@@ -122,11 +122,48 @@
       object-fit: contain;
     }
 
+    .class-btn small {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
     .class-btn.active {
       border-color: var(--gold);
       background: #273766;
       transform: translateY(-4px);
       box-shadow: 0 0 18px rgba(246, 196, 83, 0.55);
+    }
+
+    /* 職業詳細說明框 */
+    .class-desc-box {
+      background: #0d1326;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .class-desc-title {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 15px;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .class-desc-tag {
+      background: #25345e;
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-blue);
     }
 
     .btn-primary {
@@ -154,7 +191,6 @@
       gap: 12px;
     }
 
-    /* 頂部狀態列 */
     .top-bar {
       display: flex;
       flex-direction: column;
@@ -189,7 +225,6 @@
       color: var(--gold);
     }
 
-    /* 橫向滑動條（手機版不擠成一團） */
     .scroll-row {
       display: flex;
       gap: 6px;
@@ -322,13 +357,51 @@
       transition: width 0.35s ease-out;
     }
 
+    /* 勇者血條 */
+    .hero-hud {
+      position: absolute;
+      bottom: 10px;
+      left: 24px;
+      width: 180px;
+      z-index: 6;
+    }
+
+    .hero-hp-label {
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 2px 2px 0 #000;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .hero-hp-outer {
+      width: 100%;
+      height: 13px;
+      background: #1a1019;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hero-hp-inner {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #2ed573, #7bed9f);
+      transition: width 0.3s ease-out;
+    }
+
+    .hero-hp-inner.low { background: linear-gradient(90deg, #ff4757, #ff6b81); }
+
+    /* 角色與怪物舞台 */
     .stage-floor {
       position: relative;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       height: 310px;
-      padding: 0 36px 8px;
+      padding: 0 36px 26px;
     }
 
     .hero-zone { position: relative; display: flex; align-items: flex-end; gap: 8px; }
@@ -354,7 +427,8 @@
       100% { transform: translateX(0); }
     }
 
-    .hero-img { width: 210px; height: 210px; object-fit: contain; }
+    .hero-img { width: 210px; height: 210px; object-fit: contain; transition: filter 0.2s; }
+    .hero-img.hurt { filter: brightness(1.8) sepia(1) hue-rotate(-50deg) saturate(5); }
     .pet-img { width: 96px; height: 96px; object-fit: contain; margin-bottom: 85px; animation: floatY 1.8s ease-in-out infinite reverse; }
 
     .boss-zone { position: relative; display: flex; align-items: flex-end; justify-content: center; }
@@ -369,6 +443,13 @@
 
     .boss-img.hit { filter: brightness(2.4) contrast(1.3); transform: translateX(14px) scale(0.95); }
     .boss-img.enraged { filter: saturate(1.35) drop-shadow(0 0 22px rgba(255, 45, 85, 0.9)); }
+    .boss-img.boss-attacking { animation: bossLunge 0.38s ease-out; }
+
+    @keyframes bossLunge {
+      0% { transform: translateX(0); }
+      45% { transform: translateX(-140px) scale(1.1); }
+      100% { transform: translateX(0); }
+    }
 
     .dmg-popup {
       position: absolute;
@@ -385,6 +466,97 @@
       0% { opacity: 1; transform: translateY(0) scale(0.8); }
       30% { transform: translateY(-30px) scale(1.25); }
       100% { opacity: 0; transform: translateY(-85px) scale(1); }
+    }
+
+    /* 必殺全螢幕閃光 */
+    #screen-flash {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    #screen-flash.flash-anim { animation: flashOut 0.45s ease-out; }
+    @keyframes flashOut {
+      0% { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+
+    /* 四職業專屬特效 */
+    .vfx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      overflow: hidden;
+    }
+
+    .vfx-slash {
+      position: absolute;
+      right: 16%;
+      top: 32%;
+      width: 170px;
+      height: 18px;
+      background: linear-gradient(90deg, transparent, #ffd86b, #fff, #ffd86b, transparent);
+      transform: rotate(-35deg) scaleX(0);
+      box-shadow: 0 0 22px #ffbe0b;
+      border-radius: 50%;
+      animation: slashAnim 0.4s ease-out forwards;
+    }
+
+    @keyframes slashAnim {
+      0% { transform: rotate(-35deg) scaleX(0); opacity: 1; }
+      50% { transform: rotate(-35deg) scaleX(1.2); opacity: 1; }
+      100% { transform: rotate(-35deg) scaleX(1.4) translateY(20px); opacity: 0; }
+    }
+
+    .vfx-fireball {
+      position: absolute;
+      left: 22%;
+      top: 52%;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 10%, #ff9f1c 50%, #ff2a5f 100%);
+      box-shadow: 0 0 24px #ff5400, 0 0 40px #ffbe0b;
+      animation: projectileFly 0.38s cubic-bezier(.25,.6,.5,1) forwards;
+    }
+
+    .vfx-arrow {
+      position: absolute;
+      left: 22%;
+      top: 54%;
+      width: 72px;
+      height: 6px;
+      background: linear-gradient(90deg, transparent, #ffd86b, #fff);
+      box-shadow: 0 0 14px #ffe066;
+      border-radius: 4px;
+      animation: projectileFly 0.25s linear forwards;
+    }
+
+    @keyframes projectileFly {
+      0% { transform: translateX(0) scale(0.9); opacity: 1; }
+      85% { transform: translateX(460px) scale(1.2); opacity: 1; }
+      100% { transform: translateX(520px) scale(1.6); opacity: 0; }
+    }
+
+    .vfx-holy {
+      position: absolute;
+      right: 12%;
+      top: 0;
+      width: 96px;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(255,255,200,0.95), rgba(255,230,109,0.6), transparent);
+      box-shadow: 0 0 40px #fff3b0;
+      animation: holyBeam 0.55s ease-out forwards;
+    }
+
+    @keyframes holyBeam {
+      0% { opacity: 0; transform: scaleX(0.2); }
+      30% { opacity: 1; transform: scaleX(1.1); }
+      100% { opacity: 0; transform: scaleX(0.4); }
     }
 
     /* ==================== 答題區 ==================== */
@@ -446,7 +618,7 @@
 
     .feedback-bar { min-height: 24px; font-size: 14px; font-weight: 700; text-align: center; color: var(--gold); }
 
-    /* ==================== 下方收集區（勳章/精靈/寶箱/地圖）==================== */
+    /* ==================== 下方收集區 ==================== */
     .bottom-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -506,17 +678,23 @@
       .login-card h1 { font-size: 22px; }
       .input-group { grid-template-columns: 1fr; }
       .class-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .class-btn img { width: 84px; height: 84px; }
+      .class-btn img { width: 80px; height: 80px; }
 
       #game-container { padding: 8px; gap: 8px; }
-      .battle-arena { height: 290px; padding: 10px 12px; }
+      .battle-arena { height: 295px; padding: 10px 12px; }
       .boss-title-row { font-size: 14px; }
       .hp-bar-outer { height: 18px; }
-      .stage-floor { height: 210px; padding: 0 4px 4px; }
-      .hero-img { width: 120px; height: 120px; }
-      .pet-img { width: 52px; height: 52px; margin-bottom: 50px; }
+      .hero-hud { width: 125px; left: 10px; bottom: 6px; }
+      .stage-floor { height: 215px; padding: 0 4px 20px; }
+      .hero-img { width: 118px; height: 118px; }
+      .pet-img { width: 52px; height: 52px; margin-bottom: 48px; }
       .boss-img { width: 155px; height: 155px; }
       .dmg-popup { font-size: 24px; }
+
+      @keyframes projectileFly {
+        0% { transform: translateX(0); opacity: 1; }
+        100% { transform: translateX(190px) scale(1.3); opacity: 0; }
+      }
 
       .question-text { font-size: 22px; }
       .options-grid { grid-template-columns: 1fr; }
@@ -526,6 +704,9 @@
   </style>
 </head>
 <body>
+
+  <!-- 全螢幕閃光遮罩 -->
+  <div id="screen-flash"></div>
 
   <!-- 登入與選角畫面 -->
   <div id="login-screen">
@@ -541,20 +722,37 @@
         <button class="class-btn active" data-class="knight" onclick="selectClass(this)">
           <img src="assets/heroes/hero_knight_m_idle.png" alt="騎士" onerror="this.style.display='none'" />
           <span>騎士</span>
+          <small>受傷減半</small>
         </button>
         <button class="class-btn" data-class="mage" onclick="selectClass(this)">
           <img src="assets/heroes/hero_mage_f_idle.png" alt="魔導士" onerror="this.style.display='none'" />
           <span>魔導士</span>
+          <small>傷害+30%</small>
         </button>
         <button class="class-btn" data-class="archer" onclick="selectClass(this)">
           <img src="assets/heroes/hero_archer_m_idle.png" alt="弓箭手" onerror="this.style.display='none'" />
           <span>弓箭手</span>
+          <small>2連擊爆擊</small>
         </button>
         <button class="class-btn" data-class="healer" onclick="selectClass(this)">
           <img src="assets/heroes/hero_healer_f_idle.png" alt="牧師" onerror="this.style.display='none'" />
           <span>牧師</span>
+          <small>答對回血</small>
         </button>
       </div>
+
+      <!-- 動態職業說明框 -->
+      <div class="class-desc-box" id="class-desc-box">
+        <div class="class-desc-title">
+          <span id="desc-name">⚔️ 騎士 — 鐵壁防禦</span>
+          <span class="class-desc-tag" id="desc-role">坦型 / 容錯高</span>
+        </div>
+        <div id="desc-text" style="color:#e2e8f0;">
+          答錯被 BOSS 反擊時，受到的傷害減半（<strong>-20 HP → -10 HP</strong>）。<br />
+          <span style="color:#94a3b8;">攻擊特效：金色劍氣斬擊｜適合穩穩練習的新手勇者。</span>
+        </div>
+      </div>
+
       <button class="btn-primary" onclick="startGame()">開始冒險！</button>
     </div>
   </div>
@@ -597,6 +795,8 @@
 
     <!-- 滿版大戰鬥舞台 -->
     <div class="battle-arena" id="battle-arena">
+      <div class="vfx-layer" id="vfx-layer"></div>
+
       <div class="boss-hud">
         <div class="boss-title-row">
           <span id="boss-name">👑 Lv.1 單字史萊姆王</span>
@@ -624,6 +824,17 @@
           <img id="boss-sprite" class="boss-img sprite-img" src="assets/boss/boss_slime_king_p1.png" alt="boss"
                onerror="this.style.display='none'; document.getElementById('boss-fallback').style.display='block';" />
           <span id="boss-fallback" style="display:none; font-size:80px;">👾</span>
+        </div>
+      </div>
+
+      <!-- 勇者血條 -->
+      <div class="hero-hud">
+        <div class="hero-hp-label">
+          <span>❤️ HP</span>
+          <span id="hero-hp-text">100 / 100</span>
+        </div>
+        <div class="hero-hp-outer">
+          <div class="hero-hp-inner" id="hero-hp-bar"></div>
         </div>
       </div>
     </div>
@@ -694,6 +905,29 @@
       healer: 'assets/heroes/hero_healer_f_idle.png'
     };
 
+    const CLASS_INFO = {
+      knight: {
+        title: '⚔️ 騎士 — 鐵壁防禦',
+        role: '坦型 / 容錯高',
+        text: '答錯被 BOSS 反擊時，受到的傷害減半（<strong>-20 HP → -10 HP</strong>）。<br /><span style="color:#94a3b8;">攻擊特效：金色劍氣斬擊｜適合穩穩練習的新手勇者。</span>'
+      },
+      mage: {
+        title: '🔥 魔導士 — 奧術增幅',
+        role: '爆發型 / 高傷害',
+        text: '答對時所有攻擊傷害額外 <strong>+30%</strong>，推王速度最快！<br /><span style="color:#94a3b8;">攻擊特效：高溫火球飛彈｜適合對單字很有信心的勇者。</span>'
+      },
+      archer: {
+        title: '🏹 弓箭手 — 鷹眼狙擊',
+        role: '連擊型 / XP 加成',
+        text: '只需 <strong>連對 2 題</strong> 即可觸發 1.5 倍爆擊，且獲得的 XP 額外 <strong>+20%</strong>！<br /><span style="color:#94a3b8;">攻擊特效：高速金色光箭｜適合喜歡刷連擊與衝段位的勇者。</span>'
+      },
+      healer: {
+        title: '✨ 牧師 — 聖光治癒',
+        role: '續航型 / 自動回血',
+        text: '每次答對自動回復 <strong>+10 HP</strong>，幾乎不怕翻車倒下！<br /><span style="color:#94a3b8;">攻擊特效：神聖天降光柱｜適合挑戰高難度 7～9 級的勇者。</span>'
+      }
+    };
+
     const PET_IMAGES = {
       owl:    'assets/pets/pet_owl_scholar_idle.png',
       dragon: 'assets/pets/pet_dragon_scribe_idle.png',
@@ -737,7 +971,8 @@
 
     let state = {
       heroClass: 'knight', name: '小明', level: 1, zone: 1, mode: 'vocab',
-      hp: 500, maxHp: 500, xp: 0, combo: 0, correctCount: 0, errataCount: 0,
+      hp: 500, maxHp: 500, heroHp: 100, heroMaxHp: 100,
+      xp: 0, combo: 0, correctCount: 0, errataCount: 0,
       currentQ: null, locked: false
     };
 
@@ -807,20 +1042,32 @@
     function selectClass(btn) {
       document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      state.heroClass = btn.dataset.class;
+      const cls = btn.dataset.class;
+      state.heroClass = cls;
+
+      // 更新職業說明框
+      const info = CLASS_INFO[cls];
+      if (info) {
+        document.getElementById('desc-name').textContent = info.title;
+        document.getElementById('desc-role').textContent = info.role;
+        document.getElementById('desc-text').innerHTML = info.text;
+      }
       playTone(520, 0.08);
     }
 
     async function startGame() {
       await loadExternalJson();
       state.name = document.getElementById('input-name').value.trim() || '無名勇者';
-      document.getElementById('hud-hero-name').textContent = `勇者：${state.name}`;
+      state.heroHp = state.heroMaxHp;
+      const clsLabel = { knight: '騎士', mage: '魔導士', archer: '弓箭手', healer: '牧師' }[state.heroClass] || '勇者';
+      document.getElementById('hud-hero-name').textContent = `${clsLabel}：${state.name}`;
       const heroImg = document.getElementById('hero-sprite');
       heroImg.style.display = 'block';
       document.getElementById('hero-fallback').style.display = 'none';
       heroImg.src = HERO_IMAGES[state.heroClass] || HERO_IMAGES.knight;
       document.getElementById('login-screen').style.display = 'none';
       document.getElementById('game-container').style.display = 'flex';
+      updateHeroHpUI();
       switchLevel(1);
       playTone(660, 0.15);
     }
@@ -932,6 +1179,65 @@
       }
     }
 
+    function updateHeroHpUI() {
+      const hp = state.heroHp ?? 100;
+      const max = state.heroMaxHp ?? 100;
+      const pct = Math.max(0, (hp / max) * 100);
+      const bar = document.getElementById('hero-hp-bar');
+      bar.style.width = `${pct}%`;
+      bar.classList.toggle('low', pct <= 35);
+      document.getElementById('hero-hp-text').textContent = `${hp} / ${max}`;
+    }
+
+    function playSkillVFX(heroClass, isUltimate) {
+      const layer = document.getElementById('vfx-layer');
+      const el = document.createElement('div');
+      if (heroClass === 'knight') el.className = 'vfx-slash';
+      else if (heroClass === 'mage') el.className = 'vfx-fireball';
+      else if (heroClass === 'archer') el.className = 'vfx-arrow';
+      else el.className = 'vfx-holy';
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 600);
+
+      if (isUltimate) {
+        const flash = document.getElementById('screen-flash');
+        flash.classList.remove('flash-anim');
+        void flash.offsetWidth;
+        flash.classList.add('flash-anim');
+      }
+    }
+
+    function triggerBossCounter() {
+      const bossImg = document.getElementById('boss-sprite');
+      const heroImg = document.getElementById('hero-sprite');
+      const arena = document.getElementById('battle-arena');
+
+      bossImg.classList.remove('boss-attacking');
+      void bossImg.offsetWidth;
+      bossImg.classList.add('boss-attacking');
+
+      setTimeout(() => {
+        heroImg.classList.add('hurt');
+        arena.classList.add('arena-shake');
+        // 騎士被動技能：受傷減半
+        const bossDmg = state.heroClass === 'knight' ? 10 : 20;
+        state.heroHp = Math.max(0, state.heroHp - bossDmg);
+        updateHeroHpUI();
+        playTone(150, 0.28, 'sawtooth');
+
+        setTimeout(() => {
+          heroImg.classList.remove('hurt');
+          arena.classList.remove('arena-shake');
+          bossImg.classList.remove('boss-attacking');
+          if (state.heroHp <= 0) {
+            alert('💀 勇者暫時倒下了！點擊確定立即滿血復活再戰！');
+            state.heroHp = state.heroMaxHp;
+            updateHeroHpUI();
+          }
+        }, 300);
+      }, 180);
+    }
+
     function setMode(mode, btn) {
       state.mode = mode;
       document.querySelectorAll('.mode-btn[data-mode]').forEach(b => b.classList.remove('active'));
@@ -1000,23 +1306,44 @@
         btn.classList.add('correct');
         state.combo++; state.correctCount++;
         if (state.mode === 'errata') state.errataCount++;
+
         const baseDmg = state.mode === 'errata' ? 200 : (state.mode === 'cloze' ? 150 : 100);
-        const dmg = state.combo >= 3 ? Math.round(baseDmg * 1.5) : baseDmg;
-        state.hp = Math.max(0, state.hp - dmg); state.xp += dmg;
+        // 弓箭手連對 2 題就爆擊，其他職業需連對 3 題
+        const critThreshold = state.heroClass === 'archer' ? 2 : 3;
+        const isCrit = state.combo >= critThreshold;
+
+        let dmg = isCrit ? Math.round(baseDmg * 1.5) : baseDmg;
+        // 魔導士傷害額外 +30%
+        if (state.heroClass === 'mage') dmg = Math.round(dmg * 1.3);
+
+        state.hp = Math.max(0, state.hp - dmg);
+        // 弓箭手 XP 額外 +20%
+        const xpGain = state.heroClass === 'archer' ? Math.round(dmg * 1.2) : dmg;
+        state.xp += xpGain;
+
+        // 牧師被動技能：答對自動回復 10 HP
+        if (state.heroClass === 'healer' && state.heroHp < state.heroMaxHp) {
+          state.heroHp = Math.min(state.heroMaxHp, state.heroHp + 10);
+          updateHeroHpUI();
+        }
 
         const heroWrap = document.getElementById('hero-wrapper');
         const bossImg = document.getElementById('boss-sprite');
         const arena = document.getElementById('battle-arena');
         heroWrap.classList.remove('attacking'); void heroWrap.offsetWidth; heroWrap.classList.add('attacking');
+
+        playSkillVFX(state.heroClass, state.mode === 'errata');
+
         setTimeout(() => {
           bossImg.classList.add('hit'); arena.classList.add('arena-shake');
-          spawnDamage(state.combo >= 3 ? `爆擊 -${dmg}!` : `-${dmg}`);
+          spawnDamage(isCrit ? `爆擊 -${dmg}!` : `-${dmg}`);
           playTone(740, 0.14); updateHpUI();
           setTimeout(() => { bossImg.classList.remove('hit'); arena.classList.remove('arena-shake'); }, 260);
         }, 160);
         fb.style.color = '#2ed573'; fb.textContent = `答對了！${state.currentQ.note}`;
       } else {
-        btn.classList.add('wrong'); state.combo = 0; playTone(180, 0.25, 'sawtooth');
+        btn.classList.add('wrong'); state.combo = 0;
+        triggerBossCounter();
         fb.style.color = '#ff6b81'; fb.textContent = `答錯了！正確答案：${state.currentQ.answer}（${state.currentQ.note}）`;
       }
 
@@ -1027,7 +1354,15 @@
       if (state.combo >= 3) document.getElementById('badge-streak').classList.add('unlocked');
       if (state.errataCount >= 1) document.getElementById('badge-bug').classList.add('unlocked');
 
-      setTimeout(() => { if (state.hp <= 0) { state.hp = state.maxHp; updateHpUI(); } nextQuestion(); }, 1500);
+      setTimeout(() => {
+        if (state.hp <= 0) {
+          state.hp = state.maxHp;
+          state.heroHp = state.heroMaxHp;
+          updateHpUI();
+          updateHeroHpUI();
+        }
+        nextQuestion();
+      }, 1500);
     }
   </script>
 </body>
