@@ -918,7 +918,7 @@
     <!-- 下方資訊卡（裝備、精靈進化、寶箱） -->
     <div class="bottom-grid">
       <div class="info-card">
-        <h3>⚔️ 目前裝備</h3>
+        <h3>⚔️ 目前裝備（雲端同步）</h3>
         <div class="equip-row">
           <span>武器</span>
           <strong id="equip-weapon-name" style="color:var(--gold);">新手木劍 (+0)</strong>
@@ -964,7 +964,7 @@
     // =========================================================================
     // ★ 把剛剛部署好 Google Apps Script 產生的 /exec 網址貼在這裡！
     // =========================================================================
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwCHBBZGhDnHNWeC4k3Z27Vy5dc_QEbJbNN77Z3WwEPbZURWhWyMQFh2KDa-_wUgioW/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxFi34qMoWnuqlS7BwK0Znhu9ePSuMuo2uxf9giPXNzRaJJwVcBYeZSffGJJf8_dplU/exec';
 
     const HERO_IMAGES = {
       knight: 'assets/heroes/hero_knight_m_idle.png',
@@ -1224,7 +1224,11 @@
             level: state.level,
             xp: state.xp,
             combo: state.combo,
-            unlockedDay
+            unlockedDay,
+            weaponName: state.weapon?.name || '新手木劍',
+            weaponAtk: state.weapon?.atk || 0,
+            armorName: state.armor?.name || '布衣',
+            armorDef: state.armor?.def || 0
           })
         });
         statusEl.textContent = '🟢 已雲端存檔';
@@ -1239,7 +1243,14 @@
         const res = await fetch(`${API_URL}?action=get_player&passcode=${encodeURIComponent(state.passcode)}`);
         const data = await res.json();
         if (data.ok && data.player) {
-          state.xp = Math.max(state.xp, data.player.xp || 0);
+          const p = data.player;
+          state.xp = Math.max(state.xp, Number(p.xp) || 0);
+          if ((Number(p.weaponAtk) || 0) >= (state.weapon?.atk || 0)) {
+            state.weapon = { name: p.weaponName || '新手木劍', atk: Number(p.weaponAtk) || 0 };
+          }
+          if ((Number(p.armorDef) || 0) >= (state.armor?.def || 0)) {
+            state.armor = { name: p.armorName || '布衣', def: Number(p.armorDef) || 0 };
+          }
           document.getElementById('sync-status').textContent = '🟢 已讀取雲端紀錄';
         }
       } catch (e) {}
@@ -1578,7 +1589,6 @@
       layer.appendChild(el);
       setTimeout(() => el.remove(), 600);
 
-      // 小火龍書記追擊火球動畫
       if (state.pet === 'dragon') {
         const petFire = document.createElement('div');
         petFire.className = 'vfx-pet-fireball';
