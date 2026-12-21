@@ -4,22 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>單字勇者傳說：口袋裡的 9 級大冒險</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Retro Pixel + Traditional Chinese -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --gold: #f5c542;
-      --gold-dark: #b8860b;
-      --panel-bg: rgba(13, 21, 46, 0.92);
-      --panel-border: #d4a63a;
-      --hp-red: #ef4444;
-      --hp-dark: #7f1d1d;
-      --xp-cyan: #38bdf8;
+      --bg-dark: #111625;
+      --panel-bg: rgba(16, 24, 48, 0.92);
+      --gold: #f6c453;
+      --gold-dark: #b3801b;
+      --border-blue: #4e73df;
+      --hp-red: #ff4757;
+      --hp-orange: #ffa502;
+      --xp-green: #2ed573;
+      --text-light: #f8f9fa;
     }
 
     * {
@@ -29,919 +27,1038 @@
 
     body {
       margin: 0;
-      font-family: 'DotGothic16', 'Noto Sans TC', sans-serif;
-      background: #090d1f;
-      color: #f8fafc;
+      padding: 0;
+      font-family: 'Noto Sans TC', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       overflow-x: hidden;
     }
 
-    .font-pixel {
-      font-family: 'Press Start 2P', 'DotGothic16', monospace;
+    /* 像素字體輔助 */
+    .pixel-font {
+      font-family: 'Press Start 2P', 'Noto Sans TC', monospace;
     }
 
-    /* Ornate 16-bit RPG Panel */
-    .rpg-panel {
+    /* 關鍵：自動將白底圖片轉為透明並融入背景 */
+    .sprite-img {
+      mix-blend-mode: multiply;
+      filter: contrast(1.06) saturate(1.05);
+      image-rendering: pixelated;
+      pointer-events: none;
+    }
+
+    /* 登入畫面 */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(rgba(10, 14, 28, 0.65), rgba(10, 14, 28, 0.85)),
+                  url('assets/bg/bg_guild_hall.jpg') center/cover no-repeat,
+                  radial-gradient(circle at center, #1e2d5a, #0b1021);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .login-card {
       background: var(--panel-bg);
-      border: 3px solid var(--panel-border);
-      box-shadow:
-        inset 0 0 0 2px #1e293b,
-        inset 0 0 18px rgba(245, 197, 66, 0.12),
-        0 8px 24px rgba(0, 0, 0, 0.65);
+      border: 4px solid var(--gold);
+      box-shadow: 0 0 0 4px #000, 0 20px 50px rgba(0, 0, 0, 0.8);
       border-radius: 12px;
+      padding: 28px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
     }
 
-    .rpg-btn {
-      background: linear-gradient(180deg, #253666 0%, #162140 100%);
-      border: 2px solid #93c5fd;
-      box-shadow: 0 4px 0 #0f172a, inset 0 1px 0 rgba(255,255,255,0.25);
-      transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s;
+    .login-card h1 {
+      color: var(--gold);
+      font-size: 22px;
+      margin: 0 0 8px;
+      text-shadow: 3px 3px 0 #000;
     }
-    .rpg-btn:hover:not(:disabled) {
+
+    .login-card p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 0 0 20px;
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .input-group input {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 2px solid var(--border-blue);
+      background: #0d1326;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .class-btn {
+      background: #1a2442;
+      border: 2px solid #3b4f85;
+      border-radius: 8px;
+      padding: 8px 4px;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .class-btn img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    .class-btn.active {
       border-color: var(--gold);
-      background: linear-gradient(180deg, #2f4582 0%, #1d2c54 100%);
-      transform: translateY(-1px);
-    }
-    .rpg-btn:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #0f172a;
-    }
-    .rpg-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
+      background: #273766;
+      transform: translateY(-3px);
+      box-shadow: 0 0 12px rgba(246, 196, 83, 0.45);
     }
 
-    .rpg-btn-gold {
-      background: linear-gradient(180deg, #f5c542 0%, #c98f12 100%);
-      color: #1e1b0a;
-      border: 2px solid #fef08a;
-      box-shadow: 0 4px 0 #784f04;
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(180deg, #ffd86b, #e0a122);
+      color: #1a1200;
       font-weight: 900;
-    }
-    .rpg-btn-gold:hover:not(:disabled) {
-      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
-    }
-
-    /* Zone Background Gradients (Fallback if local JPG not found) */
-    .bg-zone-1 {
-      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 35%, #4ade80 65%, #166534 100%);
-    }
-    .bg-zone-2 {
-      background: radial-gradient(circle at 50% 25%, #6366f1 0%, #1e1b4b 55%, #0f172a 100%);
-    }
-    .bg-zone-3 {
-      background: radial-gradient(circle at 50% 30%, #991b1b 0%, #3b0764 50%, #09090b 100%);
+      font-size: 16px;
+      border: 3px solid #000;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #8a5e00;
     }
 
-    /* Character Animations */
-    @keyframes idleFloat {
-      0%, 100% { transform: translateY(0px); }
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #8a5e00;
+    }
+
+    /* 遊戲主畫面 */
+    #game-container {
+      width: 100%;
+      max-width: 1220px;
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-bg);
+      border: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 16px;
+      gap: 10px;
+    }
+
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+    }
+
+    .badge-chip {
+      background: #25345e;
+      border: 2px solid var(--gold);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .level-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .level-tab {
+      background: #1a2442;
+      color: #cbd5e1;
+      border: 2px solid #3c5082;
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .level-tab.active {
+      background: var(--gold);
+      color: #1a1200;
+      border-color: #000;
+    }
+
+    /* 主布局 */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr 220px;
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .side-panel {
+      background: var(--panel-bg);
+      border: 3px solid var(--border-blue);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .side-panel h3 {
+      margin: 0;
+      font-size: 14px;
+      color: var(--gold);
+      border-bottom: 2px solid #2e4378;
+      padding-bottom: 6px;
+      text-align: center;
+    }
+
+    .badge-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .badge-item {
+      background: #111830;
+      border: 2px solid #2d3e6e;
+      border-radius: 6px;
+      padding: 4px;
+      text-align: center;
+      font-size: 10px;
+      opacity: 0.35;
+      transition: all 0.2s;
+    }
+
+    .badge-item.unlocked {
+      opacity: 1;
+      border-color: var(--gold);
+      box-shadow: 0 0 8px rgba(246, 196, 83, 0.5);
+    }
+
+    .badge-item img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    /* 戰鬥舞台 */
+    .battle-arena {
+      position: relative;
+      height: 360px;
+      border: 4px solid var(--gold);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1a2342 center/cover no-repeat;
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 20px;
+    }
+
+    .arena-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    /* BOSS 血條 */
+    .boss-hud {
+      z-index: 5;
+      width: 100%;
+    }
+
+    .boss-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      text-shadow: 2px 2px 0 #000;
+      margin-bottom: 6px;
+    }
+
+    .hp-bar-outer {
+      width: 100%;
+      height: 22px;
+      background: #1a1019;
+      border: 3px solid var(--gold);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hp-bar-inner {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--hp-red), var(--hp-orange));
+      transition: width 0.35s ease-out;
+    }
+
+    /* 角色與怪物舞台 */
+    .stage-floor {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      height: 240px;
+      padding: 0 24px 10px;
+    }
+
+    .hero-zone {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .hero-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: floatY 2.4s ease-in-out infinite;
+    }
+
+    .hero-wrapper.attacking {
+      animation: lunge 0.35s ease-out;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-6px); }
     }
-    @keyframes petHover {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-10px) rotate(2deg); }
-    }
-    @keyframes heroLunge {
-      0% { transform: translateX(0) scale(1); }
-      35% { transform: translateX(95px) scale(1.12); filter: brightness(1.3); }
-      65% { transform: translateX(85px) scale(1.08); }
-      100% { transform: translateX(0) scale(1); }
-    }
-    @keyframes bossIdle {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-8px) scale(1.02); }
-    }
-    @keyframes bossHit {
-      0% { transform: translateX(0); filter: brightness(3) contrast(1.4); }
-      20% { transform: translateX(14px); filter: brightness(4); }
-      40% { transform: translateX(-12px); filter: brightness(2.5); }
-      60% { transform: translateX(8px); }
-      80% { transform: translateX(-4px); }
-      100% { transform: translateX(0); filter: brightness(1); }
-    }
-    @keyframes screenShake {
-      0%, 100% { transform: translate(0, 0); }
-      20% { transform: translate(-6px, 4px); }
-      40% { transform: translate(6px, -4px); }
-      60% { transform: translate(-4px, -3px); }
-      80% { transform: translate(4px, 3px); }
-    }
-    @keyframes dmgPop {
-      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.6); }
-      18% { opacity: 1; transform: translate(-50%, -20px) scale(1.35); }
-      80% { opacity: 1; transform: translate(-50%, -58px) scale(1.05); }
-      100% { opacity: 0; transform: translate(-50%, -82px) scale(0.9); }
-    }
-    @keyframes slashSweep {
-      0% { opacity: 0; transform: scale(0.4) rotate(-35deg); }
-      35% { opacity: 1; transform: scale(1.25) rotate(12deg); }
-      100% { opacity: 0; transform: scale(1.5) rotate(28deg); }
-    }
-    @keyframes enragedAura {
-      0%, 100% { box-shadow: 0 0 28px rgba(239, 68, 68, 0.7), 0 0 60px rgba(168, 85, 247, 0.5); }
-      50% { box-shadow: 0 0 46px rgba(239, 68, 68, 0.95), 0 0 90px rgba(168, 85, 247, 0.85); }
-    }
-    @keyframes badgeShine {
-      0%, 100% { filter: brightness(1); }
-      50% { filter: brightness(1.35) drop-shadow(0 0 8px #facc15); }
+
+    @keyframes lunge {
+      0% { transform: translateX(0); }
+      45% { transform: translateX(95px) scale(1.08); }
+      100% { transform: translateX(0); }
     }
 
-    .anim-idle { animation: idleFloat 2.6s ease-in-out infinite; }
-    .anim-pet { animation: petHover 2.1s ease-in-out infinite; }
-    .anim-lunge { animation: heroLunge 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .anim-boss-idle { animation: bossIdle 3s ease-in-out infinite; }
-    .anim-boss-hit { animation: bossHit 0.38s ease-out; }
-    .anim-shake { animation: screenShake 0.3s ease-in-out; }
-    .anim-dmg { animation: dmgPop 0.95s ease-out forwards; }
-    .anim-slash { animation: slashSweep 0.4s ease-out forwards; }
-    .boss-enraged {
-      animation: enragedAura 1.2s ease-in-out infinite;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(168,85,247,0.4) 0%, rgba(239,68,68,0.18) 60%, transparent 80%);
+    .hero-img {
+      width: 165px;
+      height: 165px;
+      object-fit: contain;
     }
-    .badge-unlocked {
-      animation: badgeShine 2.4s ease-in-out infinite;
+
+    .pet-img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      margin-bottom: 58px;
+      animation: floatY 1.8s ease-in-out infinite reverse;
     }
-    .badge-locked {
-      filter: grayscale(1) brightness(0.45);
-      opacity: 0.65;
+
+    .boss-zone {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .boss-img {
+      width: 225px;
+      height: 225px;
+      object-fit: contain;
+      transition: transform 0.2s, filter 0.2s;
+      animation: floatY 3s ease-in-out infinite;
+    }
+
+    .boss-img.hit {
+      filter: brightness(2.6) contrast(1.4);
+      transform: translateX(12px) scale(0.95);
+    }
+
+    .boss-img.enraged {
+      filter: contrast(1.12) saturate(1.25) drop-shadow(0 0 18px rgba(255, 45, 85, 0.85));
+    }
+
+    /* 浮動傷害數字 */
+    .dmg-popup {
+      position: absolute;
+      font-weight: 900;
+      font-size: 28px;
+      color: #ffeb3b;
+      text-shadow: 3px 3px 0 #000, -1px -1px 0 #e60023;
+      pointer-events: none;
+      animation: popupUp 0.9s ease-out forwards;
+      z-index: 20;
+    }
+
+    @keyframes popupUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      30% { transform: translateY(-28px) scale(1.25); }
+      100% { opacity: 0; transform: translateY(-75px) scale(1); }
+    }
+
+    /* 答題互動區 */
+    .quiz-panel {
+      background: var(--panel-bg);
+      border: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mode-btn {
+      background: #1a2442;
+      color: #cbd5e1;
+      border: 2px solid #3c5082;
+      border-radius: 6px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mode-btn.active {
+      background: #4e73df;
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    .question-box {
+      background: #0d1326;
+      border: 2px solid #3b4f85;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .question-text {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .question-sub {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .option-btn {
+      background: #1e2a4d;
+      border: 2px solid #4e73df;
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .option-btn:hover {
+      background: #2b3d70;
+      border-color: var(--gold);
+    }
+
+    .option-btn.correct {
+      background: #1e7e34;
+      border-color: #2ed573;
+    }
+
+    .option-btn.wrong {
+      background: #a71d2a;
+      border-color: #ff4757;
+    }
+
+    .feedback-bar {
+      min-height: 24px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--gold);
+    }
+
+    .chest-box {
+      text-align: center;
+      background: #111830;
+      border: 2px solid #2d3e6e;
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .chest-box img {
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between">
+<body>
 
-  <!-- LOGIN MODAL -->
-  <div id="loginModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="rpg-panel max-w-lg w-full p-6 sm:p-8 text-center relative overflow-hidden">
-      <div class="text-xs tracking-widest text-amber-300 mb-2 font-pixel">RETRO RPG VOCABULARY</div>
-      <h1 class="text-2xl sm:text-3xl font-black text-amber-400 drop-shadow mb-1">單字勇者傳說</h1>
-      <p class="text-sm text-sky-200 mb-5">口袋裡的 9 級大冒險 — 輸入代碼組隊打王！</p>
-
-      <div class="space-y-4 text-left">
-        <div>
-          <label class="block text-xs text-amber-200 mb-1">輸入 PASS CODE（班級座號）</label>
-          <input id="passCodeInput" type="text" value="701-05" maxlength="12"
-            class="w-full px-3 py-2.5 rounded-lg bg-slate-900 border-2 border-sky-400/60 focus:border-amber-400 outline-none text-white font-pixel text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs text-amber-200 mb-1">勇者暱稱</label>
-          <input id="heroNameInput" type="text" value="小翔" maxlength="10"
-            class="w-full px-3 py-2.5 rounded-lg bg-slate-900 border-2 border-sky-400/60 focus:border-amber-400 outline-none text-white text-sm" />
-        </div>
-        <div>
-          <label class="block text-xs text-amber-200 mb-2">選擇你的職業</label>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="classSelector">
-            <button data-class="knight" class="class-opt rpg-btn rounded-lg p-2 text-center border-amber-400 ring-2 ring-amber-400">
-              <div class="text-2xl">🗡️</div>
-              <div class="text-xs font-bold text-amber-200 mt-1">騎士</div>
-            </button>
-            <button data-class="mage" class="class-opt rpg-btn rounded-lg p-2 text-center">
-              <div class="text-2xl">🪄</div>
-              <div class="text-xs font-bold text-sky-200 mt-1">魔導士</div>
-            </button>
-            <button data-class="archer" class="class-opt rpg-btn rounded-lg p-2 text-center">
-              <div class="text-2xl">🏹</div>
-              <div class="text-xs font-bold text-emerald-200 mt-1">弓箭手</div>
-            </button>
-            <button data-class="healer" class="class-opt rpg-btn rounded-lg p-2 text-center">
-              <div class="text-2xl">🏮</div>
-              <div class="text-xs font-bold text-yellow-200 mt-1">牧師</div>
-            </button>
-          </div>
-        </div>
+  <!-- 登入與選角畫面 -->
+  <div id="login-screen">
+    <div class="login-card">
+      <h1>單字勇者傳說</h1>
+      <p>口袋裡的 9 級大冒險 — 輸入 PASS CODE 開始打王！</p>
+      <div class="input-group">
+        <input id="input-passcode" type="text" placeholder="PASS CODE (例: 701-05)" value="701-01" />
+        <input id="input-name" type="text" placeholder="勇者暱稱" value="小明" />
       </div>
-
-      <button id="startGameBtn" class="mt-6 w-full py-3 rounded-xl rpg-btn-gold text-base tracking-wider">
-        ⚔️ 開始冒險！
-      </button>
+      <div style="font-size:13px; margin-bottom:8px; color:var(--gold); font-weight:700;">選擇你的職業：</div>
+      <div class="class-grid">
+        <button class="class-btn active" data-class="knight" onclick="selectClass(this)">
+          <img src="assets/heroes/hero_knight_m_idle.png" alt="騎士" onerror="this.style.display='none'" />
+          <span>騎士</span>
+        </button>
+        <button class="class-btn" data-class="mage" onclick="selectClass(this)">
+          <img src="assets/heroes/hero_mage_f_idle.png" alt="魔導士" onerror="this.style.display='none'" />
+          <span>魔導士</span>
+        </button>
+        <button class="class-btn" data-class="archer" onclick="selectClass(this)">
+          <img src="assets/heroes/hero_archer_m_idle.png" alt="弓箭手" onerror="this.style.display='none'" />
+          <span>弓箭手</span>
+        </button>
+        <button class="class-btn" data-class="healer" onclick="selectClass(this)">
+          <img src="assets/heroes/hero_healer_f_idle.png" alt="牧師" onerror="this.style.display='none'" />
+          <span>牧師</span>
+        </button>
+      </div>
+      <button class="btn-primary" onclick="startGame()">開始冒險！</button>
     </div>
   </div>
 
-  <!-- VICTORY MODAL -->
-  <div id="victoryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="rpg-panel max-w-md w-full p-6 text-center">
-      <div class="text-amber-300 font-pixel text-xs mb-2">STAGE CLEAR!</div>
-      <h2 id="victoryTitle" class="text-2xl font-black text-amber-400 mb-3">擊敗 BOSS！</h2>
-      <div class="flex justify-center my-4">
-        <img id="victoryChestImg" src="assets/ui/ui_chest_gold_open.png" alt="寶箱"
-          class="w-36 h-36 object-contain drop-shadow-[0_0_20px_rgba(250,204,21,0.7)]"
-          onerror="this.style.display='none'; document.getElementById('victoryChestFallback').classList.remove('hidden');" />
-        <div id="victoryChestFallback" class="hidden text-8xl animate-bounce">🎁</div>
+  <!-- 遊戲主畫面 -->
+  <div id="game-container">
+    <!-- 頂部狀態列 -->
+    <div class="top-bar">
+      <div class="player-info">
+        <span class="badge-chip" id="hud-hero-name">勇者：小明</span>
+        <span>XP：<strong id="hud-xp" style="color:var(--xp-green);">0</strong></span>
+        <span>連擊：<strong id="hud-combo" style="color:var(--gold);">0</strong></span>
+        <span>段位：<strong id="hud-rank">見習勇者</strong></span>
       </div>
-      <p id="victoryDesc" class="text-sm text-sky-100 mb-5">獲得大量經驗值與傳說寶箱獎勵！</p>
-      <div class="flex gap-2 justify-center">
-        <button id="nextZoneBtn" class="flex-1 py-2.5 px-4 rounded-xl rpg-btn-gold text-sm">前往下一關 ➡️</button>
-        <button id="replayZoneBtn" class="py-2.5 px-4 rounded-xl rpg-btn text-sm text-white">再打一次</button>
+      <div class="level-tabs">
+        <button class="level-tab active" onclick="switchZone(1)">1-3 級草原</button>
+        <button class="level-tab" onclick="switchZone(2)">4-6 級圖書館</button>
+        <button class="level-tab" onclick="switchZone(3)">7-9 級魔王城</button>
       </div>
+    </div>
+
+    <!-- 中間三欄 -->
+    <div class="main-grid">
+      <!-- 左欄：勳章與寵物 -->
+      <div class="side-panel">
+        <h3>成就勳章</h3>
+        <div class="badge-list">
+          <div class="badge-item" id="badge-perfect">
+            <img src="assets/ui/ui_badge_perfect_score.png" alt="滿分" onerror="this.style.display='none'" />
+            <div>滿分學霸</div>
+          </div>
+          <div class="badge-item" id="badge-streak">
+            <img src="assets/ui/ui_badge_daily_streak.png" alt="連擊" onerror="this.style.display='none'" />
+            <div>連擊達人</div>
+          </div>
+          <div class="badge-item" id="badge-bug">
+            <img src="assets/ui/ui_badge_bug_hunter.png" alt="除錯" onerror="this.style.display='none'" />
+            <div>除錯大師</div>
+          </div>
+        </div>
+        <h3>陪伴精靈</h3>
+        <div style="text-align:center; font-size:12px; color:#cbd5e1;">
+          <select id="pet-select" onchange="changePet(this.value)" style="width:100%; padding:6px; background:#0d1326; color:#fff; border:2px solid #3b4f85; border-radius:6px;">
+            <option value="owl">貓頭鷹學者</option>
+            <option value="dragon">小火龍書記</option>
+            <option value="book">魔法書本精靈</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 中央：華麗戰鬥舞台 -->
+      <div class="battle-arena" id="battle-arena">
+        <div class="boss-hud">
+          <div class="boss-title-row">
+            <span id="boss-name">👑 1-3級 單字史萊姆王</span>
+            <span class="pixel-font" style="font-size:13px;" id="boss-hp-text">500 / 500</span>
+          </div>
+          <div class="hp-bar-outer">
+            <div class="hp-bar-inner" id="boss-hp-bar"></div>
+          </div>
+        </div>
+
+        <div class="stage-floor" id="stage-floor">
+          <!-- 我方英雄與寵物 -->
+          <div class="hero-zone">
+            <img id="pet-sprite" class="pet-img sprite-img" src="assets/pets/pet_owl_scholar_idle.png" alt="pet"
+                 onerror="this.style.display='none'; document.getElementById('pet-fallback').style.display='block';" />
+            <span id="pet-fallback" style="display:none; font-size:42px; margin-bottom:50px;">🦉</span>
+
+            <div class="hero-wrapper" id="hero-wrapper">
+              <img id="hero-sprite" class="hero-img sprite-img" src="assets/heroes/hero_knight_m_idle.png" alt="hero"
+                   onerror="this.style.display='none'; document.getElementById('hero-fallback').style.display='block';" />
+              <span id="hero-fallback" style="display:none; font-size:78px;">⚔️</span>
+            </div>
+          </div>
+
+          <!-- 敵方 BOSS -->
+          <div class="boss-zone" id="boss-zone">
+            <img id="boss-sprite" class="boss-img sprite-img" src="assets/boss/boss_slime_king_p1.png" alt="boss"
+                 onerror="this.style.display='none'; document.getElementById('boss-fallback').style.display='block';" />
+            <span id="boss-fallback" style="display:none; font-size:96px;">👾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右欄：冒險寶箱 -->
+      <div class="side-panel">
+        <h3>關卡寶箱</h3>
+        <div class="chest-box">
+          <img id="chest-sprite" class="sprite-img" src="assets/ui/ui_chest_gold_closed.png" alt="chest"
+               onerror="this.style.display='none'" />
+          <div id="chest-status" style="font-size:12px; color:#cbd5e1; margin-top:4px;">擊敗 BOSS 開啟！</div>
+        </div>
+        <h3>冒險地圖</h3>
+        <img src="assets/bg/bg_world_map.jpg" alt="map" style="width:100%; border-radius:6px; border:2px solid var(--gold);"
+             onerror="this.style.display='none'" />
+      </div>
+    </div>
+
+    <!-- 底部答題區 -->
+    <div class="quiz-panel">
+      <div class="mode-row">
+        <div class="mode-btns">
+          <button class="mode-btn active" data-mode="vocab" onclick="setMode('vocab', this)">【普攻】英翻中</button>
+          <button class="mode-btn" data-mode="cloze" onclick="setMode('cloze', this)">【技能】例句填空</button>
+          <button class="mode-btn" data-mode="errata" onclick="setMode('errata', this)">【必殺】除錯大師</button>
+        </div>
+        <button class="mode-btn" onclick="speakCurrent()" style="border-color:var(--gold); color:var(--gold);">🔊 念出單字</button>
+      </div>
+
+      <div class="question-box">
+        <div class="question-text" id="question-text">準備好了嗎？</div>
+        <div class="question-sub" id="question-sub">請選擇正確答案對 BOSS 發動攻擊！</div>
+      </div>
+
+      <div class="options-grid" id="options-grid"></div>
+      <div class="feedback-bar" id="feedback-bar"></div>
     </div>
   </div>
-
-  <!-- TOP HEADER -->
-  <header class="w-full px-3 sm:px-5 py-2.5 bg-slate-950/90 border-b-2 border-amber-500/70 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2">
-      <span class="text-xl sm:text-2xl">📖</span>
-      <div>
-        <h1 class="text-sm sm:text-lg font-black text-amber-400 leading-tight">單字勇者傳說：口袋裡的 9 級大冒險</h1>
-        <div class="text-[11px] text-sky-300">復古 16-bit 班級共鬥系統（支援本機 assets/ 自動載入）</div>
-      </div>
-    </div>
-    <div class="flex items-center gap-2">
-      <button id="muteBtn" class="rpg-btn px-2.5 py-1.5 rounded-lg text-xs text-amber-200" title="音效開關">🔊 音效</button>
-      <button id="changeClassBtn" class="rpg-btn px-2.5 py-1.5 rounded-lg text-xs text-sky-200">⚙️ 角色</button>
-    </div>
-  </header>
-
-  <!-- MAIN GAME LAYOUT -->
-  <main class="flex-1 w-full max-w-[1440px] mx-auto p-2 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
-
-    <!-- LEFT PANEL: HERO STATUS & BADGES -->
-    <aside class="lg:col-span-3 rpg-panel p-3.5 flex flex-col justify-between gap-3">
-      <div>
-        <div class="flex items-center justify-between border-b border-amber-400/30 pb-2 mb-2.5">
-          <div>
-            <div id="hudName" class="text-base font-black text-amber-300">小翔</div>
-            <div id="hudCode" class="text-[11px] font-pixel text-sky-300">CODE: 701-05</div>
-          </div>
-          <div id="hudRank" class="px-2 py-1 rounded bg-amber-500/20 border border-amber-400/60 text-xs font-bold text-amber-200">
-            見習木劍士
-          </div>
-        </div>
-
-        <!-- XP Bar -->
-        <div class="mb-2.5">
-          <div class="flex justify-between text-xs mb-1">
-            <span class="text-sky-200">經驗值 XP</span>
-            <span id="hudXpText" class="font-pixel text-[11px] text-sky-300">0 / 500</span>
-          </div>
-          <div class="w-full h-3.5 bg-slate-900 rounded-full overflow-hidden border border-sky-400/50">
-            <div id="hudXpBar" class="h-full bg-gradient-to-r from-sky-500 to-cyan-300 transition-all duration-300" style="width: 0%;"></div>
-          </div>
-        </div>
-
-        <!-- Combo & Stats -->
-        <div class="grid grid-cols-2 gap-2 text-center mb-3">
-          <div class="bg-slate-900/80 border border-slate-700 rounded-lg p-2">
-            <div class="text-[11px] text-slate-300">連擊 Combo</div>
-            <div id="hudCombo" class="text-lg font-pixel text-amber-400 mt-0.5">0</div>
-          </div>
-          <div class="bg-slate-900/80 border border-slate-700 rounded-lg p-2">
-            <div class="text-[11px] text-slate-300">答對題數</div>
-            <div id="hudCorrect" class="text-lg font-pixel text-emerald-400 mt-0.5">0</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Badges -->
-      <div>
-        <div class="text-xs font-bold text-amber-300 mb-2 flex items-center justify-between">
-          <span>🏆 成就勳章牆</span>
-          <span class="text-[10px] text-slate-400">答題自動解鎖</span>
-        </div>
-        <div class="grid grid-cols-3 gap-2 text-center">
-          <div id="badgePerfect" class="badge-locked bg-slate-900/80 border border-amber-500/40 rounded-lg p-1.5 transition-all">
-            <img src="assets/ui/ui_badge_perfect_score.png" alt="滿分學霸" class="w-10 h-10 mx-auto object-contain"
-              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-            <div class="hidden text-2xl leading-10">🌟</div>
-            <div class="text-[10px] text-amber-100 mt-0.5">滿分學霸</div>
-          </div>
-          <div id="badgeStreak" class="badge-locked bg-slate-900/80 border border-sky-500/40 rounded-lg p-1.5 transition-all">
-            <img src="assets/ui/ui_badge_daily_streak.png" alt="連續登入" class="w-10 h-10 mx-auto object-contain"
-              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-            <div class="hidden text-2xl leading-10">👟</div>
-            <div class="text-[10px] text-sky-100 mt-0.5">連擊達人</div>
-          </div>
-          <div id="badgeBug" class="badge-locked bg-slate-900/80 border border-purple-500/40 rounded-lg p-1.5 transition-all">
-            <img src="assets/ui/ui_badge_bug_hunter.png" alt="除錯大師" class="w-10 h-10 mx-auto object-contain"
-              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-            <div class="hidden text-2xl leading-10">🔍</div>
-            <div class="text-[10px] text-purple-100 mt-0.5">除錯大師</div>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- CENTER STAGE: BATTLE ARENA -->
-    <section class="lg:col-span-6 flex flex-col gap-3">
-      <div id="battleArena" class="relative rounded-xl overflow-hidden border-[3px] border-amber-400 shadow-2xl min-h-[260px] sm:min-h-[320px] flex flex-col justify-between bg-zone-1 transition-all duration-500">
-        <!-- Background Image Layer -->
-        <img id="arenaBgImg" src="assets/bg/bg_meadow_lv1_3.jpg" alt="戰場背景"
-          class="absolute inset-0 w-full h-full object-cover z-0"
-          onerror="this.style.opacity='0';" />
-        <!-- Subtle Dark Vignette for readability -->
-        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/45 z-[1]"></div>
-
-        <!-- Top BOSS HP Bar -->
-        <div class="relative z-10 p-3">
-          <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1 drop-shadow">
-            <span id="bossName" class="text-amber-300">👑 1-3級 單字史萊姆王</span>
-            <span id="bossPhaseTag" class="hidden px-2 py-0.5 rounded bg-purple-700/90 border border-red-400 text-[10px] text-white animate-pulse">⚠️ 狂暴 P2</span>
-            <span id="bossHpText" class="font-pixel text-[11px] text-white">500 / 500</span>
-          </div>
-          <div class="w-full h-4 sm:h-5 bg-slate-950/90 rounded-full border-2 border-amber-300/80 overflow-hidden shadow-inner">
-            <div id="bossHpBar" class="h-full bg-gradient-to-r from-red-600 via-rose-500 to-orange-400 transition-all duration-300" style="width: 100%;"></div>
-          </div>
-        </div>
-
-        <!-- Sprites Stage -->
-        <div class="relative z-10 flex items-end justify-between px-4 sm:px-10 pb-5 pt-4 flex-1">
-          <!-- Hero + Pet -->
-          <div class="flex items-end gap-1 sm:gap-2 relative">
-            <!-- Pet -->
-            <div id="petWrapper" class="anim-pet mb-10 sm:mb-14">
-              <img id="petImg" src="assets/pets/pet_owl_scholar_idle.png" alt="陪伴精靈"
-                class="w-12 h-12 sm:w-16 sm:h-16 object-contain drop-shadow-[0_4px_10px_rgba(255,255,255,0.4)]"
-                onerror="this.style.display='none'; document.getElementById('petFallback').classList.remove('hidden');" />
-              <div id="petFallback" class="hidden text-4xl sm:text-5xl drop-shadow">🦉</div>
-            </div>
-            <!-- Hero -->
-            <div id="heroWrapper" class="anim-idle">
-              <img id="heroImg" src="assets/heroes/hero_knight_m_idle.png" alt="學生勇者"
-                class="w-24 h-24 sm:w-36 sm:h-36 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.8)]"
-                onerror="this.style.display='none'; document.getElementById('heroFallback').classList.remove('hidden');" />
-              <div id="heroFallback" class="hidden text-6xl sm:text-8xl drop-shadow-lg">🗡️</div>
-            </div>
-          </div>
-
-          <!-- BOSS -->
-          <div id="bossWrapper" class="relative anim-boss-idle flex items-center justify-center p-2">
-            <img id="bossImg" src="assets/boss/boss_slime_king_p1.png" alt="BOSS"
-              class="w-32 h-32 sm:w-48 sm:h-48 object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.85)] transition-all duration-300"
-              onerror="this.style.display='none'; document.getElementById('bossFallback').classList.remove('hidden');" />
-            <div id="bossFallback" class="hidden text-7xl sm:text-9xl drop-shadow-2xl">👾</div>
-
-            <!-- Slash VFX Overlay -->
-            <div id="slashVfx" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center text-6xl sm:text-8xl">
-              ⚡
-            </div>
-            <!-- Floating Damage Anchor -->
-            <div id="dmgContainer" class="pointer-events-none absolute inset-0"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- BOTTOM BATTLE CONSOLE (Question & Choices) -->
-      <div class="rpg-panel p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
-        <!-- Mode Tabs -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap gap-1.5" id="modeTabs">
-            <button data-mode="normal" class="mode-tab rpg-btn-gold px-2.5 py-1.5 rounded-lg text-xs">⚔️ 普攻：英翻中</button>
-            <button data-mode="cloze" class="mode-tab rpg-btn px-2.5 py-1.5 rounded-lg text-xs text-sky-200">✨ 技能：例句克漏字</button>
-            <button data-mode="errata" class="mode-tab rpg-btn px-2.5 py-1.5 rounded-lg text-xs text-purple-200">💥 必殺：除錯大師</button>
-          </div>
-          <button id="speakBtn" class="rpg-btn px-2.5 py-1.5 rounded-lg text-xs text-amber-200 flex items-center gap-1">
-            🔊 朗讀英文
-          </button>
-        </div>
-
-        <!-- Question Display -->
-        <div class="bg-slate-950/80 border-2 border-slate-700 rounded-xl p-3 text-center">
-          <div id="questionMeta" class="text-[11px] text-amber-300 mb-1">【1-3級 單字挑戰】請選出正確中文解釋</div>
-          <div id="questionText" class="text-xl sm:text-2xl font-black text-white tracking-wide">beautiful</div>
-          <div id="questionHint" class="text-xs text-slate-300 mt-1"></div>
-        </div>
-
-        <!-- Feedback Banner -->
-        <div id="feedbackBox" class="hidden rounded-lg px-3 py-2 text-xs sm:text-sm font-bold text-center"></div>
-
-        <!-- Choices Grid -->
-        <div id="choicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
-    </section>
-
-    <!-- RIGHT PANEL: ADVENTURE MAP -->
-    <aside class="lg:col-span-3 rpg-panel p-3.5 flex flex-col justify-between gap-3">
-      <div>
-        <div class="text-sm font-black text-amber-300 border-b border-amber-400/30 pb-2 mb-3 flex items-center justify-between">
-          <span>🗺️ 冒險大陸地圖</span>
-          <span class="text-[10px] text-sky-300">點擊切換區域</span>
-        </div>
-
-        <div class="space-y-2.5" id="zoneMapList">
-          <button data-zone="0" class="zone-btn w-full rpg-btn rounded-xl p-2.5 text-left flex items-center justify-between border-amber-400 ring-2 ring-amber-400/60">
-            <div>
-              <div class="text-xs font-black text-emerald-300">Zone 1｜1-3級</div>
-              <div class="text-sm font-bold text-white">晨光學院草原</div>
-              <div class="text-[10px] text-slate-300">BOSS：單字史萊姆王</div>
-            </div>
-            <span class="text-2xl">🟢</span>
-          </button>
-
-          <button data-zone="1" class="zone-btn w-full rpg-btn rounded-xl p-2.5 text-left flex items-center justify-between">
-            <div>
-              <div class="text-xs font-black text-sky-300">Zone 2｜4-6級</div>
-              <div class="text-sm font-bold text-white">魔法古老圖書館</div>
-              <div class="text-[10px] text-slate-300">BOSS：符文石像鬼</div>
-            </div>
-            <span class="text-2xl">🔮</span>
-          </button>
-
-          <button data-zone="2" class="zone-btn w-full rpg-btn rounded-xl p-2.5 text-left flex items-center justify-between">
-            <div>
-              <div class="text-xs font-black text-rose-300">Zone 3｜7-9級</div>
-              <div class="text-sm font-bold text-white">暗黑文法魔王城</div>
-              <div class="text-[10px] text-slate-300">BOSS：暗黑文法魔王</div>
-            </div>
-            <span class="text-2xl">🔥</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Treasure Chest Box -->
-      <div class="bg-slate-900/80 border-2 border-amber-500/40 rounded-xl p-3 text-center">
-        <div class="text-xs font-bold text-amber-300 mb-1">通關傳說寶箱</div>
-        <img id="mapChestImg" src="assets/ui/ui_chest_gold_closed.png" alt="寶箱"
-          class="w-20 h-20 mx-auto object-contain"
-          onerror="this.style.display='none'; document.getElementById('mapChestFallback').classList.remove('hidden');" />
-        <div id="mapChestFallback" class="hidden text-5xl my-2">🧰</div>
-        <div id="mapChestStatus" class="text-[11px] text-slate-300 mt-1">擊敗當前區域 BOSS 開啟！</div>
-      </div>
-    </aside>
-  </main>
 
   <script>
-    // =========================================================================
-    // 1. GAME DATA (Direct from Pocket Book PDFs + Errata Corrections)
-    // =========================================================================
-    const ZONES = [
-      {
-        id: 0,
-        name: '晨光學院草原',
-        levels: '1-3級',
-        bgClass: 'bg-zone-1',
-        bgImg: 'assets/bg/bg_meadow_lv1_3.jpg',
-        bossName: '單字史萊姆王',
-        bossEmoji: '🫧',
-        bossHp: 500,
+    // ====== 圖片路徑設定（完全對齊 assets/ 資料夾）======
+    const HERO_IMAGES = {
+      knight: 'assets/heroes/hero_knight_m_idle.png',
+      mage:   'assets/heroes/hero_mage_f_idle.png',
+      archer: 'assets/heroes/hero_archer_m_idle.png',
+      healer: 'assets/heroes/hero_healer_f_idle.png'
+    };
+
+    const PET_IMAGES = {
+      owl:    'assets/pets/pet_owl_scholar_idle.png',
+      dragon: 'assets/pets/pet_dragon_scribe_idle.png',
+      book:   'assets/pets/pet_book_spirit_idle.png'
+    };
+
+    const ZONES = {
+      1: {
+        name: '1-3級 單字史萊姆王',
+        bg: 'assets/bg/bg_meadow_lv1_3.jpg',
         bossP1: 'assets/boss/boss_slime_king_p1.png',
         bossP2: 'assets/boss/boss_slime_king_p1.png',
-        petImg: 'assets/pets/pet_owl_scholar_idle.png',
-        petEmoji: '🦉'
+        maxHp: 500,
+        fallback: '💧'
       },
-      {
-        id: 1,
-        name: '魔法古老圖書館',
-        levels: '4-6級',
-        bgClass: 'bg-zone-2',
-        bgImg: 'assets/bg/bg_library_lv4_6.jpg',
-        bossName: '符文石像鬼',
-        bossEmoji: '🗿',
-        bossHp: 700,
+      2: {
+        name: '4-6級 符文石像鬼',
+        bg: 'assets/bg/bg_library_lv4_6.jpg',
         bossP1: 'assets/boss/boss_gargoyle_tablet_p1.png',
         bossP2: 'assets/boss/boss_gargoyle_tablet_p1.png',
-        petImg: 'assets/pets/pet_dragon_scribe_idle.png',
-        petEmoji: '🐉'
+        maxHp: 700,
+        fallback: '🗿'
       },
-      {
-        id: 2,
-        name: '暗黑文法魔王城',
-        levels: '7-9級',
-        bgClass: 'bg-zone-3',
-        bgImg: 'assets/bg/bg_castle_lv7_9.jpg',
-        bossName: '暗黑文法魔王',
-        bossEmoji: '😈',
-        bossHp: 1000,
+      3: {
+        name: '7-9級 暗黑文法魔王',
+        bg: 'assets/bg/bg_castle_lv7_9.jpg',
         bossP1: 'assets/boss/boss_grammar_lord_p1.png',
         bossP2: 'assets/boss/boss_grammar_lord_p2.png',
-        petImg: 'assets/pets/pet_book_spirit_idle.png',
-        petEmoji: '📘'
+        maxHp: 1000,
+        fallback: '👿'
+      }
+    };
+
+    // ====== 精選題庫（已套用 PDF 勘誤表更正）======
+    const VOCAB_BANK = [
+      { word: 'afternoon', zh: '下午', en: 'We will go to a movie this afternoon.', enZh: '今天下午我們要去看電影。' },
+      { word: 'beautiful', zh: '美麗的', en: 'What a beautiful lady!', enZh: '好美麗的小姐！' },
+      { word: 'catch', zh: '接住；抓住', en: 'The dog likes to catch a ball.', enZh: '這隻狗喜歡接球。' },
+      { word: 'clock', zh: '時鐘', en: 'The clock shows 11:00 now.', enZh: '時鐘顯示現在十一點。' },
+      { word: 'daughter', zh: '女兒', en: 'Susan has two daughters.', enZh: 'Susan 有兩個女兒。' },
+      { word: 'early', zh: '早的', en: 'You came too early.', enZh: '你太早來了。' },
+      { word: 'gym', zh: '體育館', en: 'We practice badminton in the gym.', enZh: '我們在體育館裡練習羽毛球。' },
+      { word: 'handsome', zh: '英俊的', en: 'That movie star is so handsome.', enZh: '那個電影明星好英俊！' },
+      { word: 'heavy', zh: '重的', en: 'This dictionary is so heavy.', enZh: '這本字典好重。' },
+      { word: 'pork', zh: '豬肉', en: 'I love pork dumplings.', enZh: '我喜歡豬肉水餃。' },
+      { word: 'spring', zh: '春天', en: "It's warm in spring.", enZh: '春天很溫暖。' },
+      { word: 'start', zh: '開始', en: 'The show will start at six.', enZh: '表演將在六點開始。' }
+    ];
+
+    const ERRATA_BANK = [
+      {
+        wrong: 'She always get good grades.',
+        correct: 'She always gets good grades.',
+        options: ['She always gets good grades.', 'She always getting good grades.', 'She always got good grade.', 'She always get good grade.'],
+        note: '勘誤 3-041：第三人稱單數現在式動詞需加 s。'
+      },
+      {
+        wrong: 'I had sun eggs for breakfast.',
+        correct: 'I had some eggs for breakfast.',
+        options: ['I had some eggs for breakfast.', 'I had sunny eggs for breakfast.', 'I have sun egg for breakfast.', 'I had sum eggs for breakfast.'],
+        note: '勘誤 8-031：原書錯字 sun，應更正為 some。'
+      },
+      {
+        wrong: 'The moon goes round the earth.',
+        correct: 'The moon goes around the earth.',
+        options: ['The moon goes around the earth.', 'The moon go round the earth.', 'The moon going round earth.', 'The moon goes on the earth.'],
+        note: '勘誤 9-049：應使用 around（繞著）。'
+      },
+      {
+        wrong: 'I want cheese in my burger.',
+        correct: 'I want cheese on my burger.',
+        options: ['I want cheese on my burger.', 'I want cheese at my burger.', 'I wants cheese in my burger.', 'I want cheese to my burger.'],
+        note: '勘誤 9-014：漢堡裡的起司介系詞用 on。'
       }
     ];
 
-    const HERO_CLASSES = {
-      knight: { label: '騎士', img: 'assets/heroes/hero_knight_m_idle.png', emoji: '🗡️', slash: '⚔️' },
-      mage:   { label: '魔導士', img: 'assets/heroes/hero_mage_f_idle.png', emoji: '🪄', slash: '✨' },
-      archer: { label: '弓箭手', img: 'assets/heroes/hero_archer_m_idle.png', emoji: '🏹', slash: '🎯' },
-      healer: { label: '牧師', img: 'assets/heroes/hero_healer_f_idle.png', emoji: '🏮', slash: '💫' }
-    };
-
-    const VOCAB_BANK = [
-      // Zone 0 (Lv 1-3)
-      { zone: 0, id: '1-009', w: 'book', m: '書', s: 'This book is very thick.', zh: '這本書很厚。' },
-      { zone: 0, id: '1-022', w: 'happy', m: '快樂的', s: 'I feel happy.', zh: '我覺得很高興。' },
-      { zone: 0, id: '1-053', w: 'park', m: '公園', s: 'Kids like to play in the park.', zh: '小孩喜歡在公園玩。' },
-      { zone: 0, id: '1-086', w: 'zoo', m: '動物園', s: 'We can take the MRT to the zoo.', zh: '我們可以搭捷運去動物園。' },
-      { zone: 0, id: '2-003', w: 'apple', m: '蘋果', s: 'An apple a day keeps the doctor away.', zh: '一天一蘋果，醫生遠離我。' },
-      { zone: 0, id: '2-008', w: 'birthday', m: '生日', s: 'Happy birthday!', zh: '生日快樂！' },
-      { zone: 0, id: '2-015', w: 'classroom', m: '教室', s: 'The students are studying in the classroom.', zh: '學生們在教室裡讀書。' },
-      { zone: 0, id: '2-023', w: 'English', m: '英文', s: 'We have English classes at school.', zh: '我們在學校有英文課。' },
-      { zone: 0, id: '3-010', w: 'bicycle', m: '腳踏車', s: 'Riding a bicycle is a good exercise.', zh: '騎腳踏車是很好的運動。' },
-      { zone: 0, id: '3-041', w: 'grade', m: '成績', s: 'She always gets good grades.', zh: '她總是拿到好成績。' },
-      { zone: 0, id: '3-057', w: 'kick', m: '踢', s: 'Some children are kicking the soccer ball on the playground.', zh: '一些小孩在操場上踢球。' },
-      { zone: 0, id: '3-082', w: 'rainbow', m: '彩虹', s: 'You can see a rainbow after the rain.', zh: '你可以在雨後看到彩虹。' },
-      // Zone 1 (Lv 4-6)
-      { zone: 1, id: '4-001', w: 'act', m: '扮演', s: 'Lisa acts as Snow White in our play.', zh: 'Lisa 在我們的戲劇裡扮演白雪公主。' },
-      { zone: 1, id: '4-013', w: 'bookstore', m: '書店', s: 'You can find that book in the bookstore.', zh: '你可以在書店裡找到那本書。' },
-      { zone: 1, id: '4-017', w: 'bridge', m: '橋', s: 'The Penghu Great Bridge is very famous.', zh: '澎湖跨海大橋很有名。' },
-      { zone: 1, id: '4-028', w: 'dig', m: '挖', s: 'The dog is digging in the ground.', zh: '這隻狗在地上挖土。' },
-      { zone: 1, id: '4-038', w: 'fever', m: '發燒', s: 'I think I have a fever.', zh: '我想我發燒了。' },
-      { zone: 1, id: '4-064', w: 'news', m: '新聞', s: 'Dad watches the news on TV every night.', zh: '爸爸每晚都看電視新聞。' },
-      { zone: 1, id: '4-118', w: 'thirsty', m: '口渴的', s: 'I felt thirsty after doing my exercise.', zh: '運動完我感到口渴。' },
-      { zone: 1, id: '5-040', w: 'dumpling', m: '水餃', s: 'I can eat twenty dumplings at one time.', zh: '我一次可以吃二十個水餃。' },
-      { zone: 1, id: '5-063', w: 'honest', m: '誠實的', s: 'He is an honest man.', zh: '他是個誠實的男人。' },
-      { zone: 1, id: '6-006', w: 'airport', m: '機場', s: 'Dad will pick me up at the airport.', zh: '爸爸會來機場接我。' },
-      { zone: 1, id: '6-061', w: 'convenient', m: '方便的', s: 'Cars make our life convenient.', zh: '汽車使我們的生活便利。' },
-      { zone: 1, id: '6-241', w: 'special', m: '特別', s: 'My family goes to a good restaurant on special days.', zh: '我們家在特別的日子會去一間好餐廳。' },
-      // Zone 2 (Lv 7-9)
-      { zone: 2, id: '7-001', w: 'afternoon', m: '下午', s: 'We will go to a movie this afternoon.', zh: '今天下午我們要去看電影。' },
-      { zone: 2, id: '7-005', w: 'beautiful', m: '美麗的', s: 'What a beautiful lady!', zh: '好美麗的小姐！' },
-      { zone: 2, id: '7-011', w: 'cell phone', m: '手機', s: 'Your cell phone is ringing.', zh: '你的手機在響。' },
-      { zone: 2, id: '7-015', w: 'clock', m: '時鐘', s: 'The clock shows 11:00 now.', zh: '時鐘顯示現在十一點。' },
-      { zone: 2, id: '7-029', w: 'eraser', m: '橡皮擦', s: 'I need a pencil and an eraser.', zh: '我需要一支鉛筆和一個橡皮擦。' },
-      { zone: 2, id: '7-051', w: 'key', m: '鑰匙', s: "I can't find my keys.", zh: '我找不到我的鑰匙。' },
-      { zone: 2, id: '8-031', w: 'egg', m: '蛋', s: 'I had some eggs for breakfast.', zh: '我吃了一些蛋當早餐。' },
-      { zone: 2, id: '8-064', w: 'pork', m: '豬肉', s: 'I love pork dumplings.', zh: '我喜歡豬肉水餃。' },
-      { zone: 2, id: '8-065', w: 'pretty', m: '漂亮的', s: 'A pretty young woman came in.', zh: '一位美麗又年輕的女人進來了。' },
-      { zone: 2, id: '8-076', w: 'spring', m: '春天', s: "It's warm in spring.", zh: '春天很溫暖。' },
-      { zone: 2, id: '8-077', w: 'start', m: '開始', s: 'The show will start at six.', zh: '這個表演將在六點開始。' },
-      { zone: 2, id: '9-001', w: 'across', m: '橫越；穿過', s: 'There is a post office across the street.', zh: '對街有一間郵局。' },
-      { zone: 2, id: '9-014', w: 'cheese', m: '起司', s: 'I want cheese on my burger.', zh: '我想在漢堡上放起司。' },
-      { zone: 2, id: '9-049', w: 'moon', m: '月亮', s: 'The moon goes around the earth.', zh: '月亮繞著地球轉。' },
-      { zone: 2, id: '9-085', w: 'umbrella', m: '雨傘', s: "Don't forget to bring an umbrella with you.", zh: '別忘了帶上一把傘。' }
-    ];
-
-    // Real Errata "Spot the Error" Challenges
-    const ERRATA_BANK = [
-      { id: '3-041', prompt: '找出錯誤的句子並選出【正確】版：', options: ['She always gets good grades.', 'She always get good grades.', 'She always got good grade.', 'She getting good grades.'], ans: 0, explain: '勘誤 3-041：第三人稱單數 She 需搭配 gets！' },
-      { id: '3-057', prompt: '找出錯誤的句子並選出【正確】版：', options: ['Some children are kicking the soccer on the playground.', 'Some children are kicking the soccer ball on the playground.', 'Some child are kicking the soccer ball.', 'Some children is kicking soccer ball.'], ans: 1, explain: '勘誤 3-057：踢足球要說 kicking the soccer ball！' },
-      { id: '4-001', prompt: '找出錯誤的句子並選出【正確】版：', options: ['Lisa acts Snow White in our play.', 'Lisa act as Snow White in our play.', 'Lisa acts as Snow White in our play.', 'Lisa acting Snow White in our play.'], ans: 2, explain: '勘誤 4-001：扮演某角色需用 acts as！' },
-      { id: '4-028', prompt: '找出錯誤的句子並選出【正確】版：', options: ['The dog is digging in the ground.', 'The dog is digging on the ground.', 'The dog dig in the ground.', 'The dog are digging in ground.'], ans: 0, explain: '勘誤 4-028：在土裡挖掘需用介系詞 in the ground！' },
-      { id: '4-038', prompt: '找出錯誤的句子並選出【正確】版：', options: ["I think I'm having a fever.", 'I think I have fever.', 'I think I has a fever.', 'I think I have a fever.'], ans: 3, explain: '勘誤 4-038：發燒的正確說法是 I have a fever！' },
-      { id: '8-031', prompt: '找出錯誤的句子並選出【正確】版：', options: ['I had sun eggs for breakfast.', 'I had some eggs for breakfast.', 'I have sun egg for breakfast.', 'I had a some eggs for breakfast.'], ans: 1, explain: '勘誤 8-031：原書誤植為 sun eggs，應更正為 some eggs！' },
-      { id: '9-014', prompt: '找出錯誤的句子並選出【正確】版：', options: ['I want cheese in my burger.', 'I want cheeses on my burger.', 'I want cheese on my burger.', 'I wants cheese on my burger.'], ans: 2, explain: '勘誤 9-014：漢堡上加起司需用 on my burger！' },
-      { id: '9-049', prompt: '找出錯誤的句子並選出【正確】版：', options: ['The moon goes around the earth.', 'The moon goes round the earth.', 'The moon go around earth.', 'The moon going around the earth.'], ans: 0, explain: '勘誤 9-049：繞著地球轉應使用 around！' }
-    ];
-
-    // =========================================================================
-    // 2. AUDIO SYNTHESIZER (8-bit Web Audio API — No External Files Needed)
-    // =========================================================================
-    let audioCtx = null;
-    let isMuted = false;
-
-    function playTone(freq, type = 'square', duration = 0.12, vol = 0.12, slideTo = null) {
-      if (isMuted) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + duration);
-        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {}
-    }
-
-    function sfxHit(isCrit) {
-      playTone(isCrit ? 620 : 420, 'sawtooth', 0.14, 0.14, 140);
-      setTimeout(() => playTone(isCrit ? 880 : 580, 'square', 0.16, 0.12), 70);
-    }
-    function sfxWrong() {
-      playTone(180, 'sawtooth', 0.22, 0.14, 110);
-    }
-    function sfxVictory() {
-      [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 'square', 0.22, 0.12), i * 110));
-    }
-
-    // Web Speech API Pronunciation
-    function speakEnglish(text) {
-      if (!('speechSynthesis' in window) || !text) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-US';
-      utter.rate = 0.92;
-      window.speechSynthesis.speak(utter);
-    }
-
-    // =========================================================================
-    // 3. GAME STATE
-    // =========================================================================
-    const state = {
-      name: '小翔',
-      code: '701-05',
+    // ====== 遊戲狀態 ======
+    let state = {
       heroClass: 'knight',
+      name: '小明',
+      zone: 1,
+      mode: 'vocab',
+      hp: 500,
+      maxHp: 500,
       xp: 0,
       combo: 0,
       correctCount: 0,
-      errataSolved: 0,
-      zoneIndex: 0,
-      bossHp: ZONES[0].bossHp,
-      bossMaxHp: ZONES[0].bossHp,
-      bossEnraged: false,
-      mode: 'normal', // normal | cloze | errata
-      currentSpeakText: '',
-      locked: false,
-      clearedZones: new Set()
+      errataCount: 0,
+      currentQ: null,
+      locked: false
     };
 
-    // DOM Helpers
-    const $ = (id) => document.getElementById(id);
-
-    function getRank(xp) {
-      if (xp >= 1500) return '傳說單字聖騎';
-      if (xp >= 1000) return '白金魔導士';
-      if (xp >= 500) return '黃金勇者';
-      if (xp >= 200) return '白銀學徒';
-      return '見習木劍士';
+    // ====== 8-bit 音效 ======
+    function playTone(freq, duration = 0.12, type = 'square') {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
     }
 
-    function updateHUD() {
-      $('hudName').textContent = state.name;
-      $('hudCode').textContent = `CODE: ${state.code}`;
-      $('hudRank').textContent = getRank(state.xp);
-      $('hudCombo').textContent = state.combo;
-      $('hudCorrect').textContent = state.correctCount;
-
-      const xpMod = state.xp % 500;
-      $('hudXpText').textContent = `${state.xp} XP`;
-      $('hudXpBar').style.width = `${Math.min(100, (xpMod / 500) * 100)}%`;
-
-      // Dynamic Badges
-      if (state.correctCount >= 5) $('badgePerfect').classList.replace('badge-locked', 'badge-unlocked');
-      if (state.combo >= 3) $('badgeStreak').classList.replace('badge-locked', 'badge-unlocked');
-      if (state.errataSolved >= 1) $('badgeBug').classList.replace('badge-locked', 'badge-unlocked');
+    function speakCurrent() {
+      if (!state.currentQ || !('speechSynthesis' in window)) return;
+      const text = state.currentQ.speak || state.currentQ.word || '';
+      if (!text) return;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.9;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
     }
 
-    function applyHeroVisuals() {
-      const hc = HERO_CLASSES[state.heroClass];
-      const img = $('heroImg');
-      const fb = $('heroFallback');
-      img.style.display = '';
-      fb.classList.add('hidden');
-      fb.textContent = hc.emoji;
-      img.src = hc.img;
+    // ====== 登入與選角 ======
+    function selectClass(btn) {
+      document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.heroClass = btn.dataset.class;
+      playTone(520, 0.08);
     }
 
-    function loadZone(idx) {
-      state.zoneIndex = idx;
-      const z = ZONES[idx];
-      state.bossHp = z.bossHp;
-      state.bossMaxHp = z.bossHp;
-      state.bossEnraged = false;
+    function startGame() {
+      const nameInput = document.getElementById('input-name').value.trim();
+      state.name = nameInput || '無名勇者';
+      document.getElementById('hud-hero-name').textContent = `勇者：${state.name}`;
 
-      // Update Arena Background
-      const arena = $('battleArena');
-      arena.className = arena.className.replace(/bg-zone-\d/g, '').trim() + ' ' + z.bgClass;
-      const bgImg = $('arenaBgImg');
-      bgImg.style.opacity = '1';
-      bgImg.src = z.bgImg;
+      // 載入選擇的英雄圖片
+      const heroImg = document.getElementById('hero-sprite');
+      const heroFallback = document.getElementById('hero-fallback');
+      heroImg.style.display = 'block';
+      heroFallback.style.display = 'none';
+      heroImg.src = HERO_IMAGES[state.heroClass] || HERO_IMAGES.knight;
 
-      // Update Boss
-      $('bossName').textContent = `👑 ${z.levels} ${z.bossName}`;
-      $('bossPhaseTag').classList.add('hidden');
-      $('bossWrapper').classList.remove('boss-enraged');
-      const bImg = $('bossImg');
-      const bFb = $('bossFallback');
-      bImg.style.display = '';
-      bFb.classList.add('hidden');
-      bFb.textContent = z.bossEmoji;
-      bImg.src = z.bossP1;
-      updateBossHpUI();
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('game-container').style.display = 'flex';
 
-      // Update Pet
-      const pImg = $('petImg');
-      const pFb = $('petFallback');
-      pImg.style.display = '';
-      pFb.classList.add('hidden');
-      pFb.textContent = z.petEmoji;
-      pImg.src = z.petImg;
+      switchZone(1);
+      playTone(660, 0.15);
+    }
 
-      // Highlight Zone Button
-      document.querySelectorAll('.zone-btn').forEach((btn, i) => {
-        if (i === idx) btn.classList.add('border-amber-400', 'ring-2', 'ring-amber-400/60');
-        else btn.classList.remove('border-amber-400', 'ring-2', 'ring-amber-400/60');
+    function changePet(petKey) {
+      const petImg = document.getElementById('pet-sprite');
+      const petFallback = document.getElementById('pet-fallback');
+      petImg.style.display = 'block';
+      petFallback.style.display = 'none';
+      petImg.src = PET_IMAGES[petKey] || PET_IMAGES.owl;
+    }
+
+    function switchZone(zoneId) {
+      state.zone = zoneId;
+      const z = ZONES[zoneId];
+      state.maxHp = z.maxHp;
+      state.hp = z.maxHp;
+
+      document.querySelectorAll('.level-tab').forEach((t, i) => {
+        t.classList.toggle('active', i + 1 === zoneId);
       });
 
-      // Chest State
-      const cleared = state.clearedZones.has(idx);
-      const mcImg = $('mapChestImg');
-      mcImg.src = cleared ? 'assets/ui/ui_chest_gold_open.png' : 'assets/ui/ui_chest_gold_closed.png';
-      $('mapChestFallback').textContent = cleared ? '🎁' : '🧰';
-      $('mapChestStatus').textContent = cleared ? '✅ 寶箱已開啟！' : '擊敗當前區域 BOSS 開啟！';
+      const arena = document.getElementById('battle-arena');
+      arena.style.backgroundImage = `url('${z.bg}')`;
 
+      document.getElementById('boss-name').textContent = `👑 ${z.name}`;
+      const bossImg = document.getElementById('boss-sprite');
+      const bossFallback = document.getElementById('boss-fallback');
+      bossImg.classList.remove('enraged');
+      bossImg.style.display = 'block';
+      bossFallback.style.display = 'none';
+      bossFallback.textContent = z.fallback;
+      bossImg.src = z.bossP1;
+
+      const chest = document.getElementById('chest-sprite');
+      chest.src = 'assets/ui/ui_chest_gold_closed.png';
+      document.getElementById('chest-status').textContent = '擊敗 BOSS 開啟！';
+
+      updateHpUI();
       nextQuestion();
     }
 
-    function updateBossHpUI() {
-      const pct = Math.max(0, (state.bossHp / state.bossMaxHp) * 100);
-      $('bossHpBar').style.width = `${pct}%`;
-      $('bossHpText').textContent = `${Math.max(0, state.bossHp)} / ${state.bossMaxHp}`;
+    function updateHpUI() {
+      const pct = Math.max(0, (state.hp / state.maxHp) * 100);
+      document.getElementById('boss-hp-bar').style.width = `${pct}%`;
+      document.getElementById('boss-hp-text').textContent = `${state.hp} / ${state.maxHp}`;
 
-      // Phase 2 Enraged check (< 50%)
-      if (!state.bossEnraged && pct > 0 && pct <= 50) {
-        state.bossEnraged = true;
-        const z = ZONES[state.zoneIndex];
-        $('bossPhaseTag').classList.remove('hidden');
-        $('bossWrapper').classList.add('boss-enraged');
-        $('bossImg').src = z.bossP2;
-        $('battleArena').classList.add('anim-shake');
-        setTimeout(() => $('battleArena').classList.remove('anim-shake'), 350);
-        spawnDamageText('⚠️ 狂暴 P2 變身！', '#c084fc');
+      // 7-9 級魔王半血進入 P2 狂暴形態
+      if (state.zone === 3 && state.hp <= state.maxHp / 2 && state.hp > 0) {
+        const bossImg = document.getElementById('boss-sprite');
+        if (!bossImg.src.includes('p2.png')) {
+          bossImg.src = ZONES[3].bossP2;
+          bossImg.classList.add('enraged');
+          document.getElementById('feedback-bar').textContent = '⚠️ 暗黑文法魔王進入狂暴二階段！';
+        }
+      }
+
+      if (state.hp <= 0) {
+        document.getElementById('chest-sprite').src = 'assets/ui/ui_chest_gold_open.png';
+        document.getElementById('chest-status').textContent = '🎉 討伐成功！寶箱已開啟！';
       }
     }
 
-    function spawnDamageText(text, color = '#fde047') {
-      const el = document.createElement('div');
-      el.className = 'anim-dmg absolute left-1/2 top-1/3 font-pixel text-lg sm:text-2xl font-black whitespace-nowrap drop-shadow-[0_3px_6px_rgba(0,0,0,0.95)]';
-      el.style.color = color;
-      el.textContent = text;
-      $('dmgContainer').appendChild(el);
-      setTimeout(() => el.remove(), 980);
+    function setMode(mode, btn) {
+      state.mode = mode;
+      document.querySelectorAll('.mode-btn[data-mode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      nextQuestion();
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
     }
 
     function nextQuestion() {
       state.locked = false;
-      $('feedbackBox').classList.add('hidden');
-      const grid = $('choicesGrid');
+      const qText = document.getElementById('question-text');
+      const qSub = document.getElementById('question-sub');
+      const grid = document.getElementById('options-grid');
       grid.innerHTML = '';
 
-      if (state.mode === 'errata') {
-        const q = ERRATA_BANK[Math.floor(Math.random() * ERRATA_BANK.length)];
-        $('questionMeta').textContent = `【💥 必殺技：勘誤除錯 ${q.id}】答對造成 180 巨額傷害！`;
-        $('questionText').textContent = q.prompt;
-        $('questionHint').textContent = '選出符合正確英文文法的句子';
-        state.currentSpeakText = q.options[q.ans];
-        q.options.forEach((opt, i) => {
-          const btn = document.createElement('button');
-          btn.className = 'rpg-btn rounded-xl px-3 py-2.5 text-left text-xs sm:text-sm text-white';
-          btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
-          btn.onclick = () => handleAnswer(i === q.ans, btn, q.explain, 180);
-          grid.appendChild(btn);
-        });
-        return;
-      }
-
-      const pool = VOCAB_BANK.filter(v => v.zone === state.zoneIndex);
-      const item = pool[Math.floor(Math.random() * pool.length)];
-      const distractors = VOCAB_BANK.filter(v => v.w !== item.w)
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 3);
-      const choices = [item, ...distractors].sort(() => Math.random() - 0.5);
-
-      if (state.mode === 'normal') {
-        $('questionMeta').textContent = `【⚔️ 普攻：${ZONES[state.zoneIndex].levels} 單字 ${item.id}】選出正確中文`;
-        $('questionText').textContent = item.w;
-        $('questionHint').textContent = '';
-        state.currentSpeakText = item.w;
-        choices.forEach((c) => {
-          const btn = document.createElement('button');
-          btn.className = 'rpg-btn rounded-xl px-3 py-3 text-sm sm:text-base font-bold text-white';
-          btn.textContent = c.m;
-          btn.onclick = () => handleAnswer(c.w === item.w, btn, `例句：${item.s}（${item.zh}）`, 100);
-          grid.appendChild(btn);
-        });
+      if (state.mode === 'vocab') {
+        const item = VOCAB_BANK[Math.floor(Math.random() * VOCAB_BANK.length)];
+        const distractors = shuffle(VOCAB_BANK.filter(v => v.word !== item.word)).slice(0, 3).map(v => v.zh);
+        const options = shuffle([item.zh, ...distractors]);
+        state.currentQ = { answer: item.zh, speak: item.word, note: `${item.word}：${item.en}` };
+        qText.textContent = item.word;
+        qSub.textContent = '請選出正確的中文意思（普攻 -100）';
+        renderOptions(options);
+      } else if (state.mode === 'cloze') {
+        const item = VOCAB_BANK[Math.floor(Math.random() * VOCAB_BANK.length)];
+        const blanked = item.en.replace(new RegExp(item.word, 'i'), '______');
+        const distractors = shuffle(VOCAB_BANK.filter(v => v.word !== item.word)).slice(0, 3).map(v => v.word);
+        const options = shuffle([item.word, ...distractors]);
+        state.currentQ = { answer: item.word, speak: item.en, note: `${item.enZh}` };
+        qText.textContent = blanked;
+        qSub.textContent = `提示：${item.enZh}（技能 -150）`;
+        renderOptions(options);
       } else {
-        // Cloze mode
-        const regex = new RegExp(`\\b${item.w}\\b`, 'i');
-        const blanked = regex.test(item.s) ? item.s.replace(regex, '______') : `______ (${item.m})`;
-        $('questionMeta').textContent = `【✨ 技能：例句克漏字 ${item.id}】答對造成 130 傷害！`;
-        $('questionText').textContent = blanked;
-        $('questionHint').textContent = `中文提示：${item.zh}`;
-        state.currentSpeakText = item.s;
-        choices.forEach((c) => {
-          const btn = document.createElement('button');
-          btn.className = 'rpg-btn rounded-xl px-3 py-3 text-sm sm:text-base font-bold text-white';
-          btn.textContent = c.w;
-          btn.onclick = () => handleAnswer(c.w === item.w, btn, `完整例句：${item.s}`, 130);
-          grid.appendChild(btn);
-        });
+        const item = ERRATA_BANK[Math.floor(Math.random() * ERRATA_BANK.length)];
+        const options = shuffle(item.options);
+        state.currentQ = { answer: item.correct, speak: item.correct, note: item.note };
+        qText.textContent = `錯誤：${item.wrong}`;
+        qSub.textContent = '請找出正確的更正句子（必殺 -200）';
+        renderOptions(options);
       }
     }
 
-    function handleAnswer(isCorrect, clickedBtn, explanation, baseDmg) {
+    function renderOptions(options) {
+      const grid = document.getElementById('options-grid');
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(btn, opt);
+        grid.appendChild(btn);
+      });
+    }
+
+    function spawnDamage(text) {
+      const zone = document.getElementById('boss-zone');
+      const el = document.createElement('div');
+      el.className = 'dmg-popup';
+      el.textContent = text;
+      el.style.left = `${40 + Math.random() * 60}px`;
+      el.style.top = '30px';
+      zone.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+
+    function checkAnswer(btn, selected) {
       if (state.locked) return;
       state.locked = true;
-      document.querySelectorAll('#choicesGrid button').forEach(b => b.disabled = true);
-
-      const fb = $('feedbackBox');
-      fb.classList.remove('hidden', 'bg-emerald-900/80', 'border-emerald-400', 'text-emerald-200', 'bg-rose-900/80', 'border-rose-400', 'text-rose-200');
+      const fb = document.getElementById('feedback-bar');
+      const isCorrect = selected === state.currentQ.answer;
 
       if (isCorrect) {
+        btn.classList.add('correct');
         state.combo++;
         state.correctCount++;
-        if (state.mode === 'errata') state.errataSolved++;
-        const isCrit = state.combo >= 3;
-        const dmg = isCrit ? Math.round(baseDmg * 1.5) : baseDmg;
+        if (state.mode === 'errata') state.errataCount++;
+
+        const baseDmg = state.mode === 'errata' ? 200 : (state.mode === 'cloze' ? 150 : 100);
+        const dmg = state.combo >= 3 ? Math.round(baseDmg * 1.5) : baseDmg;
+        state.hp = Math.max(0, state.hp - dmg);
         state.xp += dmg;
-        state.bossHp = Math.max(0, state.bossHp - dmg);
 
-        sfxHit(isCrit);
-        clickedBtn.classList.add('!border-emerald-400', '!bg-emerald-800/80');
-        fb.classList.add('bg-emerald-900/80', 'border', 'border-emerald-400', 'text-emerald-200');
-        fb.textContent = `✅ 答對！造成 -${dmg} 傷害${isCrit ? '（Combo 爆擊！）' : ''} ｜ ${explanation}`;
+        // 攻擊與受擊動畫
+        const heroWrap = document.getElementById('hero-wrapper');
+        const bossImg = document.getElementById('boss-sprite');
+        const arena = document.getElementById('battle-arena');
+        heroWrap.classList.remove('attacking');
+        void heroWrap.offsetWidth;
+        heroWrap.classList.add('attacking');
 
-        // Animations
-        const hw = $('heroWrapper');
-        hw.classList.remove('anim-idle');
-        hw.classList.add('anim-lunge');
         setTimeout(() => {
-          hw.classList.remove('anim-lunge');
-          hw.classList.add('anim-idle');
-        }, 460);
+          bossImg.classList.add('hit');
+          arena.classList.add('arena-shake');
+          spawnDamage(state.combo >= 3 ? `爆擊 -${dmg}!` : `-${dmg}`);
+          playTone(740, 0.14);
+          updateHpUI();
+          setTimeout(() => {
+            bossImg.classList.remove('hit');
+            arena.classList.remove('arena-shake');
+          }, 260);
+        }, 160);
 
-        const sv = $('slashVfx');
-        sv.textContent = HERO_CLASSES[state.heroClass].slash;
-        sv.classList.remove('hidden');
-        sv.classList.add('anim-slash');
-        setTimeout(() => { sv.classList.add('hidden'); sv.classList.remove('anim-slash'); }, 420);
-
-        const bw = $('bossWrapper');
-        bw.classList.add('anim-boss-hit');
-        setTimeout(() => bw.classList.remove('anim-boss-hit'), 400);
-
-        spawnDamageText(isCrit ? `CRIT -${dmg}!` : `-${dmg}`, isCrit ? '#facc15' : '#ffffff');
-        updateBossHpUI();
-        updateHUD();
-
-        if (state.bossHp <= 0) {
-          state.clearedZones.add(state.zoneIndex);
-          sfxVictory();
-          setTimeout(showVictory, 650);
-          return;
-        }
+        fb.style.color = '#2ed573';
+        fb.textContent = `答對了！${state.currentQ.note}`;
       } else {
+        btn.classList.add('wrong');
         state.combo = 0;
-        sfxWrong();
-        clickedBtn.classList.add('!border-rose-400', '!bg-rose-900/80');
-        fb.classList.add('bg-rose-900/80', 'border', 'border-rose-400', 'text-rose-200');
-        fb.textContent = `❌ 再接再厲！ ${explanation}`;
-        $('battleArena').classList.add('anim-shake');
-        setTimeout(() => $('battleArena').classList.remove('anim-shake'), 320);
-        updateHUD();
+        playTone(180, 0.25, 'sawtooth');
+        fb.style.color = '#ff6b81';
+        fb.textContent = `答錯了！正確答案：${state.currentQ.answer}（${state.currentQ.note}）`;
       }
 
-      setTimeout(nextQuestion, 1450);
-    }
+      // 更新 HUD 與勳章
+      document.getElementById('hud-xp').textContent = state.xp;
+      document.getElementById('hud-combo').textContent = state.combo;
+      document.getElementById('hud-rank').textContent =
+        state.xp >= 1000 ? '單字魔導士' : (state.xp >= 500 ? '黃金勇者' : '見習勇者');
 
-    function showVictory() {
-      const z = ZONES[state.zoneIndex];
-      $('victoryTitle').textContent = `🎉 擊敗「${z.bossName}」！`;
-      $('victoryDesc').textContent = `獲得通關獎勵！已累計 ${state.xp} XP，目前段位：${getRank(state.xp)}`;
-      $('nextZoneBtn').classList.toggle('hidden', state.zoneIndex >= ZONES.length - 1);
-      $('victoryModal').classList.remove('hidden');
-      $('mapChestImg').src = 'assets/ui/ui_chest_gold_open.png';
-      $('mapChestFallback').textContent = '🎁';
-      $('mapChestStatus').textContent = '✅ 寶箱已開啟！';
-    }
+      if (state.correctCount >= 3) document.getElementById('badge-perfect').classList.add('unlocked');
+      if (state.combo >= 3) document.getElementById('badge-streak').classList.add('unlocked');
+      if (state.errataCount >= 1) document.getElementById('badge-bug').classList.add('unlocked');
 
-    // =========================================================================
-    // 4. EVENT LISTENERS
-    // =========================================================================
-    document.querySelectorAll('.class-opt').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.class-opt').forEach(b => b.classList.remove('border-amber-400', 'ring-2', 'ring-amber-400'));
-        btn.classList.add('border-amber-400', 'ring-2', 'ring-amber-400');
-        state.heroClass = btn.dataset.class;
-      };
-    });
-
-    $('startGameBtn').onclick = () => {
-      state.code = $('passCodeInput').value.trim() || '701-05';
-      state.name = $('heroNameInput').value.trim() || '勇者';
-      $('loginModal').classList.add('hidden');
-      applyHeroVisuals();
-      updateHUD();
-      loadZone(state.zoneIndex);
-    };
-
-    $('changeClassBtn').onclick = () => $('loginModal').classList.remove('hidden');
-
-    $('muteBtn').onclick = () => {
-      isMuted = !isMuted;
-      $('muteBtn').textContent = isMuted ? '🔇 靜音' : '🔊 音效';
-    };
-
-    $('speakBtn').onclick = () => speakEnglish(state.currentSpeakText);
-
-    document.querySelectorAll('.mode-tab').forEach(tab => {
-      tab.onclick = () => {
-        document.querySelectorAll('.mode-tab').forEach(t => {
-          t.className = 'mode-tab rpg-btn px-2.5 py-1.5 rounded-lg text-xs text-sky-200';
-        });
-        tab.className = 'mode-tab rpg-btn-gold px-2.5 py-1.5 rounded-lg text-xs';
-        state.mode = tab.dataset.mode;
+      setTimeout(() => {
+        if (state.hp <= 0) {
+          state.hp = state.maxHp;
+          updateHpUI();
+        }
         nextQuestion();
-      };
-    });
-
-    document.querySelectorAll('.zone-btn').forEach(btn => {
-      btn.onclick = () => loadZone(Number(btn.dataset.zone));
-    });
-
-    $('nextZoneBtn').onclick = () => {
-      $('victoryModal').classList.add('hidden');
-      if (state.zoneIndex < ZONES.length - 1) loadZone(state.zoneIndex + 1);
-    };
-
-    $('replayZoneBtn').onclick = () => {
-      $('victoryModal').classList.add('hidden');
-      loadZone(state.zoneIndex);
-    };
+      }, 1500);
+    }
   </script>
 </body>
 </html>
