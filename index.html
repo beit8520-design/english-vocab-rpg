@@ -16,6 +16,7 @@
       --hp-red: #ff4757;
       --hp-orange: #ffa502;
       --xp-green: #2ed573;
+      --raid-purple: #9b59b6;
       --text-light: #f8f9fa;
     }
 
@@ -35,11 +36,7 @@
     }
 
     .pixel-font { font-family: 'Press Start 2P', 'Noto Sans TC', monospace; }
-
-    .sprite-img {
-      image-rendering: pixelated;
-      pointer-events: none;
-    }
+    .sprite-img { image-rendering: pixelated; pointer-events: none; }
 
     /* ==================== 登入畫面 ==================== */
     #login-screen {
@@ -61,7 +58,7 @@
       border: 4px solid var(--gold);
       box-shadow: 0 0 0 4px #000, 0 20px 50px rgba(0, 0, 0, 0.85);
       border-radius: 16px;
-      padding: 26px 24px;
+      padding: 24px;
       max-width: 680px;
       width: 100%;
       text-align: center;
@@ -74,16 +71,16 @@
       text-shadow: 3px 3px 0 #000;
     }
 
-    .login-card p { font-size: 14px; color: #cbd5e1; margin: 0 0 18px; }
+    .login-card p { font-size: 14px; color: #cbd5e1; margin: 0 0 16px; }
 
     .input-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
-    .input-group input {
+    .input-group input, .level-select {
       padding: 12px 14px;
       border-radius: 8px;
       border: 2px solid var(--border-blue);
@@ -91,6 +88,20 @@
       color: #fff;
       font-size: 15px;
       outline: none;
+      width: 100%;
+    }
+
+    .level-select-wrap {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .level-select-wrap label {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
     }
 
     .class-grid {
@@ -116,17 +127,8 @@
       font-weight: 700;
     }
 
-    .class-btn img {
-      width: 96px;
-      height: 96px;
-      object-fit: contain;
-    }
-
-    .class-btn small {
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 700;
-    }
+    .class-btn img { width: 92px; height: 92px; object-fit: contain; }
+    .class-btn small { color: var(--gold); font-size: 11px; font-weight: 700; }
 
     .class-btn.active {
       border-color: var(--gold);
@@ -135,13 +137,12 @@
       box-shadow: 0 0 18px rgba(246, 196, 83, 0.55);
     }
 
-    /* 職業詳細說明框 */
     .class-desc-box {
       background: #0d1326;
       border: 2px solid var(--gold);
       border-radius: 10px;
       padding: 12px 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       text-align: left;
       font-size: 13px;
       line-height: 1.6;
@@ -210,11 +211,7 @@
       font-size: 14px;
     }
 
-    .stats-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .stats-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
     .badge-chip {
       background: #25345e;
@@ -223,6 +220,15 @@
       padding: 4px 10px;
       font-weight: 700;
       color: var(--gold);
+    }
+
+    .sync-status {
+      font-size: 12px;
+      color: #94a3b8;
+      background: #0d1326;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #334155;
     }
 
     .scroll-row {
@@ -246,10 +252,25 @@
       font-weight: 700;
     }
 
-    .level-tab.active {
-      background: var(--gold);
-      color: #1a1200;
-      border-color: #000;
+    .level-tab.active { background: var(--gold); color: #1a1200; border-color: #000; }
+
+    .raid-tab {
+      flex: 0 0 auto;
+      background: #3d1d54;
+      color: #f3e8ff;
+      border: 2px solid #c084fc;
+      border-radius: 8px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .raid-tab.active {
+      background: linear-gradient(90deg, #9b59b6, #e056fd);
+      color: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(224, 86, 253, 0.7);
     }
 
     /* 10 天解鎖進度列 */
@@ -284,25 +305,9 @@
       cursor: not-allowed;
     }
 
-    .day-pill.unlocked {
-      background: #1e2d5a;
-      color: #e2e8f0;
-      border-color: #4e73df;
-      cursor: pointer;
-    }
-
-    .day-pill.current {
-      background: var(--gold);
-      color: #1a1200;
-      border-color: #000;
-    }
-
-    .day-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .day-pill.unlocked { background: #1e2d5a; color: #e2e8f0; border-color: #4e73df; cursor: pointer; }
+    .day-pill.current { background: var(--gold); color: #1a1200; border-color: #000; }
+    .day-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     /* ==================== 寬版大戰鬥舞台 ==================== */
     .battle-arena {
@@ -319,6 +324,8 @@
       justify-content: space-between;
       padding: 16px 24px;
     }
+
+    .battle-arena.raid-mode { border-color: #e056fd; box-shadow: inset 0 0 50px rgba(155, 89, 182, 0.65); }
 
     .arena-shake { animation: shake 0.35s ease-in-out; }
     @keyframes shake {
@@ -357,44 +364,14 @@
       transition: width 0.35s ease-out;
     }
 
-    /* 勇者血條 */
-    .hero-hud {
-      position: absolute;
-      bottom: 10px;
-      left: 24px;
-      width: 180px;
-      z-index: 6;
-    }
+    .hp-bar-inner.raid-bar { background: linear-gradient(90deg, #8e44ad, #e056fd); }
 
-    .hero-hp-label {
-      font-size: 12px;
-      font-weight: 900;
-      color: #fff;
-      text-shadow: 2px 2px 0 #000;
-      margin-bottom: 3px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .hero-hp-outer {
-      width: 100%;
-      height: 13px;
-      background: #1a1019;
-      border: 2px solid #fff;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .hero-hp-inner {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #2ed573, #7bed9f);
-      transition: width 0.3s ease-out;
-    }
-
+    .hero-hud { position: absolute; bottom: 10px; left: 24px; width: 180px; z-index: 6; }
+    .hero-hp-label { font-size: 12px; font-weight: 900; color: #fff; text-shadow: 2px 2px 0 #000; margin-bottom: 3px; display: flex; justify-content: space-between; }
+    .hero-hp-outer { width: 100%; height: 13px; background: #1a1019; border: 2px solid #fff; border-radius: 999px; overflow: hidden; }
+    .hero-hp-inner { height: 100%; width: 100%; background: linear-gradient(90deg, #2ed573, #7bed9f); transition: width 0.3s ease-out; }
     .hero-hp-inner.low { background: linear-gradient(90deg, #ff4757, #ff6b81); }
 
-    /* 角色與怪物舞台 */
     .stage-floor {
       position: relative;
       display: flex;
@@ -405,22 +382,13 @@
     }
 
     .hero-zone { position: relative; display: flex; align-items: flex-end; gap: 8px; }
-
-    .hero-wrapper {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      animation: floatY 2.4s ease-in-out infinite;
-    }
-
+    .hero-wrapper { position: relative; display: flex; flex-direction: column; align-items: center; animation: floatY 2.4s ease-in-out infinite; }
     .hero-wrapper.attacking { animation: lunge 0.35s ease-out; }
 
     @keyframes floatY {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-7px); }
     }
-
     @keyframes lunge {
       0% { transform: translateX(0); }
       45% { transform: translateX(120px) scale(1.08); }
@@ -432,15 +400,7 @@
     .pet-img { width: 96px; height: 96px; object-fit: contain; margin-bottom: 85px; animation: floatY 1.8s ease-in-out infinite reverse; }
 
     .boss-zone { position: relative; display: flex; align-items: flex-end; justify-content: center; }
-
-    .boss-img {
-      width: 280px;
-      height: 280px;
-      object-fit: contain;
-      transition: transform 0.2s, filter 0.2s;
-      animation: floatY 3s ease-in-out infinite;
-    }
-
+    .boss-img { width: 280px; height: 280px; object-fit: contain; transition: transform 0.2s, filter 0.2s; animation: floatY 3s ease-in-out infinite; }
     .boss-img.hit { filter: brightness(2.4) contrast(1.3); transform: translateX(14px) scale(0.95); }
     .boss-img.enraged { filter: saturate(1.35) drop-shadow(0 0 22px rgba(255, 45, 85, 0.9)); }
     .boss-img.boss-attacking { animation: bossLunge 0.38s ease-out; }
@@ -468,91 +428,45 @@
       100% { opacity: 0; transform: translateY(-85px) scale(1); }
     }
 
-    /* 必殺全螢幕閃光 */
-    #screen-flash {
-      position: fixed;
-      inset: 0;
-      background: #fff;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 200;
-    }
-
+    #screen-flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 200; }
     #screen-flash.flash-anim { animation: flashOut 0.45s ease-out; }
-    @keyframes flashOut {
-      0% { opacity: 0.85; }
-      100% { opacity: 0; }
-    }
+    @keyframes flashOut { 0% { opacity: 0.85; } 100% { opacity: 0; } }
 
-    /* 四職業專屬特效 */
-    .vfx-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 15;
-      overflow: hidden;
-    }
-
+    .vfx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 15; overflow: hidden; }
     .vfx-slash {
-      position: absolute;
-      right: 16%;
-      top: 32%;
-      width: 170px;
-      height: 18px;
+      position: absolute; right: 16%; top: 32%; width: 170px; height: 18px;
       background: linear-gradient(90deg, transparent, #ffd86b, #fff, #ffd86b, transparent);
-      transform: rotate(-35deg) scaleX(0);
-      box-shadow: 0 0 22px #ffbe0b;
-      border-radius: 50%;
+      transform: rotate(-35deg) scaleX(0); box-shadow: 0 0 22px #ffbe0b; border-radius: 50%;
       animation: slashAnim 0.4s ease-out forwards;
     }
-
     @keyframes slashAnim {
       0% { transform: rotate(-35deg) scaleX(0); opacity: 1; }
       50% { transform: rotate(-35deg) scaleX(1.2); opacity: 1; }
       100% { transform: rotate(-35deg) scaleX(1.4) translateY(20px); opacity: 0; }
     }
-
     .vfx-fireball {
-      position: absolute;
-      left: 22%;
-      top: 52%;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+      position: absolute; left: 22%; top: 52%; width: 34px; height: 34px; border-radius: 50%;
       background: radial-gradient(circle, #fff 10%, #ff9f1c 50%, #ff2a5f 100%);
       box-shadow: 0 0 24px #ff5400, 0 0 40px #ffbe0b;
       animation: projectileFly 0.38s cubic-bezier(.25,.6,.5,1) forwards;
     }
-
     .vfx-arrow {
-      position: absolute;
-      left: 22%;
-      top: 54%;
-      width: 72px;
-      height: 6px;
+      position: absolute; left: 22%; top: 54%; width: 72px; height: 6px;
       background: linear-gradient(90deg, transparent, #ffd86b, #fff);
-      box-shadow: 0 0 14px #ffe066;
-      border-radius: 4px;
+      box-shadow: 0 0 14px #ffe066; border-radius: 4px;
       animation: projectileFly 0.25s linear forwards;
     }
-
     @keyframes projectileFly {
       0% { transform: translateX(0) scale(0.9); opacity: 1; }
       85% { transform: translateX(460px) scale(1.2); opacity: 1; }
       100% { transform: translateX(520px) scale(1.6); opacity: 0; }
     }
-
     .vfx-holy {
-      position: absolute;
-      right: 12%;
-      top: 0;
-      width: 96px;
-      height: 100%;
+      position: absolute; right: 12%; top: 0; width: 96px; height: 100%;
       background: linear-gradient(180deg, rgba(255,255,200,0.95), rgba(255,230,109,0.6), transparent);
       box-shadow: 0 0 40px #fff3b0;
       animation: holyBeam 0.55s ease-out forwards;
     }
-
     @keyframes holyBeam {
       0% { opacity: 0; transform: scaleX(0.2); }
       30% { opacity: 1; transform: scaleX(1.1); }
@@ -618,12 +532,35 @@
 
     .feedback-bar { min-height: 24px; font-size: 14px; font-weight: 700; text-align: center; color: var(--gold); }
 
-    /* ==================== 下方收集區 ==================== */
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+    /* ==================== 共鬥排行榜面板 ==================== */
+    #raid-board {
+      display: none;
+      background: var(--panel-bg);
+      border: 3px solid #e056fd;
+      border-radius: 14px;
+      padding: 14px 18px;
     }
+
+    #raid-board h3 { margin: 0 0 10px; color: #f3e8ff; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
+
+    .ranking-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .rank-item {
+      background: #1a1230;
+      border: 1px solid #8e44ad;
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    /* ==================== 下方收集區 ==================== */
+    .bottom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 
     .info-card {
       background: var(--panel-bg);
@@ -637,38 +574,10 @@
       text-align: center;
     }
 
-    .info-card h3 {
-      margin: 0;
-      width: 100%;
-      font-size: 14px;
-      color: var(--gold);
-      border-bottom: 2px solid #2e4378;
-      padding-bottom: 6px;
-    }
-
-    .badge-list {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .badge-item {
-      background: #111830;
-      border: 2px solid #2d3e6e;
-      border-radius: 8px;
-      padding: 6px;
-      font-size: 11px;
-      opacity: 0.35;
-      flex: 1;
-    }
-
-    .badge-item.unlocked {
-      opacity: 1;
-      border-color: var(--gold);
-      box-shadow: 0 0 8px rgba(246, 196, 83, 0.5);
-    }
-
+    .info-card h3 { margin: 0; width: 100%; font-size: 14px; color: var(--gold); border-bottom: 2px solid #2e4378; padding-bottom: 6px; }
+    .badge-list { display: flex; justify-content: center; gap: 8px; width: 100%; }
+    .badge-item { background: #111830; border: 2px solid #2d3e6e; border-radius: 8px; padding: 6px; font-size: 11px; opacity: 0.35; flex: 1; }
+    .badge-item.unlocked { opacity: 1; border-color: var(--gold); box-shadow: 0 0 8px rgba(246, 196, 83, 0.5); }
     .badge-item img { width: 38px; height: 38px; object-fit: contain; }
     .chest-img { width: 84px; height: 84px; object-fit: contain; }
 
@@ -690,33 +599,43 @@
       .pet-img { width: 52px; height: 52px; margin-bottom: 48px; }
       .boss-img { width: 155px; height: 155px; }
       .dmg-popup { font-size: 24px; }
-
-      @keyframes projectileFly {
-        0% { transform: translateX(0); opacity: 1; }
-        100% { transform: translateX(190px) scale(1.3); opacity: 0; }
-      }
+      @keyframes projectileFly { 0% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(190px) scale(1.3); opacity: 0; } }
 
       .question-text { font-size: 22px; }
-      .options-grid { grid-template-columns: 1fr; }
+      .options-grid, .ranking-list, .bottom-grid { grid-template-columns: 1fr; }
       .option-btn { padding: 12px 14px; font-size: 15px; }
-      .bottom-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 全螢幕閃光遮罩 -->
   <div id="screen-flash"></div>
 
-  <!-- 登入與選角畫面 -->
+  <!-- 登入與選角、選等級畫面 -->
   <div id="login-screen">
     <div class="login-card">
       <h1>單字勇者傳說</h1>
-      <p>口袋裡的 9 級大冒險 — 每日解鎖 1/10，10 天全破關！</p>
+      <p>口袋裡的 9 級大冒險 — 個人進度追蹤 × 全班共鬥！</p>
       <div class="input-group">
         <input id="input-passcode" type="text" placeholder="PASS CODE (例: 701-05)" value="701-01" />
         <input id="input-name" type="text" placeholder="勇者暱稱" value="小明" />
       </div>
+
+      <div class="level-select-wrap">
+        <label for="input-start-level">選擇起始挑戰級別：</label>
+        <select id="input-start-level" class="level-select">
+          <option value="1">Lv.1（草原 — 史萊姆王）</option>
+          <option value="2">Lv.2（草原 — 史萊姆王）</option>
+          <option value="3">Lv.3（草原 — 史萊姆王）</option>
+          <option value="4">Lv.4（圖書館 — 符文石像鬼）</option>
+          <option value="5">Lv.5（圖書館 — 符文石像鬼）</option>
+          <option value="6">Lv.6（圖書館 — 符文石像鬼）</option>
+          <option value="7">Lv.7（魔王城 — 暗黑文法魔王）</option>
+          <option value="8">Lv.8（魔王城 — 暗黑文法魔王）</option>
+          <option value="9">Lv.9（魔王城 — 暗黑文法魔王）</option>
+        </select>
+      </div>
+
       <div style="font-size:14px; margin-bottom:10px; color:var(--gold); font-weight:700;">選擇你的職業：</div>
       <div class="class-grid">
         <button class="class-btn active" data-class="knight" onclick="selectClass(this)">
@@ -741,8 +660,7 @@
         </button>
       </div>
 
-      <!-- 動態職業說明框 -->
-      <div class="class-desc-box" id="class-desc-box">
+      <div class="class-desc-box">
         <div class="class-desc-title">
           <span id="desc-name">⚔️ 騎士 — 鐵壁防禦</span>
           <span class="class-desc-tag" id="desc-role">坦型 / 容錯高</span>
@@ -759,21 +677,21 @@
 
   <!-- 遊戲主畫面 -->
   <div id="game-container">
-    <!-- 頂部狀態與 1-9 級分頁 -->
     <div class="top-bar">
       <div class="player-info">
-        <span class="badge-chip" id="hud-hero-name">勇者：小明</span>
+        <span class="badge-chip" id="hud-hero-name">騎士：小明</span>
         <div class="stats-group">
           <span>XP：<strong id="hud-xp" style="color:var(--xp-green);">0</strong></span>
           <span>連擊：<strong id="hud-combo" style="color:var(--gold);">0</strong></span>
           <span>段位：<strong id="hud-rank">見習勇者</strong></span>
+          <span class="sync-status" id="sync-status">⚪ 本機模式</span>
         </div>
       </div>
       <div class="scroll-row" id="level-tabs"></div>
     </div>
 
     <!-- 10 天解鎖進度列 -->
-    <div class="day-tracker">
+    <div class="day-tracker" id="day-tracker">
       <div class="day-header">
         <div style="font-weight:700; color:var(--gold);">
           📅 <span id="day-level-label">Lv.1</span> 進度：
@@ -793,7 +711,7 @@
       <div class="scroll-row" id="day-pills"></div>
     </div>
 
-    <!-- 滿版大戰鬥舞台 -->
+    <!-- 戰鬥舞台 -->
     <div class="battle-arena" id="battle-arena">
       <div class="vfx-layer" id="vfx-layer"></div>
 
@@ -807,12 +725,11 @@
         </div>
       </div>
 
-      <div class="stage-floor" id="stage-floor">
+      <div class="stage-floor">
         <div class="hero-zone">
           <img id="pet-sprite" class="pet-img sprite-img" src="assets/pets/pet_owl_scholar_idle.png" alt="pet"
                onerror="this.style.display='none'; document.getElementById('pet-fallback').style.display='block';" />
           <span id="pet-fallback" style="display:none; font-size:42px; margin-bottom:40px;">🦉</span>
-
           <div class="hero-wrapper" id="hero-wrapper">
             <img id="hero-sprite" class="hero-img sprite-img" src="assets/heroes/hero_knight_m_idle.png" alt="hero"
                  onerror="this.style.display='none'; document.getElementById('hero-fallback').style.display='block';" />
@@ -827,7 +744,6 @@
         </div>
       </div>
 
-      <!-- 勇者血條 -->
       <div class="hero-hud">
         <div class="hero-hp-label">
           <span>❤️ HP</span>
@@ -836,6 +752,17 @@
         <div class="hero-hp-outer">
           <div class="hero-hp-inner" id="hero-hp-bar"></div>
         </div>
+      </div>
+    </div>
+
+    <!-- 共鬥即時排行榜（只在共鬥模式顯示） -->
+    <div id="raid-board">
+      <h3>
+        <span>🌍 全班共鬥傷害排行榜 (Top 10)</span>
+        <button class="mode-btn" onclick="refreshRaidStatus()" style="padding:4px 10px; font-size:12px;">🔄 手動更新</button>
+      </h3>
+      <div class="ranking-list" id="ranking-list">
+        <div style="color:#cbd5e1; font-size:13px;">尚無共鬥紀錄，答對一題成為第一名吧！</div>
       </div>
     </div>
 
@@ -859,7 +786,7 @@
       <div class="feedback-bar" id="feedback-bar"></div>
     </div>
 
-    <!-- 下方資訊卡：成就 / 精靈 / 寶箱 -->
+    <!-- 下方資訊卡 -->
     <div class="bottom-grid">
       <div class="info-card">
         <h3>成就勳章</h3>
@@ -890,14 +817,18 @@
 
       <div class="info-card">
         <h3>關卡寶箱</h3>
-        <img id="chest-sprite" class="chest-img sprite-img" src="assets/ui/ui_chest_gold_closed.png" alt="chest"
-             onerror="this.style.display='none'" />
+        <img id="chest-sprite" class="chest-img sprite-img" src="assets/ui/ui_chest_gold_closed.png" alt="chest" onerror="this.style.display='none'" />
         <div id="chest-status" style="font-size:12px; color:#cbd5e1;">擊敗 BOSS 開啟！</div>
       </div>
     </div>
   </div>
 
   <script>
+    // =========================================================================
+    // ★ 部署 Google Apps Script 後，把產生的 /exec 網址貼在這裡即可啟用雲端同步與共鬥！
+    // =========================================================================
+    const API_URL = '';
+
     const HERO_IMAGES = {
       knight: 'assets/heroes/hero_knight_m_idle.png',
       mage:   'assets/heroes/hero_mage_f_idle.png',
@@ -957,6 +888,22 @@
     };
 
     let WORD_DATA = FALLBACK_DATA;
+    let raidTimer = null;
+
+    let state = {
+      passcode: '701-01',
+      heroClass: 'knight',
+      name: '小明',
+      level: 1,
+      zone: 1,
+      mode: 'vocab',
+      isRaid: false,
+      hp: 500, maxHp: 500,
+      raidHp: 10000, raidMaxHp: 10000, raidBossName: '期末單字大魔王',
+      heroHp: 100, heroMaxHp: 100,
+      xp: 0, combo: 0, correctCount: 0, errataCount: 0,
+      currentQ: null, locked: false
+    };
 
     async function loadExternalJson() {
       try {
@@ -965,32 +912,136 @@
         const json = await res.json();
         if (json && json.levels) WORD_DATA = json;
       } catch (err) {
-        console.warn('無法讀取外部 words_data.json，使用內建備援題庫：', err.message);
+        console.warn('無法讀取 words_data.json，使用內建題庫：', err.message);
       }
     }
 
-    let state = {
-      heroClass: 'knight', name: '小明', level: 1, zone: 1, mode: 'vocab',
-      hp: 500, maxHp: 500, heroHp: 100, heroMaxHp: 100,
-      xp: 0, combo: 0, correctCount: 0, errataCount: 0,
-      currentQ: null, locked: false
-    };
+    // 每位同學獨立存檔 key（綁定 PASS CODE）
+    function getStorageKey() {
+      const code = (state.passcode || 'guest').trim().toUpperCase();
+      return `vocab_rpg_v3_${code}`;
+    }
 
-    const STORAGE_KEY = 'vocab_rpg_progress_v2';
-    function loadProgress() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; } }
-    function saveProgress(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    function loadProgress() {
+      try { return JSON.parse(localStorage.getItem(getStorageKey())) || { levels: {}, xp: 0, combo: 0 }; }
+      catch (e) { return { levels: {}, xp: 0, combo: 0 }; }
+    }
+
+    function saveProgress(data) {
+      localStorage.setItem(getStorageKey(), JSON.stringify(data));
+    }
 
     function getLevelState(level) {
       const all = loadProgress();
+      if (!all.levels) all.levels = {};
       const today = new Date().toISOString().slice(0, 10);
-      if (!all[level]) {
-        all[level] = { startDate: today, manualDay: 1, selectedDay: 1 };
+      if (!all.levels[level]) {
+        all.levels[level] = { startDate: today, manualDay: 1, selectedDay: 1 };
         saveProgress(all);
       }
-      const diffDays = Math.floor((new Date(today) - new Date(all[level].startDate)) / 86400000) + 1;
-      const unlockedDay = Math.min(10, Math.max(diffDays, all[level].manualDay || 1));
-      const selectedDay = Math.min(unlockedDay, all[level].selectedDay || unlockedDay);
+      const diffDays = Math.floor((new Date(today) - new Date(all.levels[level].startDate)) / 86400000) + 1;
+      const unlockedDay = Math.min(10, Math.max(diffDays, all.levels[level].manualDay || 1));
+      const selectedDay = Math.min(unlockedDay, all.levels[level].selectedDay || unlockedDay);
       return { unlockedDay, selectedDay };
+    }
+
+    // 雲端 API 溝通函式
+    async function syncPlayerToCloud() {
+      const statusEl = document.getElementById('sync-status');
+      if (!API_URL) { statusEl.textContent = '⚪ 本機模式'; return; }
+      try {
+        statusEl.textContent = '🔄 同步中...';
+        const { unlockedDay } = getLevelState(state.level);
+        await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'save_player',
+            passcode: state.passcode,
+            name: state.name,
+            heroClass: state.heroClass,
+            level: state.level,
+            xp: state.xp,
+            combo: state.combo,
+            unlockedDay
+          })
+        });
+        statusEl.textContent = '🟢 已雲端存檔';
+      } catch (e) {
+        statusEl.textContent = '🟠 離線暫存';
+      }
+    }
+
+    async function loadPlayerFromCloud() {
+      if (!API_URL) return;
+      try {
+        const res = await fetch(`${API_URL}?action=get_player&passcode=${encodeURIComponent(state.passcode)}`);
+        const data = await res.json();
+        if (data.ok && data.player) {
+          state.xp = Math.max(state.xp, data.player.xp || 0);
+          document.getElementById('sync-status').textContent = '🟢 已讀取雲端紀錄';
+        }
+      } catch (e) {}
+    }
+
+    async function refreshRaidStatus() {
+      if (!API_URL) {
+        renderRanking([{ name: state.name, dmg: state.xp }]);
+        return;
+      }
+      try {
+        const res = await fetch(`${API_URL}?action=get_raid`);
+        const data = await res.json();
+        if (data.ok) {
+          state.raidBossName = data.bossName || '期末單字大魔王';
+          state.raidHp = data.hp;
+          state.raidMaxHp = data.maxHp || 10000;
+          if (state.isRaid) updateHpUI();
+          renderRanking(data.ranking || []);
+        }
+      } catch (e) {}
+    }
+
+    async function sendRaidAttack(dmg) {
+      if (!API_URL) {
+        state.raidHp = Math.max(0, state.raidHp - dmg);
+        updateHpUI();
+        renderRanking([{ name: state.name, dmg: state.xp }]);
+        return;
+      }
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'raid_attack',
+            passcode: state.passcode,
+            name: state.name,
+            dmg
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          state.raidHp = data.hp;
+          state.raidMaxHp = data.maxHp || 10000;
+          updateHpUI();
+          renderRanking(data.ranking || []);
+        }
+      } catch (e) {}
+    }
+
+    function renderRanking(list) {
+      const box = document.getElementById('ranking-list');
+      if (!list || list.length === 0) {
+        box.innerHTML = '<div style="color:#cbd5e1; font-size:13px;">尚無共鬥紀錄，答對一題成為第一名吧！</div>';
+        return;
+      }
+      box.innerHTML = list.map((r, idx) => `
+        <div class="rank-item">
+          <span><strong>#${idx + 1}</strong> ${r.name || r.passcode}</span>
+          <span style="color:var(--gold); font-weight:700;">${r.dmg} 傷害</span>
+        </div>
+      `).join('');
     }
 
     function getLevelBank(level) {
@@ -1007,6 +1058,7 @@
     }
 
     function getActiveWordPool(level) {
+      if (state.isRaid) return getLevelBank(level);
       const { bank, chunks } = getChunkedWords(level);
       const { unlockedDay, selectedDay } = getLevelState(level);
       const poolMode = document.getElementById('pool-mode')?.value || 'all_unlocked';
@@ -1044,8 +1096,6 @@
       btn.classList.add('active');
       const cls = btn.dataset.class;
       state.heroClass = cls;
-
-      // 更新職業說明框
       const info = CLASS_INFO[cls];
       if (info) {
         document.getElementById('desc-name').textContent = info.title;
@@ -1057,18 +1107,32 @@
 
     async function startGame() {
       await loadExternalJson();
+      state.passcode = document.getElementById('input-passcode').value.trim() || 'guest';
       state.name = document.getElementById('input-name').value.trim() || '無名勇者';
+      const startLv = Number(document.getElementById('input-start-level').value) || 1;
+
+      const local = loadProgress();
+      state.xp = local.xp || 0;
+      state.combo = local.combo || 0;
       state.heroHp = state.heroMaxHp;
+
+      await loadPlayerFromCloud();
+
       const clsLabel = { knight: '騎士', mage: '魔導士', archer: '弓箭手', healer: '牧師' }[state.heroClass] || '勇者';
-      document.getElementById('hud-hero-name').textContent = `${clsLabel}：${state.name}`;
+      document.getElementById('hud-hero-name').textContent = `${clsLabel}：${state.name} (${state.passcode})`;
+      document.getElementById('hud-xp').textContent = state.xp;
+      document.getElementById('hud-combo').textContent = state.combo;
+
       const heroImg = document.getElementById('hero-sprite');
       heroImg.style.display = 'block';
       document.getElementById('hero-fallback').style.display = 'none';
       heroImg.src = HERO_IMAGES[state.heroClass] || HERO_IMAGES.knight;
+
       document.getElementById('login-screen').style.display = 'none';
       document.getElementById('game-container').style.display = 'flex';
+
       updateHeroHpUI();
-      switchLevel(1);
+      switchLevel(startLv);
       playTone(660, 0.15);
     }
 
@@ -1082,13 +1146,38 @@
     function renderLevelTabs() {
       const container = document.getElementById('level-tabs');
       container.innerHTML = '';
+
+      const raidBtn = document.createElement('button');
+      raidBtn.className = 'raid-tab' + (state.isRaid ? ' active' : '');
+      raidBtn.textContent = '🌍 共鬥世界王';
+      raidBtn.onclick = enterRaidMode;
+      container.appendChild(raidBtn);
+
       for (let lv = 1; lv <= 9; lv++) {
         const btn = document.createElement('button');
-        btn.className = 'level-tab' + (state.level === lv ? ' active' : '');
+        btn.className = 'level-tab' + (!state.isRaid && state.level === lv ? ' active' : '');
         btn.textContent = `Lv.${lv}`;
         btn.onclick = () => switchLevel(lv);
         container.appendChild(btn);
       }
+    }
+
+    function enterRaidMode() {
+      state.isRaid = true;
+      renderLevelTabs();
+      document.getElementById('day-tracker').style.display = 'none';
+      document.getElementById('raid-board').style.display = 'block';
+      document.getElementById('battle-arena').classList.add('raid-mode');
+      document.getElementById('battle-arena').style.backgroundImage = `url('${ZONES[3].bg}')`;
+      document.getElementById('boss-sprite').src = ZONES[3].bossP2;
+      document.getElementById('boss-sprite').classList.add('enraged');
+      document.getElementById('boss-name').textContent = `🌍 ${state.raidBossName}（全班共鬥）`;
+
+      refreshRaidStatus();
+      if (raidTimer) clearInterval(raidTimer);
+      raidTimer = setInterval(refreshRaidStatus, 8000);
+      updateHpUI();
+      nextQuestion();
     }
 
     function renderDayTracker() {
@@ -1112,7 +1201,7 @@
         pill.disabled = !isUnlocked;
         pill.onclick = () => {
           const all = loadProgress();
-          all[level].selectedDay = d;
+          all.levels[level].selectedDay = d;
           saveProgress(all);
           renderDayTracker();
           nextQuestion();
@@ -1125,25 +1214,32 @@
       const all = loadProgress();
       const { unlockedDay } = getLevelState(state.level);
       if (unlockedDay < 10) {
-        all[state.level].manualDay = unlockedDay + 1;
-        all[state.level].selectedDay = unlockedDay + 1;
-        saveProgress(all); renderDayTracker(); nextQuestion();
+        all.levels[state.level].manualDay = unlockedDay + 1;
+        all.levels[state.level].selectedDay = unlockedDay + 1;
+        saveProgress(all); renderDayTracker(); nextQuestion(); syncPlayerToCloud();
       }
     }
 
     function unlockAllDays() {
       const all = loadProgress();
       getLevelState(state.level);
-      all[state.level].manualDay = 10; all[state.level].selectedDay = 10;
-      saveProgress(all); renderDayTracker(); nextQuestion();
+      all.levels[state.level].manualDay = 10; all.levels[state.level].selectedDay = 10;
+      saveProgress(all); renderDayTracker(); nextQuestion(); syncPlayerToCloud();
     }
 
     function resetLevelProgress() {
-      const all = loadProgress(); delete all[state.level];
+      const all = loadProgress();
+      if (all.levels) delete all.levels[state.level];
       saveProgress(all); renderDayTracker(); nextQuestion();
     }
 
     function switchLevel(level) {
+      state.isRaid = false;
+      if (raidTimer) { clearInterval(raidTimer); raidTimer = null; }
+      document.getElementById('day-tracker').style.display = 'flex';
+      document.getElementById('raid-board').style.display = 'none';
+      document.getElementById('battle-arena').classList.remove('raid-mode');
+
       state.level = level;
       state.zone = level <= 3 ? 1 : (level <= 6 ? 2 : 3);
       const z = ZONES[state.zone];
@@ -1163,8 +1259,17 @@
     }
 
     function updateHpUI() {
+      const bar = document.getElementById('boss-hp-bar');
+      if (state.isRaid) {
+        const pct = Math.max(0, (state.raidHp / state.raidMaxHp) * 100);
+        bar.style.width = `${pct}%`;
+        bar.classList.add('raid-bar');
+        document.getElementById('boss-hp-text').textContent = `${state.raidHp} / ${state.raidMaxHp}`;
+        return;
+      }
+      bar.classList.remove('raid-bar');
       const pct = Math.max(0, (state.hp / state.maxHp) * 100);
-      document.getElementById('boss-hp-bar').style.width = `${pct}%`;
+      bar.style.width = `${pct}%`;
       document.getElementById('boss-hp-text').textContent = `${state.hp} / ${state.maxHp}`;
       if (state.zone === 3 && state.hp <= state.maxHp / 2 && state.hp > 0) {
         const bossImg = document.getElementById('boss-sprite');
@@ -1180,13 +1285,11 @@
     }
 
     function updateHeroHpUI() {
-      const hp = state.heroHp ?? 100;
-      const max = state.heroMaxHp ?? 100;
-      const pct = Math.max(0, (hp / max) * 100);
+      const pct = Math.max(0, (state.heroHp / state.heroMaxHp) * 100);
       const bar = document.getElementById('hero-hp-bar');
       bar.style.width = `${pct}%`;
       bar.classList.toggle('low', pct <= 35);
-      document.getElementById('hero-hp-text').textContent = `${hp} / ${max}`;
+      document.getElementById('hero-hp-text').textContent = `${state.heroHp} / ${state.heroMaxHp}`;
     }
 
     function playSkillVFX(heroClass, isUltimate) {
@@ -1201,9 +1304,7 @@
 
       if (isUltimate) {
         const flash = document.getElementById('screen-flash');
-        flash.classList.remove('flash-anim');
-        void flash.offsetWidth;
-        flash.classList.add('flash-anim');
+        flash.classList.remove('flash-anim'); void flash.offsetWidth; flash.classList.add('flash-anim');
       }
     }
 
@@ -1211,28 +1312,17 @@
       const bossImg = document.getElementById('boss-sprite');
       const heroImg = document.getElementById('hero-sprite');
       const arena = document.getElementById('battle-arena');
-
-      bossImg.classList.remove('boss-attacking');
-      void bossImg.offsetWidth;
-      bossImg.classList.add('boss-attacking');
-
+      bossImg.classList.remove('boss-attacking'); void bossImg.offsetWidth; bossImg.classList.add('boss-attacking');
       setTimeout(() => {
-        heroImg.classList.add('hurt');
-        arena.classList.add('arena-shake');
-        // 騎士被動技能：受傷減半
+        heroImg.classList.add('hurt'); arena.classList.add('arena-shake');
         const bossDmg = state.heroClass === 'knight' ? 10 : 20;
         state.heroHp = Math.max(0, state.heroHp - bossDmg);
-        updateHeroHpUI();
-        playTone(150, 0.28, 'sawtooth');
-
+        updateHeroHpUI(); playTone(150, 0.28, 'sawtooth');
         setTimeout(() => {
-          heroImg.classList.remove('hurt');
-          arena.classList.remove('arena-shake');
-          bossImg.classList.remove('boss-attacking');
+          heroImg.classList.remove('hurt'); arena.classList.remove('arena-shake'); bossImg.classList.remove('boss-attacking');
           if (state.heroHp <= 0) {
             alert('💀 勇者暫時倒下了！點擊確定立即滿血復活再戰！');
-            state.heroHp = state.heroMaxHp;
-            updateHeroHpUI();
+            state.heroHp = state.heroMaxHp; updateHeroHpUI();
           }
         }, 300);
       }, 180);
@@ -1261,7 +1351,7 @@
         const distractors = shuffle(fullBank.filter(v => v.word !== item.word)).slice(0, 3).map(v => v.zh);
         state.currentQ = { answer: item.zh, speak: item.word, note: `${item.word}：${item.en}` };
         qText.textContent = item.word;
-        qSub.textContent = `Lv.${state.level} — 請選出正確的中文意思（普攻 -100）`;
+        qSub.textContent = `${state.isRaid ? '共鬥模式' : 'Lv.' + state.level} — 請選出正確的中文意思（普攻 -100）`;
         renderOptions(shuffle([item.zh, ...distractors]));
       } else if (state.mode === 'cloze') {
         const item = pool[Math.floor(Math.random() * pool.length)];
@@ -1308,20 +1398,21 @@
         if (state.mode === 'errata') state.errataCount++;
 
         const baseDmg = state.mode === 'errata' ? 200 : (state.mode === 'cloze' ? 150 : 100);
-        // 弓箭手連對 2 題就爆擊，其他職業需連對 3 題
         const critThreshold = state.heroClass === 'archer' ? 2 : 3;
         const isCrit = state.combo >= critThreshold;
 
         let dmg = isCrit ? Math.round(baseDmg * 1.5) : baseDmg;
-        // 魔導士傷害額外 +30%
         if (state.heroClass === 'mage') dmg = Math.round(dmg * 1.3);
 
-        state.hp = Math.max(0, state.hp - dmg);
-        // 弓箭手 XP 額外 +20%
         const xpGain = state.heroClass === 'archer' ? Math.round(dmg * 1.2) : dmg;
         state.xp += xpGain;
 
-        // 牧師被動技能：答對自動回復 10 HP
+        if (state.isRaid) {
+          sendRaidAttack(dmg);
+        } else {
+          state.hp = Math.max(0, state.hp - dmg);
+        }
+
         if (state.heroClass === 'healer' && state.heroHp < state.heroMaxHp) {
           state.heroHp = Math.min(state.heroMaxHp, state.heroHp + 10);
           updateHeroHpUI();
@@ -1331,7 +1422,6 @@
         const bossImg = document.getElementById('boss-sprite');
         const arena = document.getElementById('battle-arena');
         heroWrap.classList.remove('attacking'); void heroWrap.offsetWidth; heroWrap.classList.add('attacking');
-
         playSkillVFX(state.heroClass, state.mode === 'errata');
 
         setTimeout(() => {
@@ -1341,6 +1431,12 @@
           setTimeout(() => { bossImg.classList.remove('hit'); arena.classList.remove('arena-shake'); }, 260);
         }, 160);
         fb.style.color = '#2ed573'; fb.textContent = `答對了！${state.currentQ.note}`;
+
+        // 保存個人進度
+        const local = loadProgress();
+        local.xp = state.xp; local.combo = state.combo;
+        saveProgress(local);
+        if (state.correctCount % 3 === 0 || state.hp <= 0) syncPlayerToCloud();
       } else {
         btn.classList.add('wrong'); state.combo = 0;
         triggerBossCounter();
@@ -1355,11 +1451,9 @@
       if (state.errataCount >= 1) document.getElementById('badge-bug').classList.add('unlocked');
 
       setTimeout(() => {
-        if (state.hp <= 0) {
-          state.hp = state.maxHp;
-          state.heroHp = state.heroMaxHp;
-          updateHpUI();
-          updateHeroHpUI();
+        if (!state.isRaid && state.hp <= 0) {
+          state.hp = state.maxHp; state.heroHp = state.heroMaxHp;
+          updateHpUI(); updateHeroHpUI();
         }
         nextQuestion();
       }, 1500);
