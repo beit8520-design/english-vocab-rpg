@@ -54,7 +54,7 @@
     .login-card h1 { color: var(--gold); font-size: 26px; margin: 0 0 6px; text-shadow: 3px 3px 0 #000; }
     .login-card p { font-size: 13px; color: #cbd5e1; margin: 0 0 14px; }
 
-    .input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .input-group { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 12px; }
     .input-group input, .input-group select, .level-select {
       padding: 10px 12px; border-radius: 8px; border: 2px solid var(--border-blue);
       background: #0d1326; color: #fff; font-size: 14px; outline: none; width: 100%;
@@ -96,6 +96,12 @@
     }
     .btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #8a5e00; }
 
+    .footer-link-wrap { margin-top: 12px; text-align: center; font-size: 13px; }
+    .guide-link {
+      color: var(--gold); text-decoration: underline; cursor: pointer; font-weight: 700;
+    }
+    .guide-link:hover { color: #fff3b0; }
+
     #game-container { width: 100%; max-width: 1120px; padding: 12px; display: none; flex-direction: column; gap: 12px; }
 
     .top-bar {
@@ -121,13 +127,8 @@
     #raid-victory-banner {
       display: none;
       background: linear-gradient(90deg, #5b21b6, #9333ea, #d97706);
-      border: 3px solid var(--gold);
-      border-radius: 12px;
-      padding: 12px 16px;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
+      border: 3px solid var(--gold); border-radius: 12px; padding: 12px 16px;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
       box-shadow: 0 0 24px rgba(246, 196, 83, 0.55);
     }
     .victory-title { font-size: 16px; font-weight: 900; color: #fff; text-shadow: 2px 2px 0 #000; }
@@ -148,14 +149,14 @@
     .hp-bar-inner { height: 100%; width: 100%; background: linear-gradient(90deg, var(--hp-red), var(--hp-orange)); transition: width 0.35s ease-out; }
     .hp-bar-inner.raid-bar { background: linear-gradient(90deg, #8e44ad, #e056fd); }
 
-    .hero-hud { position: absolute; bottom: 10px; left: 24px; width: 220px; z-index: 6; display: flex; flex-direction: column; gap: 4px; }
+    .hero-hud { position: absolute; bottom: 10px; left: 24px; width: 250px; z-index: 6; display: flex; flex-direction: column; gap: 4px; }
     .hero-hp-label { font-size: 12px; font-weight: 900; color: #fff; text-shadow: 2px 2px 0 #000; display: flex; justify-content: space-between; }
     .lives-display { font-size: 16px; letter-spacing: 2px; text-shadow: 2px 2px 0 #000; }
     .hero-hp-outer { width: 100%; height: 12px; background: #1a1019; border: 2px solid #fff; border-radius: 999px; overflow: hidden; }
     .fever-inner { height: 100%; width: 0%; background: linear-gradient(90deg, #f6c453, #ff9f1c, #ff4757); transition: width 0.3s ease-out; }
 
     .btn-fever {
-      position: absolute; bottom: 12px; left: 256px; z-index: 7; padding: 8px 14px; font-size: 13px; font-weight: 900;
+      position: absolute; bottom: 12px; left: 286px; z-index: 7; padding: 8px 14px; font-size: 13px; font-weight: 900;
       border-radius: 10px; border: 2px solid #555; background: #1a2442; color: #64748b; cursor: not-allowed;
     }
     .btn-fever.ready { background: linear-gradient(135deg, #ffd86b, #ff6b6b); color: #1a1200; border-color: #fff; cursor: pointer; box-shadow: 0 0 18px rgba(255, 190, 11, 0.9); animation: pulseFever 1s infinite alternate; }
@@ -237,17 +238,18 @@
     .badge-item.unlocked { opacity: 1; border-color: var(--gold); box-shadow: 0 0 10px rgba(246, 196, 83, 0.45); }
     .badge-item.unlocked .b-desc { color: #e2e8f0; }
 
-    #dex-modal { display: none; position: fixed; inset: 0; background: rgba(5, 8, 18, 0.85); z-index: 300; align-items: center; justify-content: center; padding: 16px; }
-    .dex-card { background: var(--panel-bg); border: 3px solid var(--gold); border-radius: 14px; max-width: 760px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 18px; }
-    .dex-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(5, 8, 18, 0.85); z-index: 300; align-items: center; justify-content: center; padding: 16px; }
+    .modal-card { background: var(--panel-bg); border: 3px solid var(--gold); border-radius: 14px; max-width: 760px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 18px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .dex-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
     .dex-item { background: #0d1326; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; opacity: 0.42; }
     .dex-item.owned { opacity: 1; border-color: var(--gold); }
+    .guide-list { text-align: left; font-size: 13.5px; line-height: 1.75; color: #e2e8f0; padding-left: 18px; margin: 0; }
+    .guide-list li { margin-bottom: 6px; }
 
     @media (max-width: 768px) {
       .login-card { padding: 18px 14px; }
       .login-card h1 { font-size: 22px; }
-      .input-group { grid-template-columns: 1fr; }
       .class-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
       .class-btn img { width: 70px; height: 70px; }
       .pet-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -257,8 +259,8 @@
       .battle-arena { height: 300px; padding: 10px 12px; }
       .boss-title-row { font-size: 14px; }
       .hp-bar-outer { height: 18px; }
-      .hero-hud { width: 135px; left: 10px; bottom: 6px; }
-      .btn-fever { left: 152px; bottom: 6px; padding: 5px 8px; font-size: 11px; }
+      .hero-hud { width: 145px; left: 10px; bottom: 6px; }
+      .btn-fever { left: 162px; bottom: 6px; padding: 5px 8px; font-size: 11px; }
       .stage-floor { height: 215px; padding: 0 4px 20px; }
       .hero-img { width: 116px; height: 116px; }
       .pet-img { width: 52px; height: 52px; margin-bottom: 48px; }
@@ -277,20 +279,36 @@
 
   <div id="screen-flash"></div>
 
-  <div id="dex-modal" onclick="if(event.target===this)closeDex()">
-    <div class="dex-card">
-      <div class="dex-header">
-        <h3 style="margin:0; color:var(--gold);">📖 神兵裝備圖鑑（<span id="dex-modal-count">0/36</span>）</h3>
+  <div id="dex-modal" class="modal-backdrop" onclick="if(event.target===this)closeDex()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="margin:0; color:var(--gold);">📖 神兵裝備圖鑑（<span id="dex-modal-count">0/40</span>）</h3>
         <button class="btn-top" onclick="closeDex()">✕ 關閉</button>
       </div>
       <div id="dex-content"></div>
     </div>
   </div>
 
+  <div id="guide-modal" class="modal-backdrop" onclick="if(event.target===this)closeGuide()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="margin:0; color:var(--gold);">📘 使用說明</h3>
+        <button class="btn-top" onclick="closeGuide()">✕ 關閉</button>
+      </div>
+      <ul class="guide-list">
+        <li><strong>座號登入與存檔</strong>：選擇「四美 01～13 號」即可進入遊戲；XP 與裝備會自動同步至本機與雲端試算表。</li>
+        <li><strong>3 錯陣亡鐵律</strong>：一般關卡與世界王皆為 3 顆心，答錯 3 次會陣亡並重設生命。</li>
+        <li><strong>四種職業特色</strong>：騎士（答錯反擊 180 + 防具×6 且保連擊）、魔導士（傷害 +30%）、弓箭手（2 連擊爆擊、XP +20%）、牧師（答對補 1 顆心，上限 3 顆）。</li>
+        <li><strong>L2 關卡與掉寶</strong>：關卡越高，掉出史詩/傳說裝備的機率越高；重複裝備會拆解為 +150 XP。</li>
+        <li><strong>世界王依序解鎖</strong>：1x → 2x → 3x → 4x 需前一位被全班擊破才開放；擊殺後會顯示公告與專屬武器。</li>
+      </ul>
+    </div>
+  </div>
+
   <div id="login-screen">
     <div class="login-card">
       <h1>單字勇者傳說 · 四美專區</h1>
-      <p>L2 單字挑戰 × 3 錯陣亡鐵律 × 世界王依序解鎖 × 全班共鬥！</p>
+      <p>L2 單字挑戰 × 3 錯陣亡鐵律 × 世界王依序解鎖 × 專屬神兵掉寶！</p>
 
       <div class="input-group">
         <select id="input-passcode" onchange="onStudentSelectChange()">
@@ -308,7 +326,6 @@
           <option value="四美-12">四美 12 號</option>
           <option value="四美-13">四美 13 號</option>
         </select>
-        <input id="input-name" type="text" placeholder="勇者暱稱" value="四美01號" />
       </div>
 
       <div class="section-label">1. 選擇挑戰模式（僅限 L2 單字）：</div>
@@ -327,7 +344,7 @@
         <button class="class-btn active" data-class="knight" onclick="selectClass(this)">
           <img src="assets/heroes/hero_knight_m_idle.png" alt="騎士" onerror="this.style.display='none'" />
           <span>騎士</span>
-          <small>3 錯陣亡</small>
+          <small>反擊保連擊</small>
         </button>
         <button class="class-btn" data-class="mage" onclick="selectClass(this)">
           <img src="assets/heroes/hero_mage_f_idle.png" alt="魔導士" onerror="this.style.display='none'" />
@@ -348,12 +365,12 @@
 
       <div class="class-desc-box">
         <div class="class-desc-title">
-          <span id="desc-name">⚔️ 騎士 — 鐵壁防禦</span>
-          <span class="class-desc-tag" id="desc-role">坦型 / 3 錯陣亡</span>
+          <span id="desc-name">⚔️ 騎士 — 重裝反擊</span>
+          <span class="class-desc-tag" id="desc-role">反擊型 / 保連擊</span>
         </div>
         <div id="desc-text" style="color:#e2e8f0;">
-          一般關卡與世界關卡皆為 <strong>答錯 3 次即陣亡</strong>；騎士攻擊特效為金色劍氣斬擊。<br />
-          <span style="color:#94a3b8;">防具可降低反擊震盪，但不再改變「3 錯陣亡」判定。</span>
+          答錯扣 1 顆心時，立刻反擊 BOSS <strong>180 + 防具減傷×6</strong> 傷害並<strong>保留連擊</strong>！<br />
+          <span style="color:#94a3b8;">關卡越高，掉出史詩與傳說裝備的機率越高。</span>
         </div>
       </div>
 
@@ -377,6 +394,9 @@
       </div>
 
       <button class="btn-primary" onclick="startGame()">開始 L2 冒險！</button>
+      <div class="footer-link-wrap">
+        <a class="guide-link" onclick="openGuide()">使用說明</a>
+      </div>
     </div>
   </div>
 
@@ -488,7 +508,7 @@
     <div class="bottom-grid">
       <div class="info-card">
         <h3>
-          <span>⚔️ 神兵裝備（<span id="equip-dex-count">0/36</span>）</span>
+          <span>⚔️ 神兵裝備（<span id="equip-dex-count">0/40</span>）</span>
           <button class="btn-top" style="padding:2px 8px; font-size:11px;" onclick="openDex()">📖 圖鑑</button>
         </h3>
         <div class="equip-row"><span>⚔️ 武器</span><strong id="equip-weapon-name" class="rarity-common">新手木劍 (+0)</strong></div>
@@ -523,11 +543,14 @@
         <div class="badge-item" id="badge-slayer"><div class="b-icon">👑</div><div><strong>屠龍勇者</strong></div><div class="b-desc">擊敗 1 次 BOSS</div></div>
       </div>
     </div>
+
+    <div class="footer-link-wrap">
+      <a class="guide-link" onclick="openGuide()">使用說明</a>
+    </div>
   </div>
 
   <script>
-    // ★ 填入你部署好的 Google Apps Script /exec 網址
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyTMBj4F1ddmnY-TqPTjsSbqSzpuUbTwybdjJ1Be2L0FFzYTvp7_0mgBriRkDz_0NIM/exec';
+    const API_URL = '';
     const MAX_LIVES = 3;
     const RAID_ORDER = ['raid_1', 'raid_2', 'raid_3', 'raid_4'];
 
@@ -539,7 +562,7 @@
     };
 
     const CLASS_INFO = {
-      knight: { title: '⚔️ 騎士 — 鐵壁防禦', role: '坦型 / 3 錯陣亡', text: '一般關卡與世界關卡皆為 <strong>答錯 3 次即陣亡</strong>；騎士攻擊特效為金色劍氣斬擊。<br /><span style="color:#94a3b8;">防具可降低反擊震盪，但不再改變「3 錯陣亡」判定。</span>' },
+      knight: { title: '⚔️ 騎士 — 重裝反擊', role: '反擊型 / 保連擊', text: '答錯扣 1 顆心時，立刻反擊 BOSS <strong>180 + 防具減傷×6</strong> 傷害並<strong>保留連擊</strong>！<br /><span style="color:#94a3b8;">關卡越高，掉出史詩與傳說裝備的機率越高。</span>' },
       mage:   { title: '🔥 魔導士 — 奧術增幅', role: '爆發型 / 高傷害', text: '答對時所有攻擊傷害額外 <strong>+30%</strong>，答錯 3 次即陣亡！<br /><span style="color:#94a3b8;">攻擊特效：高溫火球飛彈｜適合對單字很有信心的勇者。</span>' },
       archer: { title: '🏹 弓箭手 — 鷹眼狙擊', role: '連擊型 / XP 加成', text: '只需 <strong>連對 2 題</strong> 即可觸發 1.5 倍爆擊，且 XP 額外 <strong>+20%</strong>，答錯 3 次即陣亡！<br /><span style="color:#94a3b8;">攻擊特效：高速金色光箭｜適合喜歡刷連擊與衝段位的勇者。</span>' },
       healer: { title: '✨ 牧師 — 聖光治癒', role: '續航型 / 答對補心', text: '每次答對回復 <strong>+1 顆心</strong>（上限 3 顆），但仍遵守 <strong>答錯 3 次即陣亡</strong>！<br /><span style="color:#94a3b8;">攻擊特效：神聖天降光柱｜適合挑戰高難度 L2 關卡與世界王。</span>' }
@@ -556,6 +579,19 @@
       raid_2: { id: 'raid_2', name: 'L2 紫晶古龍王',     mult: 2, baseHp: 10000, sprite: 'assets/boss/boss_raid_crystal_dragon.png', fallback: '🐉' },
       raid_3: { id: 'raid_3', name: 'L2 深淵虛空君主',   mult: 3, baseHp: 10000, sprite: 'assets/boss/boss_raid_void_lord.png', fallback: '👑' },
       raid_4: { id: 'raid_4', name: 'L2 天穹詞典主宰',   mult: 4, baseHp: 10000, sprite: 'assets/boss/boss_raid_celestial_sovereign.png', fallback: '⚡' }
+    };
+
+    const RAID_SIGNATURE_WEAPONS = {
+      raid_1: { id: 'ws_1', name: '魔王灰燼巨劍', atk: 210, rarity: 'epic',      bossLabel: '世界王 1 專屬' },
+      raid_2: { id: 'ws_2', name: '紫晶逆鱗斬刃', atk: 255, rarity: 'legendary', bossLabel: '世界王 2 專屬' },
+      raid_3: { id: 'ws_3', name: '虛空噬字魔刃', atk: 305, rarity: 'legendary', bossLabel: '世界王 3 專屬' },
+      raid_4: { id: 'ws_4', name: '天穹創世神劍', atk: 360, rarity: 'legendary', bossLabel: '世界王 4 專屬' }
+    };
+
+    const LEVEL_RARITY_WEIGHTS = {
+      2: { common: 60, rare: 30, epic: 8,  legendary: 2  },
+      5: { common: 25, rare: 42, epic: 24, legendary: 9  },
+      8: { common: 8,  rare: 25, epic: 40, legendary: 27 }
     };
 
     const WEAPON_POOL = [
@@ -603,7 +639,8 @@
       { id: 'r10', name: '創世王冠',   desc: 'XP+35% 爆擊+25%', xpBonus: 0.35, critBonus: 0.25, feverBonus: 15, rank: 10, rarity: 'legendary' }
     ];
 
-    const TOTAL_DEX = WEAPON_POOL.length + ARMOR_POOL.length + ACCESSORY_POOL.length;
+    const ALL_WEAPONS = [...WEAPON_POOL, ...Object.values(RAID_SIGNATURE_WEAPONS)];
+    const TOTAL_DEX = ALL_WEAPONS.length + ARMOR_POOL.length + ACCESSORY_POOL.length;
     const RARITY_TAG = { common: '⚪', rare: '🔵', epic: '🟣', legendary: '🟡' };
     const LEVEL_MAX_HP = { 2: 1600, 5: 3200, 8: 5500 };
 
@@ -651,8 +688,11 @@
     function onStudentSelectChange() {
       const code = document.getElementById('input-passcode').value;
       const num = code.split('-')[1] || '01';
-      document.getElementById('input-name').value = `四美${num}號`;
+      state.name = `四美${num}號`;
     }
+
+    function openGuide() { document.getElementById('guide-modal').style.display = 'flex'; }
+    function closeGuide() { document.getElementById('guide-modal').style.display = 'none'; }
 
     async function loadExternalJson() {
       try {
@@ -731,40 +771,65 @@
           `).join('')}
         </div>`;
       document.getElementById('dex-content').innerHTML =
-        section('⚔️ 武器（14）', WEAPON_POOL, i => `+${i.atk} 傷`) +
-        section('🛡️ 防具（12）', ARMOR_POOL, i => `-${i.def} 傷`) +
-        section('💍 飾品（10）', ACCESSORY_POOL, i => i.desc);
+        section(`⚔️ 武器（${ALL_WEAPONS.length}，含 4 把世界王專屬）`, ALL_WEAPONS, i => `+${i.atk} 傷${i.bossLabel ? ' · ' + i.bossLabel : ''}`) +
+        section(`🛡️ 防具（${ARMOR_POOL.length}）`, ARMOR_POOL, i => `-${i.def} 傷`) +
+        section(`💍 飾品（${ACCESSORY_POOL.length}）`, ACCESSORY_POOL, i => i.desc);
       document.getElementById('dex-modal').style.display = 'flex';
     }
 
     function closeDex() { document.getElementById('dex-modal').style.display = 'none'; }
 
-    function pickWeighted(pool) {
-      const lv = state.level;
-      const weights = pool.map((item, idx) => 1 + (idx / Math.max(1, pool.length - 1)) * (lv * 0.45));
-      const total = weights.reduce((a, b) => a + b, 0);
-      let r = Math.random() * total;
-      for (let i = 0; i < pool.length; i++) { r -= weights[i]; if (r <= 0) return pool[i]; }
-      return pool[pool.length - 1];
+    function pickByRarityWeighted(pool) {
+      const weights = LEVEL_RARITY_WEIGHTS[state.level] || LEVEL_RARITY_WEIGHTS[2];
+      const tierRoll = Math.random() * (weights.common + weights.rare + weights.epic + weights.legendary);
+      let targetRarity = 'common';
+      if (tierRoll > weights.common + weights.rare + weights.epic) targetRarity = 'legendary';
+      else if (tierRoll > weights.common + weights.rare) targetRarity = 'epic';
+      else if (tierRoll > weights.common) targetRarity = 'rare';
+
+      const candidates = pool.filter(item => item.rarity === targetRarity);
+      const source = candidates.length > 0 ? candidates : pool;
+      return source[Math.floor(Math.random() * source.length)];
     }
 
     function recordCollection(id) { if (id && !state.collectedIds.includes(id)) state.collectedIds.push(id); }
 
     function rollBossDrop() {
       const roll = Math.random();
-      if (roll < 0.4) {
-        const item = pickWeighted(WEAPON_POOL); recordCollection(item.id);
+      if (roll < 0.45) {
+        const item = pickByRarityWeighted(WEAPON_POOL); recordCollection(item.id);
         if (item.atk > state.weapon.atk) { state.weapon = item; updateEquipUI(); return `獲得新武器【${item.name}】(+${item.atk} 傷害)！`; }
         state.xp += 150; updateEquipUI(); return `重複武器「${item.name}」，拆解為 +150 XP！`;
-      } else if (roll < 0.7) {
-        const item = pickWeighted(ARMOR_POOL); recordCollection(item.id);
+      } else if (roll < 0.75) {
+        const item = pickByRarityWeighted(ARMOR_POOL); recordCollection(item.id);
         if (item.def > state.armor.def) { state.armor = item; updateEquipUI(); return `獲得新防具【${item.name}】(-${item.def} 受傷)！`; }
         state.xp += 150; updateEquipUI(); return `重複防具「${item.name}」，拆解為 +150 XP！`;
       } else {
-        const item = pickWeighted(ACCESSORY_POOL); recordCollection(item.id);
+        const item = pickByRarityWeighted(ACCESSORY_POOL); recordCollection(item.id);
         if (item.rank > state.accessory.rank) { state.accessory = item; updateEquipUI(); return `獲得新飾品【${item.name}】(${item.desc})！`; }
         state.xp += 150; updateEquipUI(); return `重複飾品「${item.name}」，拆解為 +150 XP！`;
       }
+    }
+
+    function claimRaidSignatureWeapon(raidKey) {
+      const sig = RAID_SIGNATURE_WEAPONS[raidKey];
+      if (!sig) return '';
+      const local = loadProgress();
+      const claimed = new Set(local.claimedRaidWeapons || []);
+      if (claimed.has(raidKey)) return `已領取專屬武器【${sig.name}】(+${sig.atk} 傷)`;
+
+      claimed.add(raidKey);
+      local.claimedRaidWeapons = Array.from(claimed);
+      recordCollection(sig.id);
+      if (sig.atk > (state.weapon?.atk || 0)) {
+        state.weapon = sig;
+      }
+      local.weapon = state.weapon;
+      local.collectedIds = state.collectedIds;
+      saveProgress(local);
+      updateEquipUI();
+      syncPlayerToCloud();
+      return `全班專屬掉落：【${sig.name}】(+${sig.atk} 傷)！`;
     }
 
     function updateFeverUI() {
@@ -847,9 +912,10 @@
         return;
       }
 
+      const sigMsg = claimRaidSignatureWeapon(state.raidKey);
       const mvp = (latestRanking && latestRanking[0]) ? `${latestRanking[0].name || latestRanking[0].passcode}（${latestRanking[0].dmg} 傷害）` : state.name;
       document.getElementById('victory-title').textContent = `🎉 全班討伐成功！${state.raidBossName} 已擊破！`;
-      document.getElementById('victory-sub').textContent = `MVP：${mvp}`;
+      document.getElementById('victory-sub').textContent = `MVP：${mvp}${sigMsg ? ' · ' + sigMsg : ''}`;
 
       const idx = RAID_ORDER.indexOf(state.raidKey);
       const nextKey = RAID_ORDER[idx + 1];
@@ -904,7 +970,7 @@
           state.xp = Math.max(state.xp, Number(p.xp) || 0);
           const cleanWName = String(p.weaponName || '新手木劍').split('|')[0];
           if ((Number(p.weaponAtk) || 0) >= (state.weapon?.atk || 0)) {
-            const matchedW = WEAPON_POOL.find(w => w.name === cleanWName);
+            const matchedW = ALL_WEAPONS.find(w => w.name === cleanWName);
             state.weapon = matchedW || { id: 'w_cloud', name: cleanWName, atk: Number(p.weaponAtk) || 0, rarity: 'rare' };
             if (matchedW) recordCollection(matchedW.id);
           }
@@ -1046,7 +1112,7 @@
     async function startGame() {
       await loadExternalJson();
       state.passcode = document.getElementById('input-passcode').value || '四美-01';
-      state.name = document.getElementById('input-name').value.trim() || state.passcode;
+      onStudentSelectChange();
       const select = document.getElementById('input-start-level');
       const target = select.value;
 
@@ -1185,10 +1251,30 @@
     function triggerBossCounter() {
       const bossImg = document.getElementById('boss-sprite'); const heroImg = document.getElementById('hero-sprite'); const arena = document.getElementById('battle-arena');
       bossImg.classList.remove('boss-attacking'); void bossImg.offsetWidth; bossImg.classList.add('boss-attacking');
+      let counterMsg = '';
+
       setTimeout(() => {
         heroImg.classList.add('hurt'); arena.classList.add('arena-shake');
         state.lives = Math.max(0, state.lives - 1);
         updateLivesUI(); playTone(150, 0.28, 'sawtooth');
+
+        if (state.heroClass === 'knight') {
+          const counterDmg = 180 + (state.armor.def || 0) * 6;
+          counterMsg = `｜⚔️ 騎士重裝反擊 -${counterDmg}！`;
+          if (state.isRaid) sendRaidAttack(counterDmg);
+          else {
+            state.hp = Math.max(0, state.hp - counterDmg);
+            if (state.hp <= 0) {
+              state.bossesDefeated++;
+              counterMsg += ' ' + rollBossDrop();
+              document.getElementById('badge-slayer').classList.add('unlocked');
+            }
+            updateHpUI();
+          }
+          spawnDamage(`反擊 -${counterDmg}!`);
+          playSkillVFX('knight', false, false);
+        }
+
         setTimeout(() => {
           heroImg.classList.remove('hurt'); arena.classList.remove('arena-shake'); bossImg.classList.remove('boss-attacking');
           if (state.lives <= 0) {
@@ -1200,6 +1286,8 @@
           }
         }, 300);
       }, 180);
+
+      return counterMsg;
     }
 
     function setMode(mode, btn) { state.mode = mode; document.querySelectorAll('.mode-btn[data-mode]').forEach(b => b.classList.remove('active')); btn.classList.add('active'); nextQuestion(); }
@@ -1299,9 +1387,13 @@
         saveProgress(local); updatePetCardUI();
         if (state.correctCount % 3 === 0 || state.hp <= 0) syncPlayerToCloud();
       } else {
-        btn.classList.add('wrong'); state.combo = 0; triggerBossCounter();
+        btn.classList.add('wrong');
+        const keepCombo = state.heroClass === 'knight';
+        if (!keepCombo) state.combo = 0;
+        const counterMsg = triggerBossCounter();
         const leftAfter = Math.max(0, state.lives - 1);
-        fb.style.color = '#ff6b81'; fb.textContent = `答錯了！剩餘 ${leftAfter} 條命。正確答案：${state.currentQ.answer}`;
+        fb.style.color = '#ff6b81';
+        fb.textContent = `答錯了！剩餘 ${leftAfter} 條命${keepCombo ? '（保留連擊）' : ''}。正確答案：${state.currentQ.answer}${counterMsg}`;
       }
 
       document.getElementById('hud-xp').textContent = state.xp; document.getElementById('hud-combo').textContent = state.combo;
