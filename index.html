@@ -118,7 +118,6 @@
     .day-pill.current { background: var(--gold); color: #1a1200; border-color: #000; }
     .day-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-    /* 擊殺全班公告橫幅 */
     #raid-victory-banner {
       display: none;
       background: linear-gradient(90deg, #5b21b6, #9333ea, #d97706);
@@ -343,7 +342,7 @@
         <button class="class-btn" data-class="healer" onclick="selectClass(this)">
           <img src="assets/heroes/hero_healer_f_idle.png" alt="牧師" onerror="this.style.display='none'" />
           <span>牧師</span>
-          <small>集氣+10%</small>
+          <small>答對補心</small>
         </button>
       </div>
 
@@ -543,7 +542,7 @@
       knight: { title: '⚔️ 騎士 — 鐵壁防禦', role: '坦型 / 3 錯陣亡', text: '一般關卡與世界關卡皆為 <strong>答錯 3 次即陣亡</strong>；騎士攻擊特效為金色劍氣斬擊。<br /><span style="color:#94a3b8;">防具可降低反擊震盪，但不再改變「3 錯陣亡」判定。</span>' },
       mage:   { title: '🔥 魔導士 — 奧術增幅', role: '爆發型 / 高傷害', text: '答對時所有攻擊傷害額外 <strong>+30%</strong>，答錯 3 次即陣亡！<br /><span style="color:#94a3b8;">攻擊特效：高溫火球飛彈｜適合對單字很有信心的勇者。</span>' },
       archer: { title: '🏹 弓箭手 — 鷹眼狙擊', role: '連擊型 / XP 加成', text: '只需 <strong>連對 2 題</strong> 即可觸發 1.5 倍爆擊，且 XP 額外 <strong>+20%</strong>，答錯 3 次即陣亡！<br /><span style="color:#94a3b8;">攻擊特效：高速金色光箭｜適合喜歡刷連擊與衝段位的勇者。</span>' },
-      healer: { title: '✨ 牧師 — 聖光治癒', role: '續航型 / 3 錯陣亡', text: '每次答對額外獲得 <strong>+10% 必殺能量</strong>，但仍遵守 <strong>答錯 3 次即陣亡</strong>！<br /><span style="color:#94a3b8;">攻擊特效：神聖天降光柱｜適合挑戰高難度 L2 關卡與世界王。</span>' }
+      healer: { title: '✨ 牧師 — 聖光治癒', role: '續航型 / 答對補心', text: '每次答對回復 <strong>+1 顆心</strong>（上限 3 顆），但仍遵守 <strong>答錯 3 次即陣亡</strong>！<br /><span style="color:#94a3b8;">攻擊特效：神聖天降光柱｜適合挑戰高難度 L2 關卡與世界王。</span>' }
     };
 
     const PET_IMAGES = {
@@ -1259,10 +1258,16 @@
         if (state.pet === 'dragon') dmg += (petLv === 3 ? 60 : (petLv === 2 ? 40 : 25));
 
         const usedFever = state.feverArmed;
-        const healerBonus = state.heroClass === 'healer' ? 10 : 0;
         if (usedFever) { dmg *= 3; state.fever = 0; state.feverArmed = false; }
-        else state.fever = Math.min(100, state.fever + 25 + (state.accessory.feverBonus || 0) + healerBonus);
+        else state.fever = Math.min(100, state.fever + 25 + (state.accessory.feverBonus || 0));
         updateFeverUI();
+
+        let healMsg = '';
+        if (state.heroClass === 'healer' && state.lives < MAX_LIVES) {
+          state.lives = Math.min(MAX_LIVES, state.lives + 1);
+          updateLivesUI();
+          healMsg = '（牧師聖光：補 1 顆 ❤️）';
+        }
 
         let xpMult = (state.heroClass === 'archer' ? 1.2 : 1.0) + (state.accessory.xpBonus || 0);
         if (state.pet === 'owl') xpMult += (petLv === 3 ? 0.35 : (petLv === 2 ? 0.25 : 0.15));
@@ -1287,7 +1292,7 @@
           setTimeout(() => { bossImg.classList.remove('hit'); arena.classList.remove('arena-shake'); }, 260);
         }, 160);
 
-        fb.style.color = usedFever ? '#ffd86b' : '#2ed573'; fb.textContent = `答對了！${state.currentQ.note}${dropMsg}`;
+        fb.style.color = usedFever ? '#ffd86b' : '#2ed573'; fb.textContent = `答對了！${state.currentQ.note}${dropMsg}${healMsg}`;
         const local = loadProgress();
         local.xp = state.xp; local.combo = state.combo; local.totalCorrect = state.totalCorrect; local.bossesDefeated = state.bossesDefeated;
         local.weapon = state.weapon; local.armor = state.armor; local.accessory = state.accessory; local.collectedIds = state.collectedIds;
