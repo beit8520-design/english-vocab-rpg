@@ -97,9 +97,7 @@
     .btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 #8a5e00; }
 
     .footer-link-wrap { margin-top: 12px; text-align: center; font-size: 13px; }
-    .guide-link {
-      color: var(--gold); text-decoration: underline; cursor: pointer; font-weight: 700;
-    }
+    .guide-link { color: var(--gold); text-decoration: underline; cursor: pointer; font-weight: 700; }
     .guide-link:hover { color: #fff3b0; }
 
     #game-container { width: 100%; max-width: 1120px; padding: 12px; display: none; flex-direction: column; gap: 12px; }
@@ -672,6 +670,10 @@
     let latestRanking = [];
     let announcedRaidKey = '';
 
+    let audioCtx = null;
+    let bgmTimer = null;
+    let bgmStep = 0;
+
     let state = {
       passcode: '四美-01', heroClass: 'knight', pet: 'owl', name: '四美01號',
       level: 2, zone: 1, mode: 'vocab', isRaid: false, raidKey: 'raid_1',
@@ -684,6 +686,85 @@
       accessory: { id: 'r0', name: '無飾品', desc: '', xpBonus: 0, critBonus: 0, feverBonus: 0, rank: 0, rarity: 'common' },
       collectedIds: [], currentQ: null, locked: false
     };
+
+    function ensureAudioCtx() {
+      if (isMuted) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playNote(freq, duration = 0.14, type = 'triangle', volume = 0.055, delay = 0) {
+      const ctx = ensureAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + duration + 0.02);
+    }
+
+    function playTone(freq, duration = 0.14, type = 'triangle') {
+      if (isMuted) return;
+      if (freq >= 950) {
+        playNote(523.25, 0.14, 'triangle', 0.06, 0);
+        playNote(659.25, 0.14, 'triangle', 0.06, 0.07);
+        playNote(783.99, 0.22, 'triangle', 0.065, 0.14);
+        playNote(1046.5, 0.32, 'sine', 0.05, 0.21);
+      } else if (freq >= 700) {
+        playNote(523.25, 0.11, 'triangle', 0.055, 0);
+        playNote(659.25, 0.16, 'triangle', 0.055, 0.06);
+      } else if (freq <= 200) {
+        playNote(220, 0.16, 'sine', 0.06, 0);
+        playNote(174.61, 0.22, 'triangle', 0.045, 0.09);
+      } else {
+        playNote(freq, duration, type, 0.045, 0);
+      }
+    }
+
+    function playHealSfx() {
+      playNote(587.33, 0.14, 'sine', 0.05, 0);
+      playNote(880, 0.22, 'sine', 0.05, 0.08);
+    }
+
+    function startSoftBgm() {
+      stopSoftBgm();
+      if (isMuted) return;
+      const notes = [523.25, 0, 659.25, 783.99, 659.25, 0, 587.33, 523.25];
+      bgmTimer = setInterval(() => {
+        if (isMuted) return;
+        const f = notes[bgmStep % notes.length];
+        if (f > 0) playNote(f, 0.22, 'sine', 0.018, 0);
+        bgmStep++;
+      }, 460);
+    }
+
+    function stopSoftBgm() {
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('btn-mute').textContent = isMuted ? '🔇 靜音中' : '🔊 音效開';
+      if (isMuted) {
+        stopSoftBgm();
+      } else {
+        ensureAudioCtx();
+        startSoftBgm();
+        playNote(659.25, 0.12, 'triangle', 0.05, 0);
+      }
+    }
 
     function onStudentSelectChange() {
       const code = document.getElementById('input-passcode').value;
@@ -858,8 +939,6 @@
         layer.appendChild(s); setTimeout(() => s.remove(), 650);
       }
     }
-
-    function toggleMute() { isMuted = !isMuted; document.getElementById('btn-mute').textContent = isMuted ? '🔇 靜音中' : '🔊 音效開'; }
 
     async function refreshRaidMenuLocks() {
       const select = document.getElementById('input-start-level');
@@ -1073,17 +1152,6 @@
       return pool.length > 0 ? pool : bank;
     }
 
-    function playTone(freq, duration = 0.12, type = 'square') {
-      if (isMuted) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator(); const gain = ctx.createGain();
-        osc.type = type; osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-        osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + duration);
-      } catch (e) {}
-    }
-
     function speakCurrent() {
       if (!state.currentQ || !('speechSynthesis' in window)) return;
       const text = state.currentQ.speak || ''; if (!text) return;
@@ -1102,6 +1170,7 @@
     function selectPet(btn) { document.querySelectorAll('.pet-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); state.pet = btn.dataset.pet; playTone(600, 0.08); }
 
     function backToLogin() {
+      stopSoftBgm();
       if (raidTimer) { clearInterval(raidTimer); raidTimer = null; }
       document.getElementById('raid-victory-banner').style.display = 'none';
       document.getElementById('game-container').style.display = 'none';
@@ -1148,6 +1217,8 @@
       updateEquipUI(); updatePetCardUI(); updateFeverUI(); updateLivesUI();
       document.getElementById('login-screen').style.display = 'none'; document.getElementById('game-container').style.display = 'flex';
       if (RAID_BOSSES[target]) enterRaidMode(target); else switchLevel(Number(target) || 2);
+      ensureAudioCtx();
+      startSoftBgm();
       playTone(660, 0.15);
     }
 
@@ -1354,6 +1425,7 @@
         if (state.heroClass === 'healer' && state.lives < MAX_LIVES) {
           state.lives = Math.min(MAX_LIVES, state.lives + 1);
           updateLivesUI();
+          playHealSfx();
           healMsg = '（牧師聖光：補 1 顆 ❤️）';
         }
 
