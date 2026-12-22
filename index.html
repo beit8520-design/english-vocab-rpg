@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>單字勇者傳說：口袋裡的 9 級大冒險</title>
+  <title>單字勇者傳說：四美 L2 大冒險</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -55,7 +55,7 @@
     .login-card p { font-size: 13px; color: #cbd5e1; margin: 0 0 14px; }
 
     .input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .input-group input, .level-select {
+    .input-group input, .input-group select, .level-select {
       padding: 10px 12px; border-radius: 8px; border: 2px solid var(--border-blue);
       background: #0d1326; color: #fff; font-size: 14px; outline: none; width: 100%;
     }
@@ -117,6 +117,22 @@
     .day-pill.unlocked { background: #1e2d5a; color: #e2e8f0; border-color: #4e73df; cursor: pointer; }
     .day-pill.current { background: var(--gold); color: #1a1200; border-color: #000; }
     .day-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    /* 擊殺全班公告橫幅 */
+    #raid-victory-banner {
+      display: none;
+      background: linear-gradient(90deg, #5b21b6, #9333ea, #d97706);
+      border: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 0 24px rgba(246, 196, 83, 0.55);
+    }
+    .victory-title { font-size: 16px; font-weight: 900; color: #fff; text-shadow: 2px 2px 0 #000; }
+    .victory-sub { font-size: 13px; color: #fef08a; margin-top: 2px; }
 
     .battle-arena {
       position: relative; width: 100%; height: 450px; border: 4px solid var(--gold); border-radius: 14px;
@@ -274,29 +290,37 @@
 
   <div id="login-screen">
     <div class="login-card">
-      <h1>單字勇者傳說</h1>
-      <p>口袋裡的 9 級大冒險 — 3 錯陣亡鐵律 × 世界王依序解鎖 × 全班共鬥！</p>
+      <h1>單字勇者傳說 · 四美專區</h1>
+      <p>L2 單字挑戰 × 3 錯陣亡鐵律 × 世界王依序解鎖 × 全班共鬥！</p>
 
       <div class="input-group">
-        <input id="input-passcode" type="text" placeholder="PASS CODE (例: 701-05)" value="701-01" />
-        <input id="input-name" type="text" placeholder="勇者暱稱" value="小明" />
+        <select id="input-passcode" onchange="onStudentSelectChange()">
+          <option value="四美-01" selected>四美 01 號</option>
+          <option value="四美-02">四美 02 號</option>
+          <option value="四美-03">四美 03 號</option>
+          <option value="四美-04">四美 04 號</option>
+          <option value="四美-05">四美 05 號</option>
+          <option value="四美-06">四美 06 號</option>
+          <option value="四美-07">四美 07 號</option>
+          <option value="四美-08">四美 08 號</option>
+          <option value="四美-09">四美 09 號</option>
+          <option value="四美-10">四美 10 號</option>
+          <option value="四美-11">四美 11 號</option>
+          <option value="四美-12">四美 12 號</option>
+          <option value="四美-13">四美 13 號</option>
+        </select>
+        <input id="input-name" type="text" placeholder="勇者暱稱" value="四美01號" />
       </div>
 
-      <div class="section-label">1. 選擇挑戰模式 / 級別：</div>
+      <div class="section-label">1. 選擇挑戰模式（僅限 L2 單字）：</div>
       <select id="input-start-level" class="level-select" style="margin-bottom:8px;">
-        <option value="raid_1">🌍 期末單字大魔王 (1x · 10,000 HP)</option>
-        <option value="raid_2" disabled>🔒 紫晶古龍王 (2x · 需先擊敗上一隻)</option>
-        <option value="raid_3" disabled>🔒 深淵虛空君主 (3x · 需先擊敗上一隻)</option>
-        <option value="raid_4" disabled>🔒 天穹詞典主宰 (4x · 需先擊敗上一隻)</option>
-        <option value="1" selected>Lv.1（草原 — 史萊姆王 HP 1,200）</option>
-        <option value="2">Lv.2（草原 — 史萊姆王 HP 1,600）</option>
-        <option value="3">Lv.3（草原 — 史萊姆王 HP 2,000）</option>
-        <option value="4">Lv.4（圖書館 — 符文石像鬼 HP 2,600）</option>
-        <option value="5">Lv.5（圖書館 — 符文石像鬼 HP 3,200）</option>
-        <option value="6">Lv.6（圖書館 — 符文石像鬼 HP 3,800）</option>
-        <option value="7">Lv.7（魔王城 — 暗黑文法魔王 HP 4,600）</option>
-        <option value="8">Lv.8（魔王城 — 暗黑文法魔王 HP 5,500）</option>
-        <option value="9">Lv.9（魔王城 — 暗黑文法魔王 HP 6,500）</option>
+        <option value="raid_1">🌍 L2 世界王 1：期末單字大魔王 (1x · 10,000 HP)</option>
+        <option value="raid_2" disabled>🔒 L2 世界王 2：紫晶古龍王 (2x · 需先擊敗上一隻)</option>
+        <option value="raid_3" disabled>🔒 L2 世界王 3：深淵虛空君主 (3x · 需先擊敗上一隻)</option>
+        <option value="raid_4" disabled>🔒 L2 世界王 4：天穹詞典主宰 (4x · 需先擊敗上一隻)</option>
+        <option value="2" selected>📘 L2 一般關卡 1（草原 — 史萊姆王 HP 1,600）</option>
+        <option value="5">📗 L2 一般關卡 2（圖書館 — 符文石像鬼 HP 3,200）</option>
+        <option value="8">📕 L2 一般關卡 3（魔王城 — 暗黑文法魔王 HP 5,500）</option>
       </select>
 
       <div class="section-label">2. 選擇你的職業：</div>
@@ -353,14 +377,14 @@
         </button>
       </div>
 
-      <button class="btn-primary" onclick="startGame()">開始冒險！</button>
+      <button class="btn-primary" onclick="startGame()">開始 L2 冒險！</button>
     </div>
   </div>
 
   <div id="game-container">
     <div class="top-bar">
       <div class="player-info">
-        <span class="badge-chip" id="hud-hero-name">騎士：小明</span>
+        <span class="badge-chip" id="hud-hero-name">騎士：四美01號</span>
         <span class="sync-status" id="sync-status">⚪ 本機模式</span>
       </div>
       <div class="stats-group">
@@ -372,10 +396,18 @@
       </div>
     </div>
 
+    <div id="raid-victory-banner">
+      <div>
+        <div class="victory-title" id="victory-title">🎉 全班討伐成功！</div>
+        <div class="victory-sub" id="victory-sub">MVP：四美01號（累計傷害 0）</div>
+      </div>
+      <button class="btn-primary" id="btn-next-raid" style="width:auto; padding:8px 14px; font-size:13px;" onclick="advanceToNextRaid()">前往下一隻 L2 世界王 ➜</button>
+    </div>
+
     <div class="day-tracker" id="day-tracker">
       <div class="day-header">
         <div style="font-weight:700; color:var(--gold);">
-          📅 <span id="day-level-label">Lv.1</span> 進度：
+          📅 <span id="day-level-label">L2-1</span> 進度：
           <span id="day-status-text">Day 1 / 10</span>
           <span style="color:#cbd5e1; font-weight:500;" id="day-word-count">（已解鎖 0 / 0 字）</span>
         </div>
@@ -396,8 +428,8 @@
       <div class="vfx-layer" id="vfx-layer"></div>
       <div class="boss-hud">
         <div class="boss-title-row">
-          <span id="boss-name">👑 Lv.1 單字史萊姆王</span>
-          <span class="pixel-font" style="font-size:12px;" id="boss-hp-text">1200 / 1200</span>
+          <span id="boss-name">👑 L2 單字史萊姆王</span>
+          <span class="pixel-font" style="font-size:12px;" id="boss-hp-text">1600 / 1600</span>
         </div>
         <div class="hp-bar-outer"><div class="hp-bar-inner" id="boss-hp-bar"></div></div>
       </div>
@@ -431,7 +463,7 @@
 
     <div id="raid-board">
       <h3>
-        <span>🌍 全班共鬥傷害排行榜 (Top 10)</span>
+        <span>🌍 四美 L2 共鬥傷害排行榜 (Top 10)</span>
         <button class="mode-btn" onclick="refreshRaidStatus()" style="padding:4px 10px; font-size:12px;">🔄 手動更新</button>
       </h3>
       <div class="ranking-list" id="ranking-list"></div>
@@ -496,8 +528,9 @@
 
   <script>
     // ★ 填入你部署好的 Google Apps Script /exec 網址
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyPFAxpYnMjQgpjshSL6ARCWcIWNVVLnvfDDVDpNKanKNpJhOkAnrzZOy7s4lBE4wyj/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyTMBj4F1ddmnY-TqPTjsSbqSzpuUbTwybdjJ1Be2L0FFzYTvp7_0mgBriRkDz_0NIM/exec';
     const MAX_LIVES = 3;
+    const RAID_ORDER = ['raid_1', 'raid_2', 'raid_3', 'raid_4'];
 
     const HERO_IMAGES = {
       knight: 'assets/heroes/hero_knight_m_idle.png',
@@ -510,7 +543,7 @@
       knight: { title: '⚔️ 騎士 — 鐵壁防禦', role: '坦型 / 3 錯陣亡', text: '一般關卡與世界關卡皆為 <strong>答錯 3 次即陣亡</strong>；騎士攻擊特效為金色劍氣斬擊。<br /><span style="color:#94a3b8;">防具可降低反擊震盪，但不再改變「3 錯陣亡」判定。</span>' },
       mage:   { title: '🔥 魔導士 — 奧術增幅', role: '爆發型 / 高傷害', text: '答對時所有攻擊傷害額外 <strong>+30%</strong>，答錯 3 次即陣亡！<br /><span style="color:#94a3b8;">攻擊特效：高溫火球飛彈｜適合對單字很有信心的勇者。</span>' },
       archer: { title: '🏹 弓箭手 — 鷹眼狙擊', role: '連擊型 / XP 加成', text: '只需 <strong>連對 2 題</strong> 即可觸發 1.5 倍爆擊，且 XP 額外 <strong>+20%</strong>，答錯 3 次即陣亡！<br /><span style="color:#94a3b8;">攻擊特效：高速金色光箭｜適合喜歡刷連擊與衝段位的勇者。</span>' },
-      healer: { title: '✨ 牧師 — 聖光治癒', role: '續航型 / 3 錯陣亡', text: '每次答對額外獲得 <strong>+10% 必殺能量</strong>，但仍遵守 <strong>答錯 3 次即陣亡</strong>！<br /><span style="color:#94a3b8;">攻擊特效：神聖天降光柱｜適合挑戰高難度 7～9 級與世界王。</span>' }
+      healer: { title: '✨ 牧師 — 聖光治癒', role: '續航型 / 3 錯陣亡', text: '每次答對額外獲得 <strong>+10% 必殺能量</strong>，但仍遵守 <strong>答錯 3 次即陣亡</strong>！<br /><span style="color:#94a3b8;">攻擊特效：神聖天降光柱｜適合挑戰高難度 L2 關卡與世界王。</span>' }
     };
 
     const PET_IMAGES = {
@@ -520,10 +553,10 @@
     };
 
     const RAID_BOSSES = {
-      raid_1: { id: 'raid_1', name: '期末單字大魔王', mult: 1, baseHp: 10000, sprite: 'assets/boss/boss_grammar_lord_p2.png', fallback: '👿' },
-      raid_2: { id: 'raid_2', name: '紫晶古龍王',     mult: 2, baseHp: 10000, sprite: 'assets/boss/boss_raid_crystal_dragon.png', fallback: '🐉' },
-      raid_3: { id: 'raid_3', name: '深淵虛空君主',   mult: 3, baseHp: 10000, sprite: 'assets/boss/boss_raid_void_lord.png', fallback: '👑' },
-      raid_4: { id: 'raid_4', name: '天穹詞典主宰',   mult: 4, baseHp: 10000, sprite: 'assets/boss/boss_raid_celestial_sovereign.png', fallback: '⚡' }
+      raid_1: { id: 'raid_1', name: 'L2 期末單字大魔王', mult: 1, baseHp: 10000, sprite: 'assets/boss/boss_grammar_lord_p2.png', fallback: '👿' },
+      raid_2: { id: 'raid_2', name: 'L2 紫晶古龍王',     mult: 2, baseHp: 10000, sprite: 'assets/boss/boss_raid_crystal_dragon.png', fallback: '🐉' },
+      raid_3: { id: 'raid_3', name: 'L2 深淵虛空君主',   mult: 3, baseHp: 10000, sprite: 'assets/boss/boss_raid_void_lord.png', fallback: '👑' },
+      raid_4: { id: 'raid_4', name: 'L2 天穹詞典主宰',   mult: 4, baseHp: 10000, sprite: 'assets/boss/boss_raid_celestial_sovereign.png', fallback: '⚡' }
     };
 
     const WEAPON_POOL = [
@@ -573,22 +606,22 @@
 
     const TOTAL_DEX = WEAPON_POOL.length + ARMOR_POOL.length + ACCESSORY_POOL.length;
     const RARITY_TAG = { common: '⚪', rare: '🔵', epic: '🟣', legendary: '🟡' };
-    const LEVEL_MAX_HP = { 1: 1200, 2: 1600, 3: 2000, 4: 2600, 5: 3200, 6: 3800, 7: 4600, 8: 5500, 9: 6500 };
+    const LEVEL_MAX_HP = { 2: 1600, 5: 3200, 8: 5500 };
 
     const ZONES = {
-      1: { name: '單字史萊姆王', bg: 'assets/bg/bg_meadow_lv1_3.jpg', bossP1: 'assets/boss/boss_slime_king_p1.png', bossP2: 'assets/boss/boss_slime_king_p1.png', fallback: '💧' },
-      2: { name: '符文石像鬼',   bg: 'assets/bg/bg_library_lv4_6.jpg', bossP1: 'assets/boss/boss_gargoyle_tablet_p1.png', bossP2: 'assets/boss/boss_gargoyle_tablet_p1.png', fallback: '🗿' },
-      3: { name: '暗黑文法魔王', bg: 'assets/bg/bg_castle_lv7_9.jpg', bossP1: 'assets/boss/boss_grammar_lord_p1.png', bossP2: 'assets/boss/boss_grammar_lord_p2.png', fallback: '👿' }
+      1: { label: 'L2-1', name: 'L2 單字史萊姆王', bg: 'assets/bg/bg_meadow_lv1_3.jpg', bossP1: 'assets/boss/boss_slime_king_p1.png', bossP2: 'assets/boss/boss_slime_king_p1.png', fallback: '💧' },
+      2: { label: 'L2-2', name: 'L2 符文石像鬼',   bg: 'assets/bg/bg_library_lv4_6.jpg', bossP1: 'assets/boss/boss_gargoyle_tablet_p1.png', bossP2: 'assets/boss/boss_gargoyle_tablet_p1.png', fallback: '🗿' },
+      3: { label: 'L2-3', name: 'L2 暗黑文法魔王', bg: 'assets/bg/bg_castle_lv7_9.jpg', bossP1: 'assets/boss/boss_grammar_lord_p1.png', bossP2: 'assets/boss/boss_grammar_lord_p2.png', fallback: '👿' }
     };
 
     const FALLBACK_DATA = {
       levels: {
-        "1": [
-          { word: "afternoon", zh: "下午", en: "We will go to a movie this afternoon.", enZh: "今天下午我們要去看電影。" },
-          { word: "beautiful", zh: "美麗的", en: "What a beautiful lady!", enZh: "好美麗的小姐！" },
-          { word: "catch", zh: "接住；抓住", en: "The dog likes to catch a ball.", enZh: "這隻狗喜歡接球。" },
-          { word: "clock", zh: "時鐘", en: "The clock shows 11:00 now.", enZh: "時鐘顯示現在十一點。" },
-          { word: "daughter", zh: "女兒", en: "Susan has two daughters.", enZh: "Susan 有兩個女兒。" }
+        "2": [
+          { word: "ability", zh: "能力", en: "She has the ability to solve the problem.", enZh: "她有解決這個問題的能力。" },
+          { word: "celebrate", zh: "慶祝", en: "We celebrate the New Year with family.", enZh: "我們與家人一起慶祝新年。" },
+          { word: "decide", zh: "決定", en: "Have you decided where to go?", enZh: "你決定好要去哪裡了嗎？" },
+          { word: "environment", zh: "環境", en: "Everyone should protect the environment.", enZh: "每個人都應該保護環境。" },
+          { word: "improve", zh: "改善；進步", en: "Reading helps improve your English.", enZh: "閱讀有助於改善你的英文。" }
         ]
       },
       errata: [
@@ -600,11 +633,13 @@
     let WORD_DATA = FALLBACK_DATA;
     let raidTimer = null;
     let isMuted = false;
+    let latestRanking = [];
+    let announcedRaidKey = '';
 
     let state = {
-      passcode: '701-01', heroClass: 'knight', pet: 'owl', name: '小明',
-      level: 1, zone: 1, mode: 'vocab', isRaid: false, raidKey: 'raid_1',
-      hp: 1200, maxHp: 1200, raidHp: 10000, raidMaxHp: 10000, raidBossName: '期末單字大魔王',
+      passcode: '四美-01', heroClass: 'knight', pet: 'owl', name: '四美01號',
+      level: 2, zone: 1, mode: 'vocab', isRaid: false, raidKey: 'raid_1',
+      hp: 1600, maxHp: 1600, raidHp: 10000, raidMaxHp: 10000, raidBossName: 'L2 期末單字大魔王',
       lives: MAX_LIVES,
       xp: 0, combo: 0, correctCount: 0, totalCorrect: 0, errataCount: 0, bossesDefeated: 0,
       fever: 0, feverArmed: false,
@@ -614,16 +649,22 @@
       collectedIds: [], currentQ: null, locked: false
     };
 
+    function onStudentSelectChange() {
+      const code = document.getElementById('input-passcode').value;
+      const num = code.split('-')[1] || '01';
+      document.getElementById('input-name').value = `四美${num}號`;
+    }
+
     async function loadExternalJson() {
       try {
         const res = await fetch('words_data.json');
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
         if (json && json.levels) WORD_DATA = json;
-      } catch (err) { console.warn('使用內建題庫：', err.message); }
+      } catch (err) { console.warn('使用內建 L2 題庫：', err.message); }
     }
 
-    function getStorageKey() { return `vocab_rpg_v3_${(state.passcode || 'guest').trim().toUpperCase()}`; }
+    function getStorageKey() { return `vocab_rpg_v3_${(state.passcode || '四美-01').trim().toUpperCase()}`; }
     function loadProgress() { try { return JSON.parse(localStorage.getItem(getStorageKey())) || { levels: {}, xp: 0, combo: 0 }; } catch (e) { return { levels: {}, xp: 0, combo: 0 }; } }
     function saveProgress(data) { localStorage.setItem(getStorageKey(), JSON.stringify(data)); }
 
@@ -776,10 +817,10 @@
       };
 
       if (!API_URL) {
-        setOptionLock('raid_1', true, false, '期末單字大魔王', 1, 10000);
-        setOptionLock('raid_2', false, false, '紫晶古龍王', 2, 20000);
-        setOptionLock('raid_3', false, false, '深淵虛空君主', 3, 30000);
-        setOptionLock('raid_4', false, false, '天穹詞典主宰', 4, 40000);
+        setOptionLock('raid_1', true, false, 'L2 期末單字大魔王', 1, 10000);
+        setOptionLock('raid_2', false, false, 'L2 紫晶古龍王', 2, 20000);
+        setOptionLock('raid_3', false, false, 'L2 深淵虛空君主', 3, 30000);
+        setOptionLock('raid_4', false, false, 'L2 天穹詞典主宰', 4, 40000);
         return;
       }
 
@@ -788,17 +829,49 @@
         const data = await res.json();
         if (data.ok && data.progress) {
           const p = data.progress;
-          ['raid_1', 'raid_2', 'raid_3', 'raid_4'].forEach(key => {
+          RAID_ORDER.forEach(key => {
             const info = p[key];
             if (info) setOptionLock(key, info.unlocked, info.defeated, info.bossName, info.multiplier, info.maxHp);
           });
           if (select.selectedOptions[0] && select.selectedOptions[0].disabled) {
-            select.value = '1';
+            select.value = '2';
           }
         }
-      } catch (e) {
-        console.warn('無法取得世界王解鎖進度：', e);
+      } catch (e) { console.warn('無法取得世界王解鎖進度：', e); }
+    }
+
+    function updateVictoryBanner() {
+      const banner = document.getElementById('raid-victory-banner');
+      const nextBtn = document.getElementById('btn-next-raid');
+      if (!state.isRaid || state.raidHp > 0) {
+        banner.style.display = 'none';
+        return;
       }
+
+      const mvp = (latestRanking && latestRanking[0]) ? `${latestRanking[0].name || latestRanking[0].passcode}（${latestRanking[0].dmg} 傷害）` : state.name;
+      document.getElementById('victory-title').textContent = `🎉 全班討伐成功！${state.raidBossName} 已擊破！`;
+      document.getElementById('victory-sub').textContent = `MVP：${mvp}`;
+
+      const idx = RAID_ORDER.indexOf(state.raidKey);
+      const nextKey = RAID_ORDER[idx + 1];
+      if (nextKey) {
+        nextBtn.style.display = 'inline-block';
+        nextBtn.textContent = `前往下一隻：${RAID_BOSSES[nextKey].name} ➜`;
+      } else {
+        nextBtn.style.display = 'none';
+      }
+      banner.style.display = 'flex';
+
+      if (announcedRaidKey !== state.raidKey) {
+        announcedRaidKey = state.raidKey;
+        playTone(1046, 0.25, 'triangle');
+      }
+    }
+
+    function advanceToNextRaid() {
+      const idx = RAID_ORDER.indexOf(state.raidKey);
+      const nextKey = RAID_ORDER[idx + 1];
+      if (nextKey) enterRaidMode(nextKey);
     }
 
     async function syncPlayerToCloud() {
@@ -857,7 +930,7 @@
       const targetMax = bossCfg.baseHp * bossCfg.mult;
       if (!API_URL) {
         if (state.raidMaxHp !== targetMax) { state.raidMaxHp = targetMax; state.raidHp = targetMax; }
-        renderRanking([{ name: state.name, dmg: state.xp }]);
+        renderRanking([{ passcode: state.passcode, name: state.name, dmg: state.xp }]);
         updateHpUI();
         return;
       }
@@ -880,7 +953,9 @@
       if (!API_URL) {
         state.raidMaxHp = targetMax;
         state.raidHp = Math.max(0, state.raidHp - dmg);
-        updateHpUI(); renderRanking([{ name: state.name, dmg: state.xp }]); return;
+        updateHpUI();
+        renderRanking([{ passcode: state.passcode, name: state.name, dmg: state.xp }]);
+        return;
       }
       try {
         const res = await fetch(API_URL, {
@@ -891,21 +966,40 @@
         if (data.ok) {
           state.raidMaxHp = targetMax;
           state.raidHp = Math.max(0, Math.min(targetMax, Number(data.hp ?? (state.raidHp - dmg))));
-          updateHpUI(); renderRanking(data.ranking || []);
+          updateHpUI();
+          renderRanking(data.ranking || []);
         }
       } catch (e) {}
     }
 
     function renderRanking(list) {
+      latestRanking = list || [];
       const box = document.getElementById('ranking-list');
-      if (!list || list.length === 0) { box.innerHTML = '<div style="color:#cbd5e1; font-size:13px;">尚無共鬥紀錄，答對一題成為第一名吧！</div>'; return; }
-      box.innerHTML = list.map((r, idx) => `<div class="rank-item"><span><strong>#${idx + 1}</strong> ${r.name || r.passcode}</span><span style="color:var(--gold); font-weight:700;">${r.dmg} 傷害</span></div>`).join('');
+      if (latestRanking.length === 0) {
+        box.innerHTML = '<div style="color:#cbd5e1; font-size:13px;">尚無共鬥紀錄，答對一題成為第一名吧！</div>';
+        updateVictoryBanner();
+        return;
+      }
+      box.innerHTML = latestRanking.map((r, idx) => `<div class="rank-item"><span><strong>#${idx + 1}</strong> ${r.name || r.passcode}</span><span style="color:var(--gold); font-weight:700;">${r.dmg} 傷害</span></div>`).join('');
+      updateVictoryBanner();
     }
 
-    function getLevelBank(level) { const list = WORD_DATA.levels[String(level)]; return (list && list.length > 0) ? list : (WORD_DATA.levels["1"] || FALLBACK_DATA.levels["1"]); }
-    function getChunkedWords(level) { const bank = getLevelBank(level); const chunkSize = Math.max(1, Math.ceil(bank.length / 10)); const chunks = []; for (let d = 0; d < 10; d++) chunks.push(bank.slice(d * chunkSize, (d + 1) * chunkSize)); return { bank, chunks }; }
+    function getLevelBank() {
+      const list = WORD_DATA.levels && WORD_DATA.levels["2"];
+      if (list && list.length > 0) return list;
+      return (WORD_DATA.levels && WORD_DATA.levels["1"]) || FALLBACK_DATA.levels["2"];
+    }
+
+    function getChunkedWords(level) {
+      const bank = getLevelBank();
+      const chunkSize = Math.max(1, Math.ceil(bank.length / 10));
+      const chunks = [];
+      for (let d = 0; d < 10; d++) chunks.push(bank.slice(d * chunkSize, (d + 1) * chunkSize));
+      return { bank, chunks };
+    }
+
     function getActiveWordPool(level) {
-      if (state.isRaid) return getLevelBank(level);
+      if (state.isRaid) return getLevelBank();
       const { bank, chunks } = getChunkedWords(level); const { unlockedDay, selectedDay } = getLevelState(level);
       const poolMode = document.getElementById('pool-mode')?.value || 'all_unlocked';
       let pool = [];
@@ -944,6 +1038,7 @@
 
     function backToLogin() {
       if (raidTimer) { clearInterval(raidTimer); raidTimer = null; }
+      document.getElementById('raid-victory-banner').style.display = 'none';
       document.getElementById('game-container').style.display = 'none';
       document.getElementById('login-screen').style.display = 'flex';
       refreshRaidMenuLocks();
@@ -951,13 +1046,13 @@
 
     async function startGame() {
       await loadExternalJson();
-      state.passcode = document.getElementById('input-passcode').value.trim() || 'guest';
-      state.name = document.getElementById('input-name').value.trim() || '無名勇者';
+      state.passcode = document.getElementById('input-passcode').value || '四美-01';
+      state.name = document.getElementById('input-name').value.trim() || state.passcode;
       const select = document.getElementById('input-start-level');
       const target = select.value;
 
       if (RAID_BOSSES[target] && select.selectedOptions[0] && select.selectedOptions[0].disabled) {
-        alert('🔒 這隻世界王尚未解鎖，請先擊敗上一隻世界王！');
+        alert('🔒 這隻 L2 世界王尚未解鎖，請先擊敗上一隻世界王！');
         return;
       }
 
@@ -987,15 +1082,16 @@
 
       updateEquipUI(); updatePetCardUI(); updateFeverUI(); updateLivesUI();
       document.getElementById('login-screen').style.display = 'none'; document.getElementById('game-container').style.display = 'flex';
-      if (RAID_BOSSES[target]) enterRaidMode(target); else switchLevel(Number(target) || 1);
+      if (RAID_BOSSES[target]) enterRaidMode(target); else switchLevel(Number(target) || 2);
       playTone(660, 0.15);
     }
 
     function enterRaidMode(raidKey = 'raid_1') {
       const cfg = RAID_BOSSES[raidKey] || RAID_BOSSES.raid_1;
-      state.isRaid = true; state.raidKey = cfg.id; state.level = 9;
+      state.isRaid = true; state.raidKey = cfg.id; state.level = 2;
       state.raidBossName = cfg.name; state.raidMaxHp = cfg.baseHp * cfg.mult; state.raidHp = state.raidMaxHp;
       state.lives = MAX_LIVES; updateLivesUI();
+      document.getElementById('raid-victory-banner').style.display = 'none';
 
       document.getElementById('day-tracker').style.display = 'none';
       document.getElementById('raid-board').style.display = 'block';
@@ -1018,7 +1114,9 @@
     function renderDayTracker() {
       const level = state.level; const { bank, chunks } = getChunkedWords(level); const { unlockedDay, selectedDay } = getLevelState(level);
       let unlockedCount = 0; for (let d = 0; d < unlockedDay; d++) unlockedCount += (chunks[d] || []).length;
-      document.getElementById('day-level-label').textContent = `Lv.${level}`; document.getElementById('day-status-text').textContent = `Day ${unlockedDay} / 10`;
+      const zLabel = ZONES[state.zone]?.label || 'L2-1';
+      document.getElementById('day-level-label').textContent = zLabel;
+      document.getElementById('day-status-text').textContent = `Day ${unlockedDay} / 10`;
       document.getElementById('day-word-count').textContent = `（已解鎖 ${unlockedCount} / ${bank.length} 字）`;
       const pills = document.getElementById('day-pills'); pills.innerHTML = '';
       for (let d = 1; d <= 10; d++) {
@@ -1035,14 +1133,17 @@
     function resetLevelProgress() { const all = loadProgress(); if (all.levels) delete all.levels[state.level]; saveProgress(all); renderDayTracker(); nextQuestion(); }
 
     function switchLevel(level) {
+      const validLevel = LEVEL_MAX_HP[level] ? level : 2;
       state.isRaid = false; if (raidTimer) { clearInterval(raidTimer); raidTimer = null; }
+      document.getElementById('raid-victory-banner').style.display = 'none';
       document.getElementById('day-tracker').style.display = 'flex'; document.getElementById('raid-board').style.display = 'none'; document.getElementById('battle-arena').classList.remove('raid-mode');
-      state.level = level; state.zone = level <= 3 ? 1 : (level <= 6 ? 2 : 3);
-      const z = ZONES[state.zone]; const lvHp = LEVEL_MAX_HP[level] || 1200; state.maxHp = lvHp; state.hp = lvHp;
+      state.level = validLevel;
+      state.zone = validLevel <= 2 ? 1 : (validLevel <= 5 ? 2 : 3);
+      const z = ZONES[state.zone]; const lvHp = LEVEL_MAX_HP[validLevel]; state.maxHp = lvHp; state.hp = lvHp;
       state.lives = MAX_LIVES; updateLivesUI();
       renderDayTracker();
       document.getElementById('battle-arena').style.backgroundImage = `url('${z.bg}')`;
-      document.getElementById('boss-name').textContent = `👑 Lv.${level} ${z.name}`;
+      document.getElementById('boss-name').textContent = `👑 ${z.label} ${z.name}`;
       const bossImg = document.getElementById('boss-sprite'); bossImg.classList.remove('enraged'); bossImg.style.display = 'block';
       document.getElementById('boss-fallback').style.display = 'none'; document.getElementById('boss-fallback').textContent = z.fallback; bossImg.src = z.bossP1;
       document.getElementById('chest-sprite').src = 'assets/ui/ui_chest_gold_closed.png'; document.getElementById('chest-status').textContent = '擊敗 BOSS 開啟掉裝！';
@@ -1051,11 +1152,19 @@
 
     function updateHpUI() {
       const bar = document.getElementById('boss-hp-bar');
-      if (state.isRaid) { bar.style.width = `${Math.max(0, (state.raidHp / state.raidMaxHp) * 100)}%`; bar.classList.add('raid-bar'); document.getElementById('boss-hp-text').textContent = `${state.raidHp} / ${state.raidMaxHp}`; return; }
-      bar.classList.remove('raid-bar'); bar.style.width = `${Math.max(0, (state.hp / state.maxHp) * 100)}%`; document.getElementById('boss-hp-text').textContent = `${state.hp} / ${state.maxHp}`;
+      if (state.isRaid) {
+        bar.style.width = `${Math.max(0, (state.raidHp / state.raidMaxHp) * 100)}%`;
+        bar.classList.add('raid-bar');
+        document.getElementById('boss-hp-text').textContent = `${state.raidHp} / ${state.raidMaxHp}`;
+        updateVictoryBanner();
+        return;
+      }
+      bar.classList.remove('raid-bar');
+      bar.style.width = `${Math.max(0, (state.hp / state.maxHp) * 100)}%`;
+      document.getElementById('boss-hp-text').textContent = `${state.hp} / ${state.maxHp}`;
       if (state.zone === 3 && state.hp <= state.maxHp / 2 && state.hp > 0) {
         const bossImg = document.getElementById('boss-sprite');
-        if (!bossImg.src.includes('p2.png')) { bossImg.src = ZONES[3].bossP2; bossImg.classList.add('enraged'); document.getElementById('feedback-bar').textContent = '⚠️ 暗黑文法魔王進入狂暴二階段！'; }
+        if (!bossImg.src.includes('p2.png')) { bossImg.src = ZONES[3].bossP2; bossImg.classList.add('enraged'); document.getElementById('feedback-bar').textContent = '⚠️ L2 暗黑文法魔王進入狂暴二階段！'; }
       }
       if (state.hp <= 0) document.getElementById('chest-sprite').src = 'assets/ui/ui_chest_gold_open.png';
     }
@@ -1100,14 +1209,15 @@
     function nextQuestion() {
       state.locked = false;
       const qText = document.getElementById('question-text'); const qSub = document.getElementById('question-sub'); const grid = document.getElementById('options-grid'); grid.innerHTML = '';
-      const pool = getActiveWordPool(state.level); const fullBank = getLevelBank(state.level);
+      const pool = getActiveWordPool(state.level); const fullBank = getLevelBank();
       const errataList = (WORD_DATA.errata && WORD_DATA.errata.length > 0) ? WORD_DATA.errata : FALLBACK_DATA.errata;
+      const tag = state.isRaid ? state.raidBossName : (ZONES[state.zone]?.label || 'L2-1');
 
       if (state.mode === 'vocab') {
         const item = pool[Math.floor(Math.random() * pool.length)];
         const distractors = shuffle(fullBank.filter(v => v.word !== item.word)).slice(0, 3).map(v => v.zh);
         state.currentQ = { answer: item.zh, speak: item.word, note: `${item.word}：${item.en}` };
-        qText.textContent = item.word; qSub.textContent = `${state.isRaid ? state.raidBossName : 'Lv.' + state.level} — 請選出正確的中文意思（普攻 -100 · 錯 3 次陣亡）`;
+        qText.textContent = item.word; qSub.textContent = `${tag} — 請選出正確的中文意思（普攻 -100 · 錯 3 次陣亡）`;
         renderOptions(shuffle([item.zh, ...distractors]));
       } else if (state.mode === 'cloze') {
         const item = pool[Math.floor(Math.random() * pool.length)];
@@ -1201,6 +1311,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      onStudentSelectChange();
       refreshRaidMenuLocks();
     });
   </script>
