@@ -275,7 +275,7 @@
   <div id="login-screen">
     <div class="login-card">
       <h1>單字勇者傳說</h1>
-      <p>口袋裡的 9 級大冒險 — 3 錯陣亡鐵律 × 4 隻世界王 × 全班共鬥！</p>
+      <p>口袋裡的 9 級大冒險 — 3 錯陣亡鐵律 × 世界王依序解鎖 × 全班共鬥！</p>
 
       <div class="input-group">
         <input id="input-passcode" type="text" placeholder="PASS CODE (例: 701-05)" value="701-01" />
@@ -284,10 +284,10 @@
 
       <div class="section-label">1. 選擇挑戰模式 / 級別：</div>
       <select id="input-start-level" class="level-select" style="margin-bottom:8px;">
-        <option value="raid_1">🌍 世界王 1：期末單字大魔王 (1x · 10,000 HP)</option>
-        <option value="raid_2">🐉 世界王 2：紫晶古龍王 (2x · 20,000 HP)</option>
-        <option value="raid_3">👑 世界王 3：深淵虛空君主 (3x · 30,000 HP)</option>
-        <option value="raid_4">⚡ 世界王 4：天穹詞典主宰 (4x · 40,000 HP)</option>
+        <option value="raid_1">🌍 期末單字大魔王 (1x · 10,000 HP)</option>
+        <option value="raid_2" disabled>🔒 紫晶古龍王 (2x · 需先擊敗上一隻)</option>
+        <option value="raid_3" disabled>🔒 深淵虛空君主 (3x · 需先擊敗上一隻)</option>
+        <option value="raid_4" disabled>🔒 天穹詞典主宰 (4x · 需先擊敗上一隻)</option>
         <option value="1" selected>Lv.1（草原 — 史萊姆王 HP 1,200）</option>
         <option value="2">Lv.2（草原 — 史萊姆王 HP 1,600）</option>
         <option value="3">Lv.3（草原 — 史萊姆王 HP 2,000）</option>
@@ -319,7 +319,7 @@
         <button class="class-btn" data-class="healer" onclick="selectClass(this)">
           <img src="assets/heroes/hero_healer_f_idle.png" alt="牧師" onerror="this.style.display='none'" />
           <span>牧師</span>
-          <small>答對回血</small>
+          <small>集氣+10%</small>
         </button>
       </div>
 
@@ -495,7 +495,8 @@
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwRGBKV-QpSZFXqjdhCYmd68upo2fLIM-fCUzjF026eq34-IRIVgqTf29TwVj72Qtem/exec';
+    // ★ 填入你部署好的 Google Apps Script /exec 網址
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyPFAxpYnMjQgpjshSL6ARCWcIWNVVLnvfDDVDpNKanKNpJhOkAnrzZOy7s4lBE4wyj/exec';
     const MAX_LIVES = 3;
 
     const HERO_IMAGES = {
@@ -755,6 +756,51 @@
 
     function toggleMute() { isMuted = !isMuted; document.getElementById('btn-mute').textContent = isMuted ? '🔇 靜音中' : '🔊 音效開'; }
 
+    async function refreshRaidMenuLocks() {
+      const select = document.getElementById('input-start-level');
+      if (!select) return;
+
+      const setOptionLock = (key, unlocked, defeated, bossName, mult, maxHp) => {
+        const opt = select.querySelector(`option[value="${key}"]`);
+        if (!opt) return;
+        if (defeated) {
+          opt.disabled = false;
+          opt.textContent = `✅ ${bossName} (${mult}x · 已討伐)`;
+        } else if (unlocked) {
+          opt.disabled = false;
+          opt.textContent = `🌍 ${bossName} (${mult}x · ${maxHp.toLocaleString()} HP)`;
+        } else {
+          opt.disabled = true;
+          opt.textContent = `🔒 ${bossName} (${mult}x · 需先擊敗上一隻)`;
+        }
+      };
+
+      if (!API_URL) {
+        setOptionLock('raid_1', true, false, '期末單字大魔王', 1, 10000);
+        setOptionLock('raid_2', false, false, '紫晶古龍王', 2, 20000);
+        setOptionLock('raid_3', false, false, '深淵虛空君主', 3, 30000);
+        setOptionLock('raid_4', false, false, '天穹詞典主宰', 4, 40000);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_URL}?action=get_raid_progress`);
+        const data = await res.json();
+        if (data.ok && data.progress) {
+          const p = data.progress;
+          ['raid_1', 'raid_2', 'raid_3', 'raid_4'].forEach(key => {
+            const info = p[key];
+            if (info) setOptionLock(key, info.unlocked, info.defeated, info.bossName, info.multiplier, info.maxHp);
+          });
+          if (select.selectedOptions[0] && select.selectedOptions[0].disabled) {
+            select.value = '1';
+          }
+        }
+      } catch (e) {
+        console.warn('無法取得世界王解鎖進度：', e);
+      }
+    }
+
     async function syncPlayerToCloud() {
       const statusEl = document.getElementById('sync-status');
       if (!API_URL) { statusEl.textContent = '⚪ 本機模式'; return; }
@@ -895,13 +941,25 @@
     }
 
     function selectPet(btn) { document.querySelectorAll('.pet-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); state.pet = btn.dataset.pet; playTone(600, 0.08); }
-    function backToLogin() { if (raidTimer) { clearInterval(raidTimer); raidTimer = null; } document.getElementById('game-container').style.display = 'none'; document.getElementById('login-screen').style.display = 'flex'; }
+
+    function backToLogin() {
+      if (raidTimer) { clearInterval(raidTimer); raidTimer = null; }
+      document.getElementById('game-container').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+      refreshRaidMenuLocks();
+    }
 
     async function startGame() {
       await loadExternalJson();
       state.passcode = document.getElementById('input-passcode').value.trim() || 'guest';
       state.name = document.getElementById('input-name').value.trim() || '無名勇者';
-      const target = document.getElementById('input-start-level').value;
+      const select = document.getElementById('input-start-level');
+      const target = select.value;
+
+      if (RAID_BOSSES[target] && select.selectedOptions[0] && select.selectedOptions[0].disabled) {
+        alert('🔒 這隻世界王尚未解鎖，請先擊敗上一隻世界王！');
+        return;
+      }
 
       const local = loadProgress();
       state.xp = local.xp || 0; state.combo = local.combo || 0;
@@ -1141,6 +1199,10 @@
 
       setTimeout(() => { if (!state.isRaid && state.hp <= 0) { state.hp = state.maxHp; state.lives = MAX_LIVES; updateHpUI(); updateLivesUI(); } nextQuestion(); }, 1550);
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      refreshRaidMenuLocks();
+    });
   </script>
 </body>
 </html>
