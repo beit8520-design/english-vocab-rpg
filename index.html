@@ -113,15 +113,6 @@
     .btn-top { background: #1a2442; color: #f8fafc; border: 2px solid #4e73df; border-radius: 8px; padding: 5px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .btn-top:hover { border-color: var(--gold); color: var(--gold); }
 
-    .scroll-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
-
-    .day-tracker { background: var(--panel-bg); border: 2px solid var(--border-blue); border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
-    .day-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
-    .day-pill { flex: 0 0 auto; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; border: 2px solid #2d3e6e; background: #111830; color: #64748b; cursor: not-allowed; }
-    .day-pill.unlocked { background: #1e2d5a; color: #e2e8f0; border-color: #4e73df; cursor: pointer; }
-    .day-pill.current { background: var(--gold); color: #1a1200; border-color: #000; }
-    .day-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-
     #raid-victory-banner {
       display: none;
       background: linear-gradient(90deg, #5b21b6, #9333ea, #d97706);
@@ -295,9 +286,9 @@
       </div>
       <ul class="guide-list">
         <li><strong>座號登入與存檔</strong>：選擇「四美 01～13 號」即可進入遊戲；XP 與裝備會自動同步至本機與雲端試算表。</li>
+        <li><strong>完整 L2 單字庫</strong>：不設每日進度限制，一般關卡與世界王皆從完整 L2 單字庫抽題，且進題目會自動播放英文單字兩次。</li>
         <li><strong>3 錯陣亡鐵律</strong>：一般關卡與世界王皆為 3 顆心，答錯 3 次會陣亡並重設生命。</li>
         <li><strong>四種職業特色</strong>：騎士（答錯反擊 180 + 防具×6 且保連擊）、魔導士（傷害 +30%）、弓箭手（2 連擊爆擊、XP +20%）、牧師（答對補 1 顆心，上限 3 顆）。</li>
-        <li><strong>L2 關卡與掉寶</strong>：關卡越高，掉出史詩/傳說裝備的機率越高；重複裝備會拆解為 +150 XP。</li>
         <li><strong>世界王依序解鎖</strong>：1x → 2x → 3x → 4x 需前一位被全班擊破才開放；擊殺後會顯示公告與專屬武器。</li>
       </ul>
     </div>
@@ -306,7 +297,7 @@
   <div id="login-screen">
     <div class="login-card">
       <h1>單字勇者傳說 · 四美專區</h1>
-      <p>L2 單字挑戰 × 3 錯陣亡鐵律 × 世界王依序解鎖 × 專屬神兵掉寶！</p>
+      <p>L2 完整單字挑戰 × 進題自動念兩次 × 3 錯陣亡 × 世界王依序解鎖！</p>
 
       <div class="input-group">
         <select id="input-passcode" onchange="onStudentSelectChange()">
@@ -326,7 +317,7 @@
         </select>
       </div>
 
-      <div class="section-label">1. 選擇挑戰模式（僅限 L2 單字）：</div>
+      <div class="section-label">1. 選擇挑戰模式（僅限 L2 完整單字）：</div>
       <select id="input-start-level" class="level-select" style="margin-bottom:8px;">
         <option value="raid_1">🌍 L2 世界王 1：期末單字大魔王 (1x · 10,000 HP)</option>
         <option value="raid_2" disabled>🔒 L2 世界王 2：紫晶古龍王 (2x · 需先擊敗上一隻)</option>
@@ -421,26 +412,6 @@
       <button class="btn-primary" id="btn-next-raid" style="width:auto; padding:8px 14px; font-size:13px;" onclick="advanceToNextRaid()">前往下一隻 L2 世界王 ➜</button>
     </div>
 
-    <div class="day-tracker" id="day-tracker">
-      <div class="day-header">
-        <div style="font-weight:700; color:var(--gold);">
-          📅 <span id="day-level-label">L2-1</span> 進度：
-          <span id="day-status-text">Day 1 / 10</span>
-          <span style="color:#cbd5e1; font-weight:500;" id="day-word-count">（已解鎖 0 / 0 字）</span>
-        </div>
-        <div class="day-actions">
-          <select id="pool-mode" onchange="nextQuestion()" style="padding:4px 8px; background:#0d1326; color:#fff; border:2px solid #3b4f85; border-radius:6px; font-size:12px;">
-            <option value="all_unlocked">累計複習 (Day 1~目前)</option>
-            <option value="today_only">只練選定日 (1/10)</option>
-          </select>
-          <button class="mode-btn" onclick="unlockNextDay()" style="padding:4px 8px; font-size:12px;">🔓 解鎖下一天</button>
-          <button class="mode-btn" onclick="unlockAllDays()" style="padding:4px 8px; font-size:12px;">⭐ 全解鎖</button>
-          <button class="mode-btn" onclick="resetLevelProgress()" style="padding:4px 8px; font-size:12px;">↺ 重設</button>
-        </div>
-      </div>
-      <div class="scroll-row" id="day-pills"></div>
-    </div>
-
     <div class="battle-arena" id="battle-arena">
       <div class="vfx-layer" id="vfx-layer"></div>
       <div class="boss-hud">
@@ -493,7 +464,7 @@
           <button class="mode-btn" data-mode="cloze" onclick="setMode('cloze', this)">【技能】例句填空</button>
           <button class="mode-btn" data-mode="errata" onclick="setMode('errata', this)">【必殺】除錯大師</button>
         </div>
-        <button class="mode-btn" onclick="speakCurrent()" style="border-color:var(--gold); color:var(--gold);">🔊 念出單字</button>
+        <button class="mode-btn" onclick="speakCurrentTwice()" style="border-color:var(--gold); color:var(--gold);">🔊 重播兩次</button>
       </div>
       <div class="question-box">
         <div class="question-text" id="question-text">準備好了嗎？</div>
@@ -673,6 +644,7 @@
     let audioCtx = null;
     let bgmTimer = null;
     let bgmStep = 0;
+    let speakToken = 0;
 
     let state = {
       passcode: '四美-01', heroClass: 'knight', pet: 'owl', name: '四美01號',
@@ -694,9 +666,7 @@
         if (!Ctx) return null;
         audioCtx = new Ctx();
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
       return audioCtx;
     }
 
@@ -759,10 +729,12 @@
       document.getElementById('btn-mute').textContent = isMuted ? '🔇 靜音中' : '🔊 音效開';
       if (isMuted) {
         stopSoftBgm();
+        if ('speechSynthesis' in window) speechSynthesis.cancel();
       } else {
         ensureAudioCtx();
         startSoftBgm();
         playNote(659.25, 0.12, 'triangle', 0.05, 0);
+        speakCurrentTwice();
       }
     }
 
@@ -785,19 +757,8 @@
     }
 
     function getStorageKey() { return `vocab_rpg_v3_${(state.passcode || '四美-01').trim().toUpperCase()}`; }
-    function loadProgress() { try { return JSON.parse(localStorage.getItem(getStorageKey())) || { levels: {}, xp: 0, combo: 0 }; } catch (e) { return { levels: {}, xp: 0, combo: 0 }; } }
+    function loadProgress() { try { return JSON.parse(localStorage.getItem(getStorageKey())) || { xp: 0, combo: 0 }; } catch (e) { return { xp: 0, combo: 0 }; } }
     function saveProgress(data) { localStorage.setItem(getStorageKey(), JSON.stringify(data)); }
-
-    function getLevelState(level) {
-      const all = loadProgress();
-      if (!all.levels) all.levels = {};
-      const today = new Date().toISOString().slice(0, 10);
-      if (!all.levels[level]) { all.levels[level] = { startDate: today, manualDay: 1, selectedDay: 1 }; saveProgress(all); }
-      const diffDays = Math.floor((new Date(today) - new Date(all.levels[level].startDate)) / 86400000) + 1;
-      const unlockedDay = Math.min(10, Math.max(diffDays, all.levels[level].manualDay || 1));
-      const selectedDay = Math.min(unlockedDay, all.levels[level].selectedDay || unlockedDay);
-      return { unlockedDay, selectedDay };
-    }
 
     function getPetLevel() { return state.totalCorrect >= 50 ? 3 : (state.totalCorrect >= 20 ? 2 : 1); }
 
@@ -902,9 +863,7 @@
       claimed.add(raidKey);
       local.claimedRaidWeapons = Array.from(claimed);
       recordCollection(sig.id);
-      if (sig.atk > (state.weapon?.atk || 0)) {
-        state.weapon = sig;
-      }
+      if (sig.atk > (state.weapon?.atk || 0)) state.weapon = sig;
       local.weapon = state.weapon;
       local.collectedIds = state.collectedIds;
       saveProgress(local);
@@ -976,9 +935,7 @@
             const info = p[key];
             if (info) setOptionLock(key, info.unlocked, info.defeated, info.bossName, info.multiplier, info.maxHp);
           });
-          if (select.selectedOptions[0] && select.selectedOptions[0].disabled) {
-            select.value = '2';
-          }
+          if (select.selectedOptions[0] && select.selectedOptions[0].disabled) select.value = '2';
         }
       } catch (e) { console.warn('無法取得世界王解鎖進度：', e); }
     }
@@ -986,10 +943,7 @@
     function updateVictoryBanner() {
       const banner = document.getElementById('raid-victory-banner');
       const nextBtn = document.getElementById('btn-next-raid');
-      if (!state.isRaid || state.raidHp > 0) {
-        banner.style.display = 'none';
-        return;
-      }
+      if (!state.isRaid || state.raidHp > 0) { banner.style.display = 'none'; return; }
 
       const sigMsg = claimRaidSignatureWeapon(state.raidKey);
       const mvp = (latestRanking && latestRanking[0]) ? `${latestRanking[0].name || latestRanking[0].passcode}（${latestRanking[0].dmg} 傷害）` : state.name;
@@ -998,18 +952,11 @@
 
       const idx = RAID_ORDER.indexOf(state.raidKey);
       const nextKey = RAID_ORDER[idx + 1];
-      if (nextKey) {
-        nextBtn.style.display = 'inline-block';
-        nextBtn.textContent = `前往下一隻：${RAID_BOSSES[nextKey].name} ➜`;
-      } else {
-        nextBtn.style.display = 'none';
-      }
+      if (nextKey) { nextBtn.style.display = 'inline-block'; nextBtn.textContent = `前往下一隻：${RAID_BOSSES[nextKey].name} ➜`; }
+      else nextBtn.style.display = 'none';
       banner.style.display = 'flex';
 
-      if (announcedRaidKey !== state.raidKey) {
-        announcedRaidKey = state.raidKey;
-        playTone(1046, 0.25, 'triangle');
-      }
+      if (announcedRaidKey !== state.raidKey) { announcedRaidKey = state.raidKey; playTone(1046, 0.25, 'triangle'); }
     }
 
     function advanceToNextRaid() {
@@ -1023,12 +970,11 @@
       if (!API_URL) { statusEl.textContent = '⚪ 本機模式'; return; }
       try {
         statusEl.textContent = '🔄 同步中...';
-        const { unlockedDay } = getLevelState(state.level);
         await fetch(API_URL, {
           method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'save_player', passcode: state.passcode, name: state.name, heroClass: state.heroClass,
-            level: state.level, xp: state.xp, combo: state.combo, unlockedDay,
+            level: state.level, xp: state.xp, combo: state.combo, unlockedDay: 10,
             weaponName: state.weapon?.name || '新手木劍', weaponAtk: state.weapon?.atk || 0,
             armorName: state.armor?.name || '布衣', armorDef: state.armor?.def || 0,
             accessoryName: state.accessory?.rank > 0 ? state.accessory.name : '無飾品',
@@ -1061,9 +1007,7 @@
           const accId = String(p.accessoryId || '').trim();
           const accName = String(p.accessoryName || '').trim();
           const matchedR = ACCESSORY_POOL.find(r => r.id === accId || r.name === accName);
-          if (matchedR && matchedR.rank >= (state.accessory?.rank || 0)) {
-            state.accessory = matchedR; recordCollection(matchedR.id);
-          }
+          if (matchedR && matchedR.rank >= (state.accessory?.rank || 0)) { state.accessory = matchedR; recordCollection(matchedR.id); }
           document.getElementById('sync-status').textContent = '🟢 已讀取雲端紀錄';
         }
       } catch (e) {}
@@ -1134,29 +1078,26 @@
       return (WORD_DATA.levels && WORD_DATA.levels["1"]) || FALLBACK_DATA.levels["2"];
     }
 
-    function getChunkedWords(level) {
-      const bank = getLevelBank();
-      const chunkSize = Math.max(1, Math.ceil(bank.length / 10));
-      const chunks = [];
-      for (let d = 0; d < 10; d++) chunks.push(bank.slice(d * chunkSize, (d + 1) * chunkSize));
-      return { bank, chunks };
-    }
+    function speakCurrentTwice() {
+      if (isMuted || !state.currentQ || !('speechSynthesis' in window)) return;
+      const text = (state.currentQ.speak || '').trim();
+      if (!text) return;
+      const token = ++speakToken;
+      speechSynthesis.cancel();
 
-    function getActiveWordPool(level) {
-      if (state.isRaid) return getLevelBank();
-      const { bank, chunks } = getChunkedWords(level); const { unlockedDay, selectedDay } = getLevelState(level);
-      const poolMode = document.getElementById('pool-mode')?.value || 'all_unlocked';
-      let pool = [];
-      if (poolMode === 'today_only') pool = chunks[selectedDay - 1] || [];
-      else for (let d = 0; d < unlockedDay; d++) pool = pool.concat(chunks[d] || []);
-      return pool.length > 0 ? pool : bank;
-    }
+      const speakOnce = (onDone) => {
+        if (token !== speakToken || isMuted) return;
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.9;
+        utter.onend = () => { if (onDone) onDone(); };
+        utter.onerror = () => { if (onDone) onDone(); };
+        speechSynthesis.speak(utter);
+      };
 
-    function speakCurrent() {
-      if (!state.currentQ || !('speechSynthesis' in window)) return;
-      const text = state.currentQ.speak || ''; if (!text) return;
-      const utter = new SpeechSynthesisUtterance(text); utter.lang = 'en-US'; utter.rate = 0.9;
-      speechSynthesis.cancel(); speechSynthesis.speak(utter);
+      speakOnce(() => {
+        setTimeout(() => speakOnce(null), 350);
+      });
     }
 
     function selectClass(btn) {
@@ -1171,6 +1112,8 @@
 
     function backToLogin() {
       stopSoftBgm();
+      speakToken++;
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
       if (raidTimer) { clearInterval(raidTimer); raidTimer = null; }
       document.getElementById('raid-victory-banner').style.display = 'none';
       document.getElementById('game-container').style.display = 'none';
@@ -1228,8 +1171,6 @@
       state.raidBossName = cfg.name; state.raidMaxHp = cfg.baseHp * cfg.mult; state.raidHp = state.raidMaxHp;
       state.lives = MAX_LIVES; updateLivesUI();
       document.getElementById('raid-victory-banner').style.display = 'none';
-
-      document.getElementById('day-tracker').style.display = 'none';
       document.getElementById('raid-board').style.display = 'block';
       document.getElementById('battle-arena').classList.add('raid-mode');
       document.getElementById('battle-arena').style.backgroundImage = `url('${ZONES[3].bg}')`;
@@ -1247,37 +1188,16 @@
       updateHpUI(); nextQuestion();
     }
 
-    function renderDayTracker() {
-      const level = state.level; const { bank, chunks } = getChunkedWords(level); const { unlockedDay, selectedDay } = getLevelState(level);
-      let unlockedCount = 0; for (let d = 0; d < unlockedDay; d++) unlockedCount += (chunks[d] || []).length;
-      const zLabel = ZONES[state.zone]?.label || 'L2-1';
-      document.getElementById('day-level-label').textContent = zLabel;
-      document.getElementById('day-status-text').textContent = `Day ${unlockedDay} / 10`;
-      document.getElementById('day-word-count').textContent = `（已解鎖 ${unlockedCount} / ${bank.length} 字）`;
-      const pills = document.getElementById('day-pills'); pills.innerHTML = '';
-      for (let d = 1; d <= 10; d++) {
-        const pill = document.createElement('button'); const isUnlocked = d <= unlockedDay;
-        pill.className = 'day-pill' + (isUnlocked ? ' unlocked' : '') + (d === selectedDay ? ' current' : '');
-        pill.textContent = `D${d}`; pill.disabled = !isUnlocked;
-        pill.onclick = () => { const all = loadProgress(); all.levels[level].selectedDay = d; saveProgress(all); renderDayTracker(); nextQuestion(); };
-        pills.appendChild(pill);
-      }
-    }
-
-    function unlockNextDay() { const all = loadProgress(); const { unlockedDay } = getLevelState(state.level); if (unlockedDay < 10) { all.levels[state.level].manualDay = unlockedDay + 1; all.levels[state.level].selectedDay = unlockedDay + 1; saveProgress(all); renderDayTracker(); nextQuestion(); syncPlayerToCloud(); } }
-    function unlockAllDays() { const all = loadProgress(); getLevelState(state.level); all.levels[state.level].manualDay = 10; all.levels[state.level].selectedDay = 10; saveProgress(all); renderDayTracker(); nextQuestion(); syncPlayerToCloud(); }
-    function resetLevelProgress() { const all = loadProgress(); if (all.levels) delete all.levels[state.level]; saveProgress(all); renderDayTracker(); nextQuestion(); }
-
     function switchLevel(level) {
       const validLevel = LEVEL_MAX_HP[level] ? level : 2;
       state.isRaid = false; if (raidTimer) { clearInterval(raidTimer); raidTimer = null; }
       document.getElementById('raid-victory-banner').style.display = 'none';
-      document.getElementById('day-tracker').style.display = 'flex'; document.getElementById('raid-board').style.display = 'none'; document.getElementById('battle-arena').classList.remove('raid-mode');
+      document.getElementById('raid-board').style.display = 'none';
+      document.getElementById('battle-arena').classList.remove('raid-mode');
       state.level = validLevel;
       state.zone = validLevel <= 2 ? 1 : (validLevel <= 5 ? 2 : 3);
       const z = ZONES[state.zone]; const lvHp = LEVEL_MAX_HP[validLevel]; state.maxHp = lvHp; state.hp = lvHp;
       state.lives = MAX_LIVES; updateLivesUI();
-      renderDayTracker();
       document.getElementById('battle-arena').style.backgroundImage = `url('${z.bg}')`;
       document.getElementById('boss-name').textContent = `👑 ${z.label} ${z.name}`;
       const bossImg = document.getElementById('boss-sprite'); bossImg.classList.remove('enraged'); bossImg.style.display = 'block';
@@ -1335,11 +1255,7 @@
           if (state.isRaid) sendRaidAttack(counterDmg);
           else {
             state.hp = Math.max(0, state.hp - counterDmg);
-            if (state.hp <= 0) {
-              state.bossesDefeated++;
-              counterMsg += ' ' + rollBossDrop();
-              document.getElementById('badge-slayer').classList.add('unlocked');
-            }
+            if (state.hp <= 0) { state.bossesDefeated++; counterMsg += ' ' + rollBossDrop(); document.getElementById('badge-slayer').classList.add('unlocked'); }
             updateHpUI();
           }
           spawnDamage(`反擊 -${counterDmg}!`);
@@ -1350,8 +1266,7 @@
           heroImg.classList.remove('hurt'); arena.classList.remove('arena-shake'); bossImg.classList.remove('boss-attacking');
           if (state.lives <= 0) {
             alert('💀 累計答錯 3 次，勇者陣亡！點擊確定後重設生命再戰。');
-            state.lives = MAX_LIVES;
-            state.fever = 0; state.feverArmed = false;
+            state.lives = MAX_LIVES; state.fever = 0; state.feverArmed = false;
             updateFeverUI(); updateLivesUI();
             if (!state.isRaid) { state.hp = state.maxHp; updateHpUI(); }
           }
@@ -1367,18 +1282,18 @@
     function nextQuestion() {
       state.locked = false;
       const qText = document.getElementById('question-text'); const qSub = document.getElementById('question-sub'); const grid = document.getElementById('options-grid'); grid.innerHTML = '';
-      const pool = getActiveWordPool(state.level); const fullBank = getLevelBank();
+      const fullBank = getLevelBank();
       const errataList = (WORD_DATA.errata && WORD_DATA.errata.length > 0) ? WORD_DATA.errata : FALLBACK_DATA.errata;
       const tag = state.isRaid ? state.raidBossName : (ZONES[state.zone]?.label || 'L2-1');
 
       if (state.mode === 'vocab') {
-        const item = pool[Math.floor(Math.random() * pool.length)];
+        const item = fullBank[Math.floor(Math.random() * fullBank.length)];
         const distractors = shuffle(fullBank.filter(v => v.word !== item.word)).slice(0, 3).map(v => v.zh);
         state.currentQ = { answer: item.zh, speak: item.word, note: `${item.word}：${item.en}` };
-        qText.textContent = item.word; qSub.textContent = `${tag} — 請選出正確的中文意思（普攻 -100 · 錯 3 次陣亡）`;
+        qText.textContent = item.word; qSub.textContent = `${tag}（完整單字庫）— 請選出正確的中文意思（普攻 -100 · 錯 3 次陣亡）`;
         renderOptions(shuffle([item.zh, ...distractors]));
       } else if (state.mode === 'cloze') {
-        const item = pool[Math.floor(Math.random() * pool.length)];
+        const item = fullBank[Math.floor(Math.random() * fullBank.length)];
         const blanked = item.en.replace(new RegExp(item.word, 'i'), '______');
         const distractors = shuffle(fullBank.filter(v => v.word !== item.word)).slice(0, 3).map(v => v.word);
         state.currentQ = { answer: item.word, speak: item.en, note: item.enZh };
@@ -1390,6 +1305,7 @@
         qText.textContent = `錯誤：${item.wrong}`; qSub.textContent = '請找出正確的更正句子（必殺 -200 · 錯 3 次陣亡）';
         renderOptions(shuffle(item.options));
       }
+      speakCurrentTwice();
     }
 
     function renderOptions(options) {
@@ -1424,8 +1340,7 @@
         let healMsg = '';
         if (state.heroClass === 'healer' && state.lives < MAX_LIVES) {
           state.lives = Math.min(MAX_LIVES, state.lives + 1);
-          updateLivesUI();
-          playHealSfx();
+          updateLivesUI(); playHealSfx();
           healMsg = '（牧師聖光：補 1 顆 ❤️）';
         }
 
